@@ -420,7 +420,7 @@ restarted.
 **Release.** `./release.sh` builds `dist/TheeJ-<version>.dmg`, taking the version from `appVersion`
 in [Version.swift](Sources/TheeJ/Version.swift). The app and the DMG are signed with Developer ID,
 notarized and stapled, and the DMG is published as a GitHub release of the current commit, which
-must be pushed. Notarization needs a one-time `xcrun notarytool store-credentials bihan` with an App
+must be pushed. Notarization needs a one-time `xcrun notarytool store-credentials beehan` with an App
 Store Connect API key, as the top of `release.sh` shows; ClaudioStat uses the same profile.
 `./release.sh --url` also makes the permanent url.zolfer.com download link.
 
