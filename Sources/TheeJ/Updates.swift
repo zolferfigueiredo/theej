@@ -54,18 +54,84 @@ var checksBetas: Bool {
     isBeta(appVersion) && (prefs.object(forKey: "checkBetas") as? Bool ?? true)
 }
 
-/// The version in the newest release's latest.json, or nil when it can't be reached. Drafts and pre-releases never count as latest,
-/// so a beta that looks for betas reads the list of releases instead, to find the next beta as well as the release after them.
-func latestVersion() async -> String? {
-    let beta = checksBetas && testSite == nil
-    let url = beta ? URL(string: "https://api.github.com/repos/zolferfigueiredo/theej/releases")!
-        : (testSite ?? releases.appending(path: "latest/download")).appending(path: "latest.json")
+/// The version in the newest release's latest.json, and that file for its notes, or nil when it can't be reached. Drafts and
+/// pre-releases never count as latest, so a beta that looks for betas reads the list of releases instead, to find the next beta
+/// as well as the release after them, then that release's own latest.json, whose notes include the betas'.
+func latestRelease() async -> (version: String, json: Data?)? {
+    if checksBetas && testSite == nil {
+        guard let list = await fetch(URL(string: "https://api.github.com/repos/zolferfigueiredo/theej/releases")!),
+              let version = newestVersion(inReleases: list) else { return nil }
+        return (version, await fetch(releases.appending(path: "download/v\(version)/latest.json")))
+    }
+    guard let json = await fetch((testSite ?? releases.appending(path: "latest/download")).appending(path: "latest.json")),
+          let version = (try? JSONSerialization.jsonObject(with: json) as? [String: Any])?["version"] as? String else { return nil }
+    return (version, json)
+}
+
+private func fetch(_ url: URL) async -> Data? {
     let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
     guard let (data, response) = try? await URLSession.shared.data(for: request),
           (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
-    if beta { return newestVersion(inReleases: data) }
-    guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
-    return json["version"] as? String
+    return data
+}
+
+/// One version's lines from release-notes/<version>.json, which release.sh gathers into latest.json.
+struct ReleaseNote: Equatable {
+    let version: String
+    let date: String?
+    let lines: [String]
+}
+
+/// The notes of the versions after `installed` up to `latest`, newest first, in `language`, else in English.
+func releaseNotes(in json: Data?, after installed: String, upTo latest: String, language: String) -> [ReleaseNote] {
+    guard let json, let notes = (try? JSONSerialization.jsonObject(with: json) as? [String: Any])?["notes"] as? [[String: Any]]
+    else { return [] }
+    return notes.compactMap { note in
+        guard let version = note["version"] as? String, isNewer(version, than: installed), !isNewer(version, than: latest),
+              let lines = (note[language] ?? note["en"]) as? [String], !lines.isEmpty else { return nil }
+        return ReleaseNote(version: version, date: note["date"] as? String, lines: lines)
+    }.sorted { isNewer($0.version, than: $1.version) }
+}
+
+/// The notes under the update question, as iTerm2 shows them before it updates: each version in bold, its day, its lines.
+func releaseNotesView(_ notes: [ReleaseNote]) -> NSView? {
+    guard !notes.isEmpty else { return nil }
+    let language = Language.current
+    let size = NSFont.smallSystemFontSize
+    let bullets = NSMutableParagraphStyle()
+    bullets.tabStops = [NSTextTab(textAlignment: .left, location: 12)]
+    bullets.headIndent = 12  // a wrapped line starts under the text, not under the bullet
+    bullets.paragraphSpacing = 2
+    let text = NSMutableAttributedString()
+    for note in notes {
+        let heading = (text.length > 0 ? "\n\n" : "") + tr("version", ["version": note.version], in: language)
+        text.append(NSAttributedString(string: heading, attributes: [.font: NSFont.boldSystemFont(ofSize: size), .foregroundColor: NSColor.labelColor]))
+        // The day as written in the file, read and shown in UTC so no time zone moves it to the day before or after.
+        if let day = note.date.flatMap({ try? Date($0 + "T00:00:00Z", strategy: .iso8601) }) {
+            let style = Date.FormatStyle(date: .long, time: .omitted, locale: Locale(identifier: language.rawValue), timeZone: .gmt)
+            text.append(NSAttributedString(string: "   " + day.formatted(style),
+                                           attributes: [.font: NSFont.systemFont(ofSize: size), .foregroundColor: NSColor.secondaryLabelColor]))
+        }
+        text.append(NSAttributedString(string: "\n" + note.lines.map { "•\t" + $0 }.joined(separator: "\n"),
+                                       attributes: [.font: NSFont.systemFont(ofSize: size), .foregroundColor: NSColor.labelColor, .paragraphStyle: bullets]))
+    }
+    let scroll = NSScrollView(frame: NSRect(x: 0, y: 0, width: 380, height: 240))
+    scroll.hasVerticalScroller = true
+    scroll.autohidesScrollers = true
+    scroll.borderType = .bezelBorder
+    let view = NSTextView(frame: NSRect(origin: .zero, size: scroll.contentSize))
+    view.autoresizingMask = .width
+    view.isEditable = false
+    view.drawsBackground = false
+    view.textContainerInset = NSSize(width: 6, height: 8)
+    view.textStorage?.setAttributedString(text)
+    scroll.documentView = view
+    // As tall as the notes, up to 240 pt, then it scrolls.
+    if let layout = view.layoutManager, let container = view.textContainer {
+        layout.ensureLayout(for: container)
+        scroll.frame.size.height = min(240, layout.usedRect(for: container).height + 2 * view.textContainerInset.height + 4)
+    }
+    return scroll
 }
 
 struct UpdateError: LocalizedError {
@@ -287,7 +353,7 @@ extension MenuBar {
         checking = true
         Task { @MainActor in
             defer { checking = false }
-            guard let latest = await latestVersion() else {
+            guard let (latest, json) = await latestRelease() else {
                 print("update check failed")
                 if !quiet { alert(tr("check_failed"), tr("check_connection"), tr("ok")) }
                 return
@@ -299,7 +365,9 @@ extension MenuBar {
                 return
             }
             if quiet, await notifyUpdate(latest) { return }
-            guard alert(tr("available", ["version": latest]), tr("update_question", ["version": appVersion]), tr("update_now"), tr("later")) else { return }
+            let notes = releaseNotes(in: json, after: appVersion, upTo: latest, language: Language.current.rawValue)
+            guard alert(tr("available", ["version": latest]), tr("update_question", ["version": appVersion]), tr("update_now"), tr("later"),
+                        accessory: releaseNotesView(notes)) else { return }
             let progress = UpdateProgress(tr("updating_to", ["version": latest]))
             do {
                 guard Bundle.main.bundlePath.hasPrefix("/Applications/") else {
@@ -321,10 +389,11 @@ extension MenuBar {
 
     /// True when the first button was clicked.
     @discardableResult
-    func alert(_ title: String, _ text: String, _ buttons: String...) -> Bool {
+    func alert(_ title: String, _ text: String, _ buttons: String..., accessory: NSView? = nil) -> Bool {
         let alert = NSAlert()
         alert.messageText = title
         alert.informativeText = text
+        alert.accessoryView = accessory
         buttons.forEach { alert.addButton(withTitle: $0) }
         NSApp.activate()
         return alert.runModal() == .alertFirstButtonReturn

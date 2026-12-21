@@ -1,0 +1,16 @@
+{
+  "version": "2.5.4",
+  "date": "2026-10-25",
+  "de": ["Ein Lautstärkeregler hebt jetzt die Stummschaltung des Lautsprechers auf, so wie die Lautstärketasten."],
+  "en": ["A volume knob now unmutes the speaker, as the volume keys do."],
+  "es": ["Un control de volumen ahora quita el silencio del altavoz, igual que las teclas de volumen."],
+  "fr": ["Un bouton de volume réactive désormais le son du haut-parleur, comme les touches de volume."],
+  "it": ["Una manopola del volume ora riattiva l’audio dell’altoparlante, come i tasti del volume."],
+  "ja": ["音量のノブで、音量キーと同じようにスピーカーのミュートが解除されるようになりました。"],
+  "ko": ["음량 노브가 이제 음량 키처럼 스피커 음소거를 해제합니다."],
+  "pl": ["Pokrętło głośności wyłącza teraz wyciszenie głośnika, tak jak klawisze głośności."],
+  "pt": ["Um botão de volume agora tira o alto-falante do mudo, como as teclas de volume."],
+  "ru": ["Ручка громкости теперь включает звук динамика, как клавиши громкости."],
+  "uk": ["Ручка гучності тепер вмикає звук динаміка, як клавіші гучності."],
+  "zh": ["音量旋钮现在会像音量键一样取消扬声器静音。"]
+}

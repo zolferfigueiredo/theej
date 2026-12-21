@@ -1,0 +1,52 @@
+{
+  "version": "1.7.6",
+  "date": "2026-10-04",
+  "de": [
+    "Jede Aufgabe im Menü eines Reglers zeigt jetzt ihr Symbol.",
+    "Die oberste Option im Menü eines Reglers, bisher „Nichts“, heißt jetzt „Löschen“."
+  ],
+  "en": [
+    "Every job in a knob’s menu now shows its icon.",
+    "The top option of a knob’s menu, Nothing, is now called Clear."
+  ],
+  "es": [
+    "Cada tarea del menú de un control ahora muestra su icono.",
+    "La primera opción del menú de un control, Nada, ahora se llama Borrar."
+  ],
+  "fr": [
+    "Chaque rôle du menu d’un bouton affiche désormais son icône.",
+    "La première option du menu d’un bouton, Rien, s’appelle maintenant Effacer."
+  ],
+  "it": [
+    "Ogni compito nel menu di una manopola ora mostra la sua icona.",
+    "La prima voce del menu di una manopola, Niente, ora si chiama Cancella."
+  ],
+  "ja": [
+    "ノブのメニューの各項目にアイコンが表示されるようになりました。",
+    "ノブのメニューの先頭の項目「なし」は「クリア」という名前になりました。"
+  ],
+  "ko": [
+    "노브 메뉴의 각 작업에 이제 아이콘이 표시됩니다.",
+    "노브 메뉴의 맨 위 항목인 ‘없음’의 이름이 ‘지우기’로 바뀌었습니다."
+  ],
+  "pl": [
+    "Każde zadanie w menu pokrętła ma teraz swoją ikonę.",
+    "Pierwsza opcja w menu pokrętła, Nic, nazywa się teraz Wyczyść."
+  ],
+  "pt": [
+    "Cada tarefa no menu de um botão agora mostra seu ícone.",
+    "A primeira opção do menu de um botão, Nada, agora se chama Limpar."
+  ],
+  "ru": [
+    "Каждая задача в меню ручки теперь показывает свой значок.",
+    "Первый пункт меню ручки, «Ничего», теперь называется «Очистить»."
+  ],
+  "uk": [
+    "Кожне завдання в меню ручки тепер показує свою іконку.",
+    "Перший пункт меню ручки, «Нічого», тепер називається «Очистити»."
+  ],
+  "zh": [
+    "旋钮菜单中的每项任务现在都会显示图标。",
+    "旋钮菜单最上面的“无”选项现在叫“清除”。"
+  ]
+}

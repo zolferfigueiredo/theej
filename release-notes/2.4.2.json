@@ -1,0 +1,40 @@
+{
+  "version": "2.4.2",
+  "date": "2026-10-16",
+  "de": [
+    "Das Menü enthält „Kalibrieren“ und „Neu verbinden“ nicht mehr. Beide findest du weiterhin am Zahnrad jedes Boards in den Einstellungen, und TheeJ verbindet sich von selbst neu, wenn ein Board zurückkommt."
+  ],
+  "en": [
+    "The menu no longer has Calibrate and Reconnect. Both are still on each board’s gear in Settings, and TheeJ reconnects on its own when a board comes back."
+  ],
+  "es": [
+    "El menú ya no tiene Calibrar ni Reconectar. Ambos siguen en el engranaje de cada placa en Ajustes, y TheeJ se reconecta solo cuando una placa vuelve."
+  ],
+  "fr": [
+    "Le menu ne contient plus Calibrer ni Reconnecter. Les deux restent sur la roue dentée de chaque boîtier dans les réglages, et TheeJ se reconnecte tout seul quand un boîtier revient."
+  ],
+  "it": [
+    "Il menu non ha più Calibra e Riconnetti. Restano entrambi sull’ingranaggio di ogni scheda nelle impostazioni, e TheeJ si riconnette da solo quando una scheda torna."
+  ],
+  "ja": [
+    "メニューから「キャリブレーション」と「再接続」がなくなりました。どちらも設定の各ボードの歯車に残っており、ボードが戻ると TheeJ が自動で再接続します。"
+  ],
+  "ko": [
+    "메뉴에서 ‘보정’과 ‘다시 연결’이 없어졌습니다. 둘 다 설정의 각 보드 톱니바퀴에 남아 있고, 보드가 돌아오면 TheeJ가 알아서 다시 연결합니다."
+  ],
+  "pl": [
+    "Z menu zniknęły Kalibruj i Połącz ponownie. Oba nadal są pod zębatką każdej płytki w ustawieniach, a TheeJ sam łączy się ponownie, gdy płytka wraca."
+  ],
+  "pt": [
+    "O menu não tem mais Calibrar e Reconectar. Os dois continuam na engrenagem de cada placa nos Ajustes, e o TheeJ se reconecta sozinho quando uma placa volta."
+  ],
+  "ru": [
+    "В меню больше нет пунктов «Калибровать» и «Переподключить». Оба остались на шестерёнке каждой платы в настройках, а TheeJ сам подключается заново, когда плата возвращается."
+  ],
+  "uk": [
+    "У меню більше немає пунктів «Калібрувати» та «Під’єднати знову». Обидва залишилися на шестерні кожної плати в параметрах, а TheeJ сам під’єднується знову, коли плата повертається."
+  ],
+  "zh": [
+    "菜单中不再有“校准”和“重新连接”。两者仍在“设置”中每块设备板的齿轮里，设备板重新出现时 TheeJ 会自动重新连接。"
+  ]
+}

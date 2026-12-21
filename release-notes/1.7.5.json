@@ -1,0 +1,40 @@
+{
+  "version": "1.7.5",
+  "date": "2026-10-04",
+  "de": [
+    "Ein Regler kann jetzt den Bildschirm zoomen, von 1x ganz unten bis 10x ganz oben, wie der Bedienungshilfen-Zoom."
+  ],
+  "en": [
+    "A knob can now zoom the screen, from 1x at the bottom to 10x at the top, like Accessibility Zoom."
+  ],
+  "es": [
+    "Un control ahora puede hacer zoom en la pantalla, de 1x abajo a 10x arriba, como el Zoom de Accesibilidad."
+  ],
+  "fr": [
+    "Un bouton peut désormais zoomer l’écran, de 1x en bas à 10x en haut, comme le zoom d’Accessibilité."
+  ],
+  "it": [
+    "Una manopola ora può ingrandire lo schermo, da 1x in basso a 10x in alto, come lo Zoom di Accessibilità."
+  ],
+  "ja": [
+    "ノブで画面をズームできるようになりました。アクセシビリティのズームと同じで、下端が 1 倍、上端が 10 倍です。"
+  ],
+  "ko": [
+    "이제 노브로 화면을 확대할 수 있습니다. 손쉬운 사용 확대/축소처럼 맨 아래는 1배, 맨 위는 10배입니다."
+  ],
+  "pl": [
+    "Pokrętło może teraz powiększać ekran, od 1x na dole do 10x na górze, jak Powiększenie z Dostępności."
+  ],
+  "pt": [
+    "Um botão agora pode dar zoom na tela, de 1x embaixo a 10x em cima, como o Zoom de Acessibilidade."
+  ],
+  "ru": [
+    "Ручка теперь может увеличивать экран: от 1x внизу до 10x вверху, как масштабирование из «Универсального доступа»."
+  ],
+  "uk": [
+    "Ручка тепер може збільшувати екран: від 1x унизу до 10x угорі, як масштабування з «Універсального доступу»."
+  ],
+  "zh": [
+    "旋钮现在可以缩放屏幕，最低为 1 倍，最高为 10 倍，与“辅助功能”缩放相同。"
+  ]
+}

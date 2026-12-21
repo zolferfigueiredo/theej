@@ -1,0 +1,112 @@
+{
+  "version": "1.8.0",
+  "date": "2026-10-06",
+  "de": [
+    "„Speichern“ heißt jetzt „Anwenden“ und ist nur aktiv, solange es etwas anzuwenden gibt. „Schließen“ und „Anwenden“ stehen unten in jedem Tab.",
+    "Zieh die Karte eines Reglers am Griff auf einen anderen Regler, um seine Aufgaben dorthin zu verschieben.",
+    "Beim Wechseln des Profils erscheint dessen Name auf dem Bildschirm.",
+    "Ein Klick auf das Symbol in der Menüleiste öffnet die Einstellungen. Mit Rechtsklick oder Control-Klick öffnest du das Menü.",
+    "Die Zahl der Regler ist nicht mehr begrenzt: Nach Z kommen A2, B2 und so weiter.",
+    "Im Menü eines Reglers steht für jedes angeschlossene externe Display ein Eintrag.",
+    "Info verlinkt jetzt auf WeeJ, TheeJ für Windows."
+  ],
+  "en": [
+    "Save is now Apply. It is available only while there is something to apply, and Close and Apply sit at the bottom of every tab.",
+    "Drag a knob’s card by its grip to move its jobs to another knob.",
+    "Switching profiles shows the profile’s name on screen.",
+    "Click the menu bar icon to open Settings. Right-click or Control-click it to open the menu.",
+    "There is no limit on knobs: after Z come A2, B2 and so on.",
+    "A knob’s menu lists one Screen for each external screen that is connected.",
+    "About now links to WeeJ, TheeJ for Windows."
+  ],
+  "es": [
+    "«Guardar» ahora se llama «Aplicar» y solo está disponible mientras haya algo que aplicar. Cerrar y Aplicar están al pie de cada pestaña.",
+    "Arrastra la tarjeta de un control por su asa para pasar sus tareas a otro control.",
+    "Al cambiar de perfil, su nombre aparece en la pantalla.",
+    "Haz clic en el icono de la barra de menús para abrir los ajustes. Haz clic derecho o con Control para abrir el menú.",
+    "Ya no hay límite de controles: después de la Z vienen A2, B2 y así sucesivamente.",
+    "El menú de un control muestra una pantalla por cada pantalla externa conectada.",
+    "«Acerca de» ahora enlaza con WeeJ, TheeJ para Windows."
+  ],
+  "fr": [
+    "« Enregistrer » devient « Appliquer » et n’est disponible que s’il y a quelque chose à appliquer. Fermer et Appliquer se trouvent en bas de chaque onglet.",
+    "Faites glisser la carte d’un bouton par sa poignée pour déplacer ses rôles vers un autre bouton.",
+    "Changer de profil affiche son nom à l’écran.",
+    "Cliquez sur l’icône de la barre des menus pour ouvrir les réglages. Faites un clic droit ou Contrôle-clic pour ouvrir le menu.",
+    "Le nombre de boutons n’est plus limité : après Z viennent A2, B2, et ainsi de suite.",
+    "Le menu d’un bouton propose un écran pour chaque écran externe connecté.",
+    "À propos renvoie désormais vers WeeJ, TheeJ pour Windows."
+  ],
+  "it": [
+    "«Salva» ora si chiama «Applica» ed è disponibile solo quando c’è qualcosa da applicare. Chiudi e Applica stanno in fondo a ogni scheda.",
+    "Trascina la scheda di una manopola dalla sua maniglia per spostarne i compiti su un’altra manopola.",
+    "Cambiando profilo, il suo nome compare sullo schermo.",
+    "Fai clic sull’icona nella barra dei menu per aprire le impostazioni. Fai clic destro o con Control per aprire il menu.",
+    "Le manopole non hanno più un limite: dopo la Z arrivano A2, B2 e così via.",
+    "Il menu di una manopola elenca uno schermo per ogni schermo esterno collegato.",
+    "Informazioni ora rimanda a WeeJ, TheeJ per Windows."
+  ],
+  "ja": [
+    "「保存」は「適用」になり、適用する内容があるときだけ押せます。「閉じる」と「適用」はすべてのタブの下部にあります。",
+    "ノブのカードをつかみ部分でドラッグすると、そのノブの操作を別のノブに移せます。",
+    "プロファイルを切り替えると、その名前が画面に表示されます。",
+    "メニューバーのアイコンをクリックすると設定が開きます。右クリックまたは Control クリックでメニューが開きます。",
+    "ノブの数に上限はなくなりました。Z の次は A2、B2、と続きます。",
+    "ノブのメニューには、接続されている外部画面ごとに 1 つの画面が並びます。",
+    "「このアプリについて」から、Windows 版の TheeJ である WeeJ へのリンクを開けます。"
+  ],
+  "ko": [
+    "‘저장’이 ‘적용’으로 바뀌었고, 적용할 내용이 있을 때만 사용할 수 있습니다. ‘닫기’와 ‘적용’은 모든 탭의 아래쪽에 있습니다.",
+    "노브 카드를 손잡이로 끌어 다른 노브로 옮기면 작업도 함께 옮겨집니다.",
+    "프로필을 바꾸면 그 이름이 화면에 표시됩니다.",
+    "메뉴 막대 아이콘을 클릭하면 설정이 열리고, 오른쪽 클릭이나 Control 클릭으로 메뉴를 엽니다.",
+    "노브 수의 제한이 없어졌습니다. Z 다음에는 A2, B2 순으로 이어집니다.",
+    "노브 메뉴에는 연결된 외부 화면마다 화면이 하나씩 나열됩니다.",
+    "‘정보’에 Windows용 TheeJ인 WeeJ 링크가 생겼습니다."
+  ],
+  "pl": [
+    "„Zapisz” nazywa się teraz „Zastosuj” i jest dostępne tylko wtedy, gdy jest co zastosować. Zamknij i Zastosuj są na dole każdej karty.",
+    "Przeciągnij kartę pokrętła za uchwyt, aby przenieść jej zadania na inne pokrętło.",
+    "Po zmianie profilu na ekranie pojawia się jego nazwa.",
+    "Kliknij ikonę na pasku menu, aby otworzyć ustawienia. Kliknięcie prawym przyciskiem lub z klawiszem Control otwiera menu.",
+    "Liczba pokręteł nie jest już ograniczona: po Z są A2, B2 i tak dalej.",
+    "Menu pokrętła pokazuje jeden ekran dla każdego podłączonego ekranu zewnętrznego.",
+    "Informacje zawierają teraz odnośnik do WeeJ, czyli TheeJ dla Windows."
+  ],
+  "pt": [
+    "«Salvar» agora se chama «Aplicar» e só fica disponível quando há algo a aplicar. Fechar e Aplicar ficam na parte de baixo de cada aba.",
+    "Arraste o cartão de um botão pela alça para mover as tarefas dele para outro botão.",
+    "Ao trocar de perfil, o nome dele aparece na tela.",
+    "Clique no ícone da barra de menus para abrir os ajustes. Clique com o botão direito ou com Control para abrir o menu.",
+    "Não há mais limite de botões: depois do Z vêm A2, B2 e assim por diante.",
+    "O menu de um botão lista uma tela para cada tela externa conectada.",
+    "Sobre agora tem um link para o WeeJ, o TheeJ para Windows."
+  ],
+  "ru": [
+    "«Сохранить» теперь называется «Применить» и доступно, только когда есть что применять. «Закрыть» и «Применить» находятся внизу каждой вкладки.",
+    "Перетащите карточку ручки за захват, чтобы перенести её задачи на другую ручку.",
+    "При смене профиля его название появляется на экране.",
+    "Нажмите значок в строке меню, чтобы открыть настройки. Правый клик или клик с Control открывает меню.",
+    "Число ручек больше не ограничено: после Z идут A2, B2 и так далее.",
+    "В меню ручки есть по одному экрану на каждый подключённый внешний экран.",
+    "В разделе «О программе» теперь есть ссылка на WeeJ, версию TheeJ для Windows."
+  ],
+  "uk": [
+    "«Зберегти» тепер називається «Застосувати» і доступне, лише коли є що застосовувати. «Закрити» і «Застосувати» розташовані внизу кожної вкладки.",
+    "Перетягніть картку ручки за захват, щоб перенести її завдання на іншу ручку.",
+    "Під час зміни профілю його назва з’являється на екрані.",
+    "Натисніть іконку в рядку меню, щоб відкрити параметри. Правий клік або клік із Control відкриває меню.",
+    "Кількість ручок більше не обмежена: після Z ідуть A2, B2 і так далі.",
+    "У меню ручки є по одному екрану на кожен під’єднаний зовнішній екран.",
+    "У розділі «Про застосунок» тепер є посилання на WeeJ, версію TheeJ для Windows."
+  ],
+  "zh": [
+    "“存储”现在叫“应用”，只有在有内容可应用时才能点按。“关闭”和“应用”位于每个标签页的底部。",
+    "拖动旋钮卡片上的把手，可以把它的任务移到另一个旋钮上。",
+    "切换配置方案时，屏幕上会显示它的名称。",
+    "点按菜单栏图标会打开“设置”，右键点按或按住 Control 点按会打开菜单。",
+    "旋钮数量不再有上限：Z 之后是 A2、B2，依此类推。",
+    "旋钮的菜单会为每个已连接的外接屏幕列出一个屏幕。",
+    "“关于”现在链接到 WeeJ，即 Windows 版 TheeJ。"
+  ]
+}

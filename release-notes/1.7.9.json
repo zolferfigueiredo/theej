@@ -1,0 +1,52 @@
+{
+  "version": "1.7.9",
+  "date": "2026-10-04",
+  "de": [
+    "Updates werden jetzt über die Releases auf GitHub gefunden und geladen.",
+    "Beim Öffnen von TheeJ oder beim erneuten Verbinden des Boards werden Lautstärke, Helligkeit und Co. nicht mehr auf die aktuelle Position der Regler gesetzt. Ein Regler ändert erst etwas, wenn du ihn drehst."
+  ],
+  "en": [
+    "Updates are now found and downloaded from GitHub releases.",
+    "Opening TheeJ or reconnecting the board no longer sets your volume, brightness and the rest to wherever the knobs happen to be. A knob changes something only once you turn it."
+  ],
+  "es": [
+    "Las actualizaciones ahora se buscan y se descargan desde los lanzamientos de GitHub.",
+    "Al abrir TheeJ o reconectar la placa, el volumen, el brillo y lo demás ya no se ajustan a la posición en la que estén los controles. Un control solo cambia algo cuando lo giras."
+  ],
+  "fr": [
+    "Les mises à jour sont désormais trouvées et téléchargées depuis les versions publiées sur GitHub.",
+    "Ouvrir TheeJ ou reconnecter le boîtier ne règle plus le volume, la luminosité et le reste sur la position où se trouvent les boutons. Un bouton ne change quelque chose qu’une fois tourné."
+  ],
+  "it": [
+    "Gli aggiornamenti ora vengono cercati e scaricati dalle release di GitHub.",
+    "Aprire TheeJ o ricollegare la scheda non imposta più volume, luminosità e il resto sulla posizione in cui si trovano le manopole. Una manopola cambia qualcosa solo quando la ruoti."
+  ],
+  "ja": [
+    "アップデートの確認とダウンロードは GitHub のリリースから行うようになりました。",
+    "TheeJ を開いたりボードを再接続したりしても、音量や輝度などがノブの現在位置に設定されなくなりました。ノブは回したときだけ何かを変更します。"
+  ],
+  "ko": [
+    "업데이트를 이제 GitHub 릴리스에서 확인하고 내려받습니다.",
+    "TheeJ를 열거나 보드를 다시 연결해도 음량과 밝기 등이 노브의 현재 위치로 바뀌지 않습니다. 노브는 돌릴 때만 무언가를 바꿉니다."
+  ],
+  "pl": [
+    "Uaktualnienia są teraz wyszukiwane i pobierane z wydań na GitHubie.",
+    "Otwarcie TheeJ lub ponowne połączenie płytki nie ustawia już głośności, jasności i reszty według bieżącego położenia pokręteł. Pokrętło coś zmienia dopiero po obróceniu."
+  ],
+  "pt": [
+    "As atualizações agora são encontradas e baixadas dos lançamentos do GitHub.",
+    "Abrir o TheeJ ou reconectar a placa não ajusta mais o volume, o brilho e o resto para onde os botões estiverem. Um botão só muda algo quando você o gira."
+  ],
+  "ru": [
+    "Обновления теперь ищутся и загружаются из релизов на GitHub.",
+    "Открытие TheeJ или переподключение платы больше не выставляет громкость, яркость и остальное по текущему положению ручек. Ручка что-то меняет, только когда вы её поворачиваете."
+  ],
+  "uk": [
+    "Оновлення тепер шукаються і завантажуються з випусків на GitHub.",
+    "Відкриття TheeJ або повторне під’єднання плати більше не виставляє гучність, яскравість та інше за поточним положенням ручок. Ручка щось змінює, лише коли ви її повертаєте."
+  ],
+  "zh": [
+    "现在会从 GitHub 的发布页面查找并下载更新。",
+    "打开 TheeJ 或重新连接板子时，不再把音量、亮度等设成旋钮当前所在的位置。旋钮只有在你转动之后才会改变设置。"
+  ]
+}

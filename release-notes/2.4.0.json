@@ -1,0 +1,52 @@
+{
+  "version": "2.4.0",
+  "date": "2026-10-16",
+  "de": [
+    "Eine neue Info-Seite: Symbol, Name, Urheber, Version, die Suche nach Updates, ein Link zur Website und ein Button „Spendier mir einen Kaffee“, alles in einer zentrierten Spalte.",
+    "Info verlinkt außerdem auf WeeJ für Windows und auf deej, das TheeJ inspiriert hat."
+  ],
+  "en": [
+    "A new About page: the icon, the name, who made it, the version, Check for updates, a Website link and a Buy me a coffee button, in one centred column.",
+    "About also links to WeeJ for Windows and to deej, which inspired TheeJ."
+  ],
+  "es": [
+    "Una nueva página «Acerca de»: el icono, el nombre, quién lo hizo, la versión, Buscar actualizaciones, un enlace al sitio web y un botón «Invítame a un café», en una sola columna centrada.",
+    "«Acerca de» también enlaza con WeeJ para Windows y con deej, que inspiró TheeJ."
+  ],
+  "fr": [
+    "Une nouvelle page À propos : l’icône, le nom, l’auteur, la version, la recherche de mises à jour, un lien vers le site web et un bouton « Offrez-moi un café », en une seule colonne centrée.",
+    "À propos renvoie aussi vers WeeJ pour Windows et vers deej, qui a inspiré TheeJ."
+  ],
+  "it": [
+    "Una nuova pagina Informazioni: l’icona, il nome, l’autore, la versione, Cerca aggiornamenti, un link al sito web e un pulsante «Offrimi un caffè», in un’unica colonna centrata.",
+    "Informazioni rimanda anche a WeeJ per Windows e a deej, che ha ispirato TheeJ."
+  ],
+  "ja": [
+    "「このアプリについて」を一新しました。アイコン、名前、作者、バージョン、アップデートの確認、Web サイトへのリンク、「コーヒーをおごる」ボタンが、中央の 1 列に並びます。",
+    "Windows 版の WeeJ と、TheeJ のきっかけになった deej へのリンクも載っています。"
+  ],
+  "ko": [
+    "‘정보’ 페이지가 새로워졌습니다. 아이콘, 이름, 만든 사람, 버전, 업데이트 확인, 웹사이트 링크, ‘커피 한 잔 사 주기’ 버튼이 한 열로 가운데에 놓입니다.",
+    "Windows용 WeeJ와 TheeJ에 영감을 준 deej로 가는 링크도 있습니다."
+  ],
+  "pl": [
+    "Nowa strona Informacje: ikona, nazwa, autor, wersja, sprawdzanie uaktualnień, odnośnik do strony i przycisk „Postaw mi kawę”, wszystko w jednej wyśrodkowanej kolumnie.",
+    "Informacje prowadzą też do WeeJ dla Windows i do deej, które zainspirowało TheeJ."
+  ],
+  "pt": [
+    "Uma nova página Sobre: o ícone, o nome, quem fez, a versão, Buscar atualizações, um link para o site e um botão «Me pague um café», em uma coluna centralizada.",
+    "Sobre também tem links para o WeeJ para Windows e para o deej, que inspirou o TheeJ."
+  ],
+  "ru": [
+    "Новая страница «О программе»: значок, название, автор, версия, проверка обновлений, ссылка на сайт и кнопка «Угостите меня кофе» в одном центрированном столбце.",
+    "Там же есть ссылки на WeeJ для Windows и на deej, который вдохновил TheeJ."
+  ],
+  "uk": [
+    "Нова сторінка «Про застосунок»: іконка, назва, автор, версія, перевірка оновлень, посилання на сайт і кнопка «Пригостіть мене кавою» в одному центрованому стовпці.",
+    "Там також є посилання на WeeJ для Windows і на deej, що надихнув TheeJ."
+  ],
+  "zh": [
+    "全新的“关于”页面：图标、名称、作者、版本、检查更新、网站链接和“请我喝杯咖啡”按钮，居中排成一列。",
+    "“关于”还链接到 Windows 版 WeeJ，以及启发了 TheeJ 的 deej。"
+  ]
+}

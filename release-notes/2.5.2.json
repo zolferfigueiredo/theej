@@ -1,0 +1,16 @@
+{
+  "version": "2.5.2",
+  "date": "2026-10-21",
+  "de": ["Verbesserungen im Hintergrund; an der Bedienung von TheeJ ändert sich nichts."],
+  "en": ["Behind-the-scenes improvements; nothing changes in how TheeJ works."],
+  "es": ["Mejoras entre bastidores; nada cambia en el funcionamiento de TheeJ."],
+  "fr": ["Améliorations en coulisses ; rien ne change dans le fonctionnement de TheeJ."],
+  "it": ["Miglioramenti dietro le quinte; nulla cambia nel modo in cui funziona TheeJ."],
+  "ja": ["内部的な改善です。TheeJ の使い方は変わりません。"],
+  "ko": ["내부 개선입니다. TheeJ의 사용 방법은 달라지지 않습니다."],
+  "pl": ["Ulepszenia za kulisami; nic się nie zmienia w działaniu TheeJ."],
+  "pt": ["Melhorias nos bastidores; nada muda no funcionamento do TheeJ."],
+  "ru": ["Улучшения под капотом; работа TheeJ не меняется."],
+  "uk": ["Покращення під капотом; робота TheeJ не змінюється."],
+  "zh": ["幕后改进；TheeJ 的使用方式没有变化。"]
+}

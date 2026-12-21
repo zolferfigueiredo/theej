@@ -1,0 +1,52 @@
+{
+  "version": "2.7.1",
+  "date": "2026-11-20",
+  "de": [
+    "Das Fenster des Disk-Images hat jetzt das Standardaussehen: ein warmgrauer Hintergrund mit orangefarbenem Schein, und jeder Name steht auf einem hellen Feld, damit er lesbar bleibt.",
+    "Solange eine Beta läuft, zeigt „Info“ den Schalter „Nach Betaversionen suchen“, standardmäßig an. Ist er aus, sucht die Beta nur nach Releases."
+  ],
+  "en": [
+    "The disk image window has the standard look: a warm grey background with an orange glow, and each name on a light box so it stays readable.",
+    "While a beta runs, About shows a Check for beta releases switch, on by default. Off, the beta looks for releases only."
+  ],
+  "es": [
+    "La ventana de la imagen de disco tiene el aspecto estándar: un fondo gris cálido con un resplandor naranja, y cada nombre sobre un recuadro claro para que se lea bien.",
+    "Mientras se ejecuta una beta, «Acerca de» muestra un interruptor «Buscar versiones beta», activado por defecto. Desactivado, la beta busca solo versiones finales."
+  ],
+  "fr": [
+    "La fenêtre de l’image disque adopte l’aspect standard : un fond gris chaud avec une lueur orange, et chaque nom sur un cartouche clair pour rester lisible.",
+    "Quand une bêta est en cours, À propos affiche un interrupteur « Rechercher les versions bêta », activé par défaut. Désactivé, la bêta ne cherche que les versions finales."
+  ],
+  "it": [
+    "La finestra dell’immagine disco ha l’aspetto standard: uno sfondo grigio caldo con un bagliore arancione, e ogni nome su un riquadro chiaro per restare leggibile.",
+    "Mentre è in esecuzione una beta, Informazioni mostra un interruttore «Cerca versioni beta», attivo di default. Se è disattivato, la beta cerca solo le versioni finali."
+  ],
+  "ja": [
+    "ディスクイメージのウインドウが標準的な見た目になりました。暖かいグレーの背景にオレンジ色の光があり、各名前は明るい枠の上に置かれて読みやすくなっています。",
+    "ベータ版の実行中は、「このアプリについて」に「ベータ版を確認」のスイッチが表示されます。初期状態ではオンで、オフにすると正式版だけを探します。"
+  ],
+  "ko": [
+    "디스크 이미지 창이 표준 디자인이 되었습니다. 따뜻한 회색 배경에 주황색 빛이 있고, 각 이름은 밝은 상자 위에 놓여 읽기 쉽습니다.",
+    "베타 버전이 실행 중일 때 ‘정보’에 ‘베타 버전 확인’ 스위치가 나타납니다. 기본값은 켜짐이며, 끄면 정식 버전만 찾습니다."
+  ],
+  "pl": [
+    "Okno obrazu dysku ma standardowy wygląd: ciepłe szare tło z pomarańczową poświatą, a każda nazwa jest na jasnym polu, żeby dało się ją czytać.",
+    "Gdy działa wersja beta, Informacje pokazują przełącznik „Sprawdzaj wersje beta”, domyślnie włączony. Po wyłączeniu beta szuka tylko wydań stabilnych."
+  ],
+  "pt": [
+    "A janela da imagem de disco tem o visual padrão: fundo cinza quente com um brilho laranja, e cada nome sobre uma caixa clara para continuar legível.",
+    "Enquanto uma beta está em execução, Sobre mostra um interruptor «Buscar versões beta», ativado por padrão. Desativado, a beta procura só versões finais."
+  ],
+  "ru": [
+    "Окно образа диска получило стандартный вид: тёплый серый фон с оранжевым свечением, а каждое имя стоит на светлой плашке, чтобы его было легко читать.",
+    "Пока работает бета-версия, в разделе «О программе» есть переключатель «Проверять бета-версии», по умолчанию включённый. Если выключить, бета-версия ищет только обычные релизы."
+  ],
+  "uk": [
+    "Вікно образу диска отримало стандартний вигляд: теплий сірий фон з помаранчевим сяйвом, а кожна назва лежить на світлій плашці, щоб її було легко читати.",
+    "Поки працює бета-версія, у розділі «Про застосунок» є перемикач «Перевіряти бета-версії», типово ввімкнений. Якщо вимкнути, бета-версія шукає лише звичайні випуски."
+  ],
+  "zh": [
+    "磁盘映像窗口采用了标准外观：暖灰色背景配橙色光晕，每个名称都放在浅色底框上，保持清晰可读。",
+    "运行测试版时，“关于”中会出现“检查测试版”开关，默认开启。关闭后，测试版只查找正式版。"
+  ]
+}

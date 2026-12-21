@@ -1,0 +1,52 @@
+{
+  "version": "2.7.0-dac-beta.4",
+  "date": "2026-10-28",
+  "de": [
+    "Eine Beta bietet jetzt die nächste Beta an. Beta 2 hat Beta 3 nie angeboten.",
+    "Die Betas 1 bis 3 finden diese nicht, installiere sie also einmal von Hand. Spätere Betas kommen von selbst."
+  ],
+  "en": [
+    "A beta now offers the next beta. Beta 2 never offered beta 3.",
+    "Betas 1 to 3 cannot find this one, so install it by hand once. Betas after it arrive on their own."
+  ],
+  "es": [
+    "Una beta ahora ofrece la siguiente beta. La beta 2 nunca ofreció la beta 3.",
+    "Las betas 1 a 3 no encuentran esta, así que instálala a mano una vez. Las betas posteriores llegan solas."
+  ],
+  "fr": [
+    "Une bêta propose désormais la bêta suivante. La bêta 2 n’a jamais proposé la bêta 3.",
+    "Les bêtas 1 à 3 ne trouvent pas celle-ci : installez-la à la main une fois. Les bêtas suivantes arrivent toutes seules."
+  ],
+  "it": [
+    "Una beta ora propone la beta successiva. La beta 2 non ha mai proposto la beta 3.",
+    "Le beta da 1 a 3 non trovano questa, quindi installala a mano una volta. Le beta successive arrivano da sole."
+  ],
+  "ja": [
+    "ベータ版が次のベータ版を案内するようになりました。ベータ 2 はベータ 3 を一度も案内しませんでした。",
+    "ベータ 1 から 3 はこのバージョンを見つけられないため、一度だけ手動でインストールしてください。これ以降のベータ版は自動で届きます。"
+  ],
+  "ko": [
+    "베타 버전이 이제 다음 베타 버전을 알려 줍니다. 베타 2는 베타 3을 한 번도 알려 주지 못했습니다.",
+    "베타 1부터 3까지는 이 버전을 찾지 못하므로 한 번은 직접 설치해야 합니다. 이후 베타는 자동으로 도착합니다."
+  ],
+  "pl": [
+    "Wersja beta proponuje teraz następną betę. Beta 2 nigdy nie zaproponowała bety 3.",
+    "Bety od 1 do 3 nie znajdą tej, więc zainstaluj ją ręcznie jeden raz. Kolejne bety przychodzą same."
+  ],
+  "pt": [
+    "Uma beta agora oferece a próxima beta. A beta 2 nunca ofereceu a beta 3.",
+    "As betas 1 a 3 não encontram esta, então instale-a à mão uma vez. As betas seguintes chegam sozinhas."
+  ],
+  "ru": [
+    "Бета-версия теперь предлагает следующую бета-версию. Бета-версия 2 никогда не предлагала бета-версию 3.",
+    "Бета-версии с 1 по 3 не находят эту, поэтому один раз установите её вручную. Последующие бета-версии приходят сами."
+  ],
+  "uk": [
+    "Бета-версія тепер пропонує наступну бета-версію. Бета-версія 2 ніколи не пропонувала бета-версію 3.",
+    "Бета-версії з 1 по 3 не знаходять цю, тому один раз встановіть її вручну. Наступні бета-версії надходять самі."
+  ],
+  "zh": [
+    "测试版现在会提供下一个测试版。测试版 2 从未提供过测试版 3。",
+    "测试版 1 到 3 找不到这个版本，请手动安装一次。之后的测试版会自动送达。"
+  ]
+}

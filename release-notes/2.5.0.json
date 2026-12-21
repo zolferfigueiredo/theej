@@ -1,0 +1,76 @@
+{
+  "version": "2.5.0",
+  "date": "2026-10-16",
+  "de": [
+    "Neue Aufgaben für Regler, wie in WeeJ: Systemsounds (die Lautstärke der Warntöne), Aktive App und Andere Apps. Sie kommen auch aus WeeJ-Profilen und deej-Konfigurationen.",
+    "Der Profilname auf dem Bildschirm zeigt jetzt, an welcher Stelle das Profil steht: ein Punkt pro Profil oder ab zehn Profilen eine Zahl wie 2/12.",
+    "Beim Import eines Windows-Profils bleiben jetzt auch dessen Stopp-Tasten weg, weil ein Mac dafür keine Taste hat, und du wirst darauf hingewiesen.",
+    "„Beim Anmelden starten“ gibt es jetzt auch in den Einstellungen, unter „Sprache“."
+  ],
+  "en": [
+    "New knob jobs, as in WeeJ: System sounds (the alert volume), Focused app and Other apps. They also come in from WeeJ profiles and deej configs.",
+    "The profile name on screen now shows where the profile sits: a dot per profile, or a count like 2/12 past nine.",
+    "Importing a Windows profile now leaves out its Stop buttons too, since a Mac has no key for them, and tells you about them.",
+    "Launch at login is now also in Settings, under Language."
+  ],
+  "es": [
+    "Nuevas tareas para los controles, como en WeeJ: Sonidos del sistema (el volumen de las alertas), App en primer plano y Otras apps. También llegan desde perfiles de WeeJ y configuraciones de deej.",
+    "El nombre del perfil en pantalla ahora muestra su posición: un punto por perfil, o un recuento como 2/12 a partir de diez.",
+    "Al importar un perfil de Windows ahora también se omiten sus botones de parada, porque un Mac no tiene tecla para ellos, y se te avisa.",
+    "«Abrir al iniciar sesión» ahora también está en Ajustes, bajo Idioma."
+  ],
+  "fr": [
+    "De nouveaux rôles pour les boutons, comme dans WeeJ : Sons système (le volume des alertes), App au premier plan et Autres apps. Ils arrivent aussi depuis les profils WeeJ et les configurations deej.",
+    "Le nom du profil à l’écran indique désormais sa place : un point par profil, ou un compte comme 2/12 au-delà de neuf.",
+    "Importer un profil Windows laisse désormais aussi de côté ses boutons Stop, car un Mac n’a pas de touche pour eux, et vous en êtes informé.",
+    "Ouvrir à la connexion est aussi dans les réglages, sous Langue."
+  ],
+  "it": [
+    "Nuovi compiti per le manopole, come in WeeJ: Suoni di sistema (il volume degli avvisi), App in primo piano e Altre app. Arrivano anche dai profili di WeeJ e dalle configurazioni di deej.",
+    "Il nome del profilo sullo schermo ora mostra dove si trova il profilo: un punto per profilo, o un conteggio come 2/12 oltre i nove.",
+    "Importando un profilo Windows ora vengono lasciati fuori anche i suoi pulsanti Stop, perché un Mac non ha un tasto per quelli, e ne vieni informato.",
+    "«Apri all’accesso» ora è anche nelle impostazioni, sotto Lingua."
+  ],
+  "ja": [
+    "WeeJ と同じ新しいノブの操作として、「システムサウンド」（警告音の音量）、「最前面のアプリ」、「その他のアプリ」を追加しました。WeeJ のプロファイルや deej の設定からも読み込まれます。",
+    "画面に出るプロファイル名に、そのプロファイルの位置が表示されるようになりました。プロファイルごとに点が 1 つ、10 個以上なら 2/12 のような数で表します。",
+    "Windows のプロファイルを読み込むときは、Mac に対応するキーがない停止ボタンも除外され、その旨が通知されます。",
+    "「ログイン時に起動」が設定の「言語」の下にも加わりました。"
+  ],
+  "ko": [
+    "WeeJ와 같은 새 노브 작업이 추가되었습니다. 시스템 사운드(경고음 음량), 전면 앱, 다른 앱입니다. WeeJ 프로필과 deej 설정에서도 가져옵니다.",
+    "화면에 나오는 프로필 이름이 이제 프로필의 위치를 보여 줍니다. 프로필마다 점 하나, 9개를 넘으면 2/12 같은 숫자로 표시됩니다.",
+    "Windows 프로필을 가져올 때 Mac에는 해당 키가 없는 중지 버튼도 빠지며, 이를 알려 줍니다.",
+    "‘로그인 시 실행’이 이제 설정의 ‘언어’ 아래에도 있습니다."
+  ],
+  "pl": [
+    "Nowe zadania pokręteł, jak w WeeJ: Dźwięki systemowe (głośność alertów), Aktywna aplikacja i Inne aplikacje. Trafiają też z profili WeeJ i konfiguracji deej.",
+    "Nazwa profilu na ekranie pokazuje teraz jego miejsce: kropkę na profil albo licznik, np. 2/12, powyżej dziewięciu.",
+    "Import profilu z Windows pomija teraz także jego przyciski Stop, bo Mac nie ma dla nich klawisza, i informuje o nich.",
+    "„Uruchamiaj przy logowaniu” jest teraz także w ustawieniach, pod Językiem."
+  ],
+  "pt": [
+    "Novas tarefas para os botões, como no WeeJ: Sons do sistema (o volume dos alertas), App em primeiro plano e Outros apps. Elas também vêm de perfis do WeeJ e de configurações do deej.",
+    "O nome do perfil na tela agora mostra a posição dele: um ponto por perfil, ou uma contagem como 2/12 a partir de dez.",
+    "Ao importar um perfil do Windows, os botões Parar dele também ficam de fora, porque um Mac não tem tecla para isso, e você é avisado.",
+    "«Abrir ao iniciar sessão» agora também está nos Ajustes, abaixo de Idioma."
+  ],
+  "ru": [
+    "Новые задачи для ручек, как в WeeJ: «Звуки системы» (громкость оповещений), «Активное приложение» и «Остальные приложения». Они также загружаются из профилей WeeJ и конфигураций deej.",
+    "Имя профиля на экране теперь показывает его место: точка на каждый профиль или число вроде 2/12, если профилей больше девяти.",
+    "При импорте профиля из Windows теперь пропускаются и его кнопки «Стоп», так как на Mac для них нет клавиши, и вы получаете сообщение об этом.",
+    "«Запускать при входе» теперь есть и в настройках, под пунктом «Язык»."
+  ],
+  "uk": [
+    "Нові завдання для ручок, як у WeeJ: «Системні звуки» (гучність сповіщень), «Активний застосунок» та «Інші застосунки». Вони також надходять із профілів WeeJ і конфігурацій deej.",
+    "Назва профілю на екрані тепер показує його місце: крапка на кожен профіль або число на кшталт 2/12, якщо профілів більше дев’яти.",
+    "Під час імпорту профілю з Windows тепер пропускаються й його кнопки «Стоп», бо на Mac для них немає клавіші, і вас про це повідомляють.",
+    "«Запускати під час входу» тепер є й у параметрах, під пунктом «Мова»."
+  ],
+  "zh": [
+    "与 WeeJ 相同的新旋钮任务：“系统声音”（提示音音量）、“当前应用”和“其他应用”。它们也会从 WeeJ 配置方案和 deej 配置中导入。",
+    "屏幕上的配置方案名称现在会显示它的位置：每个配置方案一个圆点，超过九个时显示 2/12 这样的计数。",
+    "导入 Windows 配置方案时，现在也会略过其停止按钮，因为 Mac 没有对应的按键，并会告知你。",
+    "“登录时启动”现在也出现在“设置”的“语言”下方。"
+  ]
+}
