@@ -1,5 +1,5 @@
 #!/bin/bash
-# Set appVersion in Sources/TheeJ/Version.swift first. Builds dist/TheeJ-<version>.dmg, signs and notarizes it with Developer ID,
+# Set appVersion in Sources/TheeJ/Version.swift and write release-notes/<version>.json first. Builds dist/TheeJ-<version>.dmg, signs and notarizes it with Developer ID,
 # then publishes it as a GitHub release of the current commit, which must be pushed.
 # .github/workflows/release.yml runs it in two halves on every push to main:
 #   ./release.sh build  the tests and the unsigned dist/dmg/TheeJ.app, on GitHub's Mac
@@ -27,6 +27,9 @@ case $VERSION in *-*) PRERELEASE=(--prerelease) ;; esac
 case "${GITHUB_REF_NAME:-}" in *-beta)
   [ ${#PRERELEASE[@]} -gt 0 ] || { echo "$GITHUB_REF_NAME publishes betas only, and $VERSION isn't one."; exit 0; } ;;
 esac
+# What changed, one list of lines per language: the app shows it before it updates, and the release shows the English.
+NOTES="release-notes/$VERSION.json"
+[ -f "$NOTES" ] || { echo "$NOTES is missing: what changed in $VERSION, in every language."; exit 1; }
 
 # The build half.
 if [ "$MODE" != sign ]; then
@@ -64,6 +67,15 @@ echo "Release ready: $DMG"
   loc=$(curl -fsS -o /dev/null -w '%{redirect_url}' --data-urlencode "url=https://theej.zolfer.com/$NAME-$VERSION.dmg" https://url.zolfer.com/dmg)
   echo "Download link: https://url.zolfer.com/${loc##*c=}"
 }
-# The apps learn the newest version from releases/latest/download/latest.json, the same file the website serves.
-printf '{"version": "%s"}\n' "$VERSION" > dist/latest.json
-gh release create "v$VERSION" "$DMG" dist/latest.json -R zolferfigueiredo/theej --target "$(git rev-parse HEAD)" --title "$NAME $VERSION" --generate-notes "${PRERELEASE[@]}"
+# The apps learn the newest version from releases/latest/download/latest.json, the same file the website reads, and show
+# the notes of each version after theirs: the newest 20 in release-notes/, newest first, as sort -V orders a beta's "-"
+# written "~". A release leaves the betas' notes out, a beta keeps them. Older apps read only "version".
+files=()
+for version in $(cd release-notes && printf '%s\n' *.json | sed 's/\.json$//;s/-/~/' | sort -rV | sed 's/~/-/'); do
+  case $version in *-*) [ ${#PRERELEASE[@]} -gt 0 ] || continue ;; esac
+  files+=("release-notes/$version.json")
+  [ ${#files[@]} -lt 20 ] || break
+done
+jq -cn --arg version "$VERSION" '{version: $version, notes: [inputs]}' "${files[@]}" > dist/latest.json
+jq -r '.en[] | "- " + .' "$NOTES" > dist/notes.md
+gh release create "v$VERSION" "$DMG" dist/latest.json -R zolferfigueiredo/theej --target "$(git rev-parse HEAD)" --title "$NAME $VERSION" --notes-file dist/notes.md "${PRERELEASE[@]}"

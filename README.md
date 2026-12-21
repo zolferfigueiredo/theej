@@ -226,7 +226,8 @@ small Swift app that speaks the same serial protocol and drives macOS instead.
   An update installs only if it's signed by the same developer, and only into the copy in
   Applications. While it installs, a window shows each step under a loading bar; **Reopen** then
   starts the new version. When an automatic check finds a new version, a notification says so once;
-  clicking it offers Update Now.
+  clicking it offers Update Now. Before you choose, the question lists what's new in each version
+  since yours, in the app's language.
 - Only one copy runs at a time. Opening TheeJ again while it runs, from Finder, Spotlight or `open`,
   brings up Settings, which is the way back with the menu bar icon hidden.
 
@@ -422,7 +423,12 @@ in [Version.swift](Sources/TheeJ/Version.swift). The app and the DMG are signed 
 notarized and stapled, and the DMG is published as a GitHub release of the current commit, which
 must be pushed. Notarization needs a one-time `xcrun notarytool store-credentials bihan` with an App
 Store Connect API key, as the top of `release.sh` shows; ClaudioStat uses the same profile.
+The release's text is the English notes, and its `latest.json` carries the notes of the newest 20
+versions (betas only in a beta), which the app shows before it updates.
 `./release.sh --url` also makes the permanent url.zolfer.com download link.
+
+Each version's notes are `release-notes/<version>.json`: its `version`, its `date` and, for each of
+the 12 languages, the same lines saying what changed. Write it in the pull request that raises the version.
 
 Every push to `main` whose version isn't released yet is released by `.github/workflows/release.yml`. GitHub's Mac runs `./release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./release.sh sign`, so the key never leaves its keychain. A pull request that changes the release files runs only the build half. The runner, set up once on that Mac:
 
@@ -433,8 +439,8 @@ Every push to `main` whose version isn't released yet is released by `.github/wo
 
 While that Mac is off or logged out, the sign job waits; Re-run failed jobs retries it with the same build.
 
-**CI** builds and tests every pull request on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, and fails a pull request that changes the app without
-raising `appVersion` in `Sources/TheeJ/Version.swift`.
+**CI** builds and tests every pull request on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, fails a pull request that changes the app without
+raising `appVersion` in `Sources/TheeJ/Version.swift`, and fails one whose version has no release notes.
 
 <details>
 <summary><b>Tuning</b></summary>
