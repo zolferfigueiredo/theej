@@ -6,7 +6,7 @@
 #   ./release.sh sign   Developer ID, the DMG, notarization and the release, on the self-hosted runner on z's Mac
 # With neither it does both, by hand. Both stop early when this version is already released.
 # One-time setup, shared with ClaudioStat:
-# xcrun notarytool store-credentials bihan --key <AuthKey.p8> --key-id <id> --issuer <issuer-id>
+# xcrun notarytool store-credentials beehan --key <AuthKey.p8> --key-id <id> --issuer <issuer-id>
 set -e
 cd "$(dirname "$0")"
 MODE=all
@@ -56,7 +56,7 @@ hdiutil create -quiet -volname "$NAME" -srcfolder dist/dmg -format UDZO "$DMG"
 rm -r dist/dmg
 
 codesign --timestamp --sign "$ID" "$DMG"
-xcrun notarytool submit "$DMG" --keychain-profile bihan --wait
+xcrun notarytool submit "$DMG" --keychain-profile beehan --wait
 xcrun stapler staple "$DMG"
 spctl --assess --type open --context context:primary-signature -vv "$DMG"
 echo "Release ready: $DMG"
