@@ -1,0 +1,16 @@
+{
+  "version": "2.6.2",
+  "date": "2026-10-25",
+  "de": ["Die App-Lautstärke funktioniert jetzt auch, wenn die Ausgabe ein Aggregatgerät ist, etwa ein Gerät mit mehreren Ausgängen, bei dem es vorher still blieb. Der Ton läuft über jedes Gerät darin."],
+  "en": ["App volume now works when the Mac’s output is an aggregate device, such as a Multi-Output Device, which used to go silent. It plays on every device in it."],
+  "es": ["El volumen por app ahora funciona cuando la salida del Mac es un dispositivo agregado, como un dispositivo de salida múltiple, que antes se quedaba en silencio. Suena en todos los dispositivos que lo forman."],
+  "fr": ["Le volume par app fonctionne désormais quand la sortie du Mac est un périphérique agrégé, comme un périphérique à sorties multiples, qui restait muet auparavant. Le son passe par chaque périphérique qui le compose."],
+  "it": ["Il volume per app ora funziona quando l’uscita del Mac è un dispositivo aggregato, come un dispositivo a uscita multipla, che prima restava muto. L’audio esce da ogni dispositivo che ne fa parte."],
+  "ja": ["Mac の出力が集積デバイス（マルチ出力デバイスなど）のときにも、アプリごとの音量が働くようになりました。以前は無音になっていました。含まれるすべてのデバイスから音が出ます。"],
+  "ko": ["Mac의 출력이 다중 출력 장치 같은 통합 장치일 때도 앱별 음량이 작동합니다. 전에는 소리가 나지 않았습니다. 포함된 모든 장치에서 소리가 납니다."],
+  "pl": ["Głośność aplikacji działa teraz, gdy wyjściem Maca jest urządzenie zbiorcze, na przykład urządzenie wielowyjściowe, które wcześniej milczało. Dźwięk gra na każdym urządzeniu w nim."],
+  "pt": ["O volume por app agora funciona quando a saída do Mac é um dispositivo agregado, como um dispositivo de saída múltipla, que antes ficava mudo. O som toca em todos os dispositivos dele."],
+  "ru": ["Громкость отдельных приложений теперь работает, когда выход Mac это агрегатное устройство, например устройство с несколькими выходами, которое раньше молчало. Звук идёт на каждое входящее в него устройство."],
+  "uk": ["Гучність окремих застосунків тепер працює, коли вихід Mac це агрегатний пристрій, наприклад пристрій із кількома виходами, який раніше мовчав. Звук іде на кожен пристрій, що входить до нього."],
+  "zh": ["当 Mac 的输出是聚合设备（例如多输出设备）时，应用音量现在可以正常工作，之前这种情况下会没有声音。声音会从其中每个设备播放。"]
+}

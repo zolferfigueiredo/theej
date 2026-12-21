@@ -1,0 +1,100 @@
+{
+  "version": "1.7.3",
+  "date": "2026-10-02",
+  "de": [
+    "Die erste Version: Dreh an einem Regler deines Arduino-Boards, und TheeJ stellt Lautstärke, Mikrofon, Helligkeit und Kontrast der Bildschirme, Night Shift oder die Tastaturbeleuchtung deines Macs ein.",
+    "Ein Regler kann die Lautstärke einer einzelnen App einstellen, und ein Regler kann mehrere Aufgaben gleichzeitig übernehmen.",
+    "Eine Kalibrierung findet deine Regler für dich.",
+    "Profile mit eigenen Tastenkürzeln sowie Tastenkürzel für das nächste und das vorherige Profil.",
+    "TheeJ spricht 12 Sprachen und fragt beim ersten Start, welche du verwenden möchtest.",
+    "Im Menü findest du „Beim Anmelden starten“, „Im Dock behalten“ und die Suche nach Updates."
+  ],
+  "en": [
+    "The first release: turn a knob on your Arduino board and TheeJ sets your Mac’s volume, microphone, screen brightness and contrast, Night Shift or keyboard backlight.",
+    "A knob can set one app’s volume, and one knob can do several jobs at once.",
+    "A calibration finds your knobs for you.",
+    "Profiles with their own shortcuts, and shortcuts for the next and previous profile.",
+    "TheeJ speaks 12 languages and asks which one to use the first time it opens.",
+    "The menu has Launch at login, Keep in Dock and Check for updates."
+  ],
+  "es": [
+    "La primera versión: gira un control de tu placa Arduino y TheeJ ajusta el volumen, el micrófono, el brillo y el contraste de las pantallas, Night Shift o la luz del teclado de tu Mac.",
+    "Un control puede ajustar el volumen de una sola app, y un mismo control puede hacer varias tareas a la vez.",
+    "Una calibración encuentra tus controles por ti.",
+    "Perfiles con sus propios atajos, y atajos para el perfil siguiente y el anterior.",
+    "TheeJ habla 12 idiomas y te pregunta cuál usar la primera vez que se abre.",
+    "El menú incluye Abrir al iniciar sesión, Mantener en el Dock y Buscar actualizaciones."
+  ],
+  "fr": [
+    "La première version : tournez un bouton de votre boîtier Arduino et TheeJ règle le volume, le micro, la luminosité et le contraste des écrans, Night Shift ou le rétroéclairage du clavier de votre Mac.",
+    "Un bouton peut régler le volume d’une seule app, et un même bouton peut remplir plusieurs rôles à la fois.",
+    "Une calibration trouve vos boutons à votre place.",
+    "Des profils avec leurs propres raccourcis, et des raccourcis pour le profil suivant et le précédent.",
+    "TheeJ parle 12 langues et demande laquelle utiliser dès la première ouverture.",
+    "Le menu propose Ouvrir à la connexion, Garder dans le Dock et la recherche de mises à jour."
+  ],
+  "it": [
+    "La prima versione: ruota una manopola della tua scheda Arduino e TheeJ regola il volume, il microfono, la luminosità e il contrasto degli schermi, Night Shift o la retroilluminazione della tastiera del Mac.",
+    "Una manopola può regolare il volume di una singola app, e una stessa manopola può svolgere più compiti insieme.",
+    "Una calibrazione trova le tue manopole al posto tuo.",
+    "Profili con scorciatoie proprie, e scorciatoie per il profilo successivo e quello precedente.",
+    "TheeJ parla 12 lingue e ti chiede quale usare la prima volta che si apre.",
+    "Il menu include Apri all’accesso, Mantieni nel Dock e Cerca aggiornamenti."
+  ],
+  "ja": [
+    "最初のリリースです。Arduino ボードのノブを回すと、TheeJ が Mac の音量、マイク、画面の輝度とコントラスト、Night Shift、キーボードのバックライトを調整します。",
+    "ノブでアプリ 1 つの音量を調整でき、1 つのノブで複数の操作を同時に行えます。",
+    "キャリブレーションでノブを自動的に見つけます。",
+    "プロファイルごとのショートカットと、次のプロファイル・前のプロファイルへ切り替えるショートカットがあります。",
+    "12 言語に対応し、初めて開いたときに使う言語を尋ねます。",
+    "メニューに「ログイン時に起動」「Dock に残す」「アップデートを確認」があります。"
+  ],
+  "ko": [
+    "첫 번째 릴리스입니다. Arduino 보드의 노브를 돌리면 TheeJ가 Mac의 음량, 마이크, 화면 밝기와 대비, Night Shift, 키보드 백라이트를 조절합니다.",
+    "노브 하나로 앱 하나의 음량을 조절할 수 있고, 노브 하나가 여러 작업을 동시에 할 수도 있습니다.",
+    "보정 기능이 노브를 알아서 찾아 줍니다.",
+    "프로필마다 단축키를 지정할 수 있고, 다음 프로필과 이전 프로필로 바꾸는 단축키도 있습니다.",
+    "12개 언어를 지원하며, 처음 열 때 사용할 언어를 물어봅니다.",
+    "메뉴에 ‘로그인 시 실행’, ‘Dock에 유지’, ‘업데이트 확인’이 있습니다."
+  ],
+  "pl": [
+    "Pierwsze wydanie: obróć pokrętło na swojej płytce Arduino, a TheeJ ustawi głośność, mikrofon, jasność i kontrast ekranów, Night Shift lub podświetlenie klawiatury Maca.",
+    "Pokrętło może ustawiać głośność jednej aplikacji, a jedno pokrętło może wykonywać kilka zadań naraz.",
+    "Kalibracja sama znajduje pokrętła.",
+    "Profile z własnymi skrótami oraz skróty do następnego i poprzedniego profilu.",
+    "TheeJ mówi w 12 językach i przy pierwszym uruchomieniu pyta, którego użyć.",
+    "W menu są Uruchamiaj przy logowaniu, Zostaw w Docku i sprawdzanie uaktualnień."
+  ],
+  "pt": [
+    "A primeira versão: gire um botão da sua placa Arduino e o TheeJ ajusta o volume, o microfone, o brilho e o contraste das telas, o Night Shift ou a luz do teclado do Mac.",
+    "Um botão pode ajustar o volume de um único app, e um mesmo botão pode fazer várias tarefas ao mesmo tempo.",
+    "Uma calibração encontra os seus botões por você.",
+    "Perfis com atalhos próprios e atalhos para o perfil seguinte e o anterior.",
+    "O TheeJ fala 12 idiomas e pergunta qual usar na primeira vez que abre.",
+    "O menu tem Abrir ao iniciar sessão, Manter no Dock e Buscar atualizações."
+  ],
+  "ru": [
+    "Первая версия: поверните ручку на плате Arduino, и TheeJ настроит громкость, микрофон, яркость и контраст экранов, Night Shift или подсветку клавиатуры вашего Mac.",
+    "Ручка может менять громкость одного приложения, а одна ручка может выполнять сразу несколько задач.",
+    "Калибровка сама находит ваши ручки.",
+    "Профили с собственными сочетаниями клавиш и сочетания для следующего и предыдущего профиля.",
+    "TheeJ работает на 12 языках и при первом запуске спрашивает, какой использовать.",
+    "В меню есть «Запускать при входе», «Оставить в Dock» и проверка обновлений."
+  ],
+  "uk": [
+    "Перша версія: поверніть ручку на платі Arduino, і TheeJ налаштує гучність, мікрофон, яскравість і контраст екранів, Night Shift або підсвітку клавіатури вашого Mac.",
+    "Ручка може змінювати гучність одного застосунку, а одна ручка може виконувати кілька завдань одночасно.",
+    "Калібрування саме знаходить ваші ручки.",
+    "Профілі з власними комбінаціями клавіш і комбінації для наступного та попереднього профілю.",
+    "TheeJ працює 12 мовами і під час першого запуску питає, якою користуватися.",
+    "У меню є «Запускати під час входу», «Залишити в Dock» і перевірка оновлень."
+  ],
+  "zh": [
+    "第一个版本：转动 Arduino 板上的旋钮，TheeJ 就会调节 Mac 的音量、麦克风、屏幕亮度和对比度、Night Shift 或键盘背光。",
+    "一个旋钮可以调节某个应用的音量，也可以同时负责多项任务。",
+    "校准功能会自动找到你的旋钮。",
+    "每个配置方案都有自己的快捷键，还有切换到下一个和上一个配置方案的快捷键。",
+    "TheeJ 支持 12 种语言，首次打开时会询问使用哪一种。",
+    "菜单中有“登录时启动”“保留在 Dock 中”和“检查更新”。"
+  ]
+}

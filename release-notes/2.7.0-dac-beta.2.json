@@ -1,0 +1,16 @@
+{
+  "version": "2.7.0-dac-beta.2",
+  "date": "2026-10-26",
+  "de": ["Enthält alles aus 2.6.3 und 2.6.4: „Einstellungen“ zuerst im Menü, „Werte anzeigen“ statt „Daten darunter anzeigen“, keine Sprache mehr im Menü und TheeJ im neuen Erscheinungsbild von macOS 26."],
+  "en": ["Includes everything from 2.6.3 and 2.6.4: Settings first in the menu, Show levels instead of Show data below, no Language in the menu, and TheeJ in the new look of macOS 26."],
+  "es": ["Incluye todo lo de 2.6.3 y 2.6.4: «Ajustes» primero en el menú, «Mostrar niveles» en lugar de «Mostrar datos debajo», sin idioma en el menú y TheeJ con el nuevo aspecto de macOS 26."],
+  "fr": ["Inclut tout ce qu’apportent la 2.6.3 et la 2.6.4 : les réglages en tête du menu, « Afficher les niveaux » à la place de « Afficher les données dessous », plus de langue dans le menu et TheeJ dans le nouveau style de macOS 26."],
+  "it": ["Include tutto di 2.6.3 e 2.6.4: Impostazioni in cima al menu, «Mostra i livelli» al posto di «Mostra i dati sotto», niente lingua nel menu e TheeJ nel nuovo aspetto di macOS 26."],
+  "ja": ["2.6.3 と 2.6.4 の内容をすべて含みます。メニューの先頭が「設定」、「データを下に表示」が「レベルを表示」に、メニューから言語がなくなり、macOS 26 の新しい外観になります。"],
+  "ko": ["2.6.3과 2.6.4의 내용을 모두 포함합니다. 메뉴 맨 위의 설정, ‘아래에 데이터 표시’ 대신 ‘레벨 표시’, 메뉴에서 빠진 언어, macOS 26의 새 디자인입니다."],
+  "pl": ["Zawiera wszystko z 2.6.3 i 2.6.4: Ustawienia na początku menu, „Pokaż poziomy” zamiast „Pokaż dane poniżej”, brak języka w menu i nowy wygląd macOS 26."],
+  "pt": ["Inclui tudo das versões 2.6.3 e 2.6.4: Ajustes primeiro no menu, «Mostrar níveis» no lugar de «Mostrar dados abaixo», sem idioma no menu e o TheeJ com o novo visual do macOS 26."],
+  "ru": ["Включает всё из 2.6.3 и 2.6.4: «Настройки» первым пунктом меню, «Показывать уровни» вместо «Показывать данные ниже», без языка в меню и новый вид macOS 26."],
+  "uk": ["Містить усе з 2.6.3 і 2.6.4: «Параметри» першим пунктом меню, «Показувати рівні» замість «Показувати дані нижче», без мови в меню та новий вигляд macOS 26."],
+  "zh": ["包含 2.6.3 和 2.6.4 的全部改动：“设置”位于菜单首位，“显示数值”取代“在下方显示数据”，菜单中不再有语言，并采用 macOS 26 的新外观。"]
+}

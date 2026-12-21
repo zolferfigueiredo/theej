@@ -1,0 +1,16 @@
+{
+  "version": "2.6.0",
+  "date": "2026-10-25",
+  "de": ["Wird die Lautstärke einer App auf 100 % gedreht oder von 100 % weggedreht, setzt ihr Ton nicht mehr kurz aus. Danke an NegussugeN für den Fix."],
+  "en": ["Turning an app’s volume to or from 100% no longer cuts its sound for a moment. Thanks to NegussugeN for the fix."],
+  "es": ["Subir el volumen de una app a 100 % o bajarlo desde 100 % ya no corta su sonido por un instante. Gracias a NegussugeN por la corrección."],
+  "fr": ["Amener le volume d’une app à 100 % ou le baisser depuis 100 % ne coupe plus brièvement son son. Merci à NegussugeN pour le correctif."],
+  "it": ["Portare il volume di un’app a 100% o abbassarlo da 100% non interrompe più il suo audio per un attimo. Grazie a NegussugeN per la correzione."],
+  "ja": ["アプリの音量を 100% にしたり、100% から下げたりしても、音が一瞬途切れなくなりました。修正してくれた NegussugeN さんに感謝します。"],
+  "ko": ["앱의 음량을 100%로 올리거나 100%에서 내려도 소리가 잠깐 끊기지 않습니다. 수정해 준 NegussugeN에게 감사드립니다."],
+  "pl": ["Ustawienie głośności aplikacji na 100% lub zejście ze 100% nie przerywa już na chwilę jej dźwięku. Dziękujemy NegussugeN za poprawkę."],
+  "pt": ["Levar o volume de um app a 100% ou baixá-lo a partir de 100% não corta mais o som dele por um instante. Obrigado a NegussugeN pela correção."],
+  "ru": ["Установка громкости приложения на 100% и уменьшение со 100% больше не обрывают его звук на мгновение. Спасибо NegussugeN за исправление."],
+  "uk": ["Встановлення гучності застосунку на 100% і зменшення зі 100% більше не уривають його звук на мить. Дякуємо NegussugeN за виправлення."],
+  "zh": ["把应用音量调到 100% 或从 100% 调低时，声音不再中断一瞬。感谢 NegussugeN 的修复。"]
+}

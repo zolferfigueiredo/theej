@@ -1,0 +1,64 @@
+{
+  "version": "1.7.7",
+  "date": "2026-10-04",
+  "de": [
+    "Die Zoom-Anzeige erscheint jetzt auf dem Bildschirm, auf dem sich dein Zeiger befindet, nicht nur auf dem Hauptbildschirm.",
+    "Die Einstellungen öffnen sich bei jedem Öffnen auf „Allgemein“.",
+    "⌘A, ⌘C, ⌘V und ⌘X funktionieren jetzt in Textfeldern."
+  ],
+  "en": [
+    "The zoom indicator now appears on the screen your pointer is on, not only on the main screen.",
+    "Settings opens on General each time you open it.",
+    "⌘A, ⌘C, ⌘V and ⌘X now work in text fields."
+  ],
+  "es": [
+    "El indicador de zoom ahora aparece en la pantalla donde está el puntero, no solo en la principal.",
+    "Los ajustes se abren en General cada vez que los abres.",
+    "⌘A, ⌘C, ⌘V y ⌘X ahora funcionan en los campos de texto."
+  ],
+  "fr": [
+    "L’indicateur de zoom s’affiche désormais sur l’écran où se trouve le pointeur, et plus seulement sur l’écran principal.",
+    "Les réglages s’ouvrent sur Général à chaque ouverture.",
+    "⌘A, ⌘C, ⌘V et ⌘X fonctionnent désormais dans les champs de texte."
+  ],
+  "it": [
+    "L’indicatore dello zoom ora compare sullo schermo in cui si trova il puntatore, non solo su quello principale.",
+    "Le impostazioni si aprono su Generali a ogni apertura.",
+    "⌘A, ⌘C, ⌘V e ⌘X ora funzionano nei campi di testo."
+  ],
+  "ja": [
+    "ズームの表示が、メインの画面だけでなく、ポインタのある画面に出るようになりました。",
+    "設定は開くたびに「一般」から始まります。",
+    "テキストフィールドで ⌘A、⌘C、⌘V、⌘X が使えるようになりました。"
+  ],
+  "ko": [
+    "확대/축소 표시가 이제 메인 화면만이 아니라 포인터가 있는 화면에 나타납니다.",
+    "설정은 열 때마다 ‘일반’ 탭으로 열립니다.",
+    "텍스트 필드에서 ⌘A, ⌘C, ⌘V, ⌘X가 이제 작동합니다."
+  ],
+  "pl": [
+    "Wskaźnik powiększenia pojawia się teraz na ekranie, na którym jest wskaźnik myszy, a nie tylko na głównym.",
+    "Ustawienia za każdym razem otwierają się na karcie Ogólne.",
+    "⌘A, ⌘C, ⌘V i ⌘X działają teraz w polach tekstowych."
+  ],
+  "pt": [
+    "O indicador de zoom agora aparece na tela onde está o ponteiro, não só na principal.",
+    "Os ajustes abrem em Geral a cada vez que você os abre.",
+    "⌘A, ⌘C, ⌘V e ⌘X agora funcionam nos campos de texto."
+  ],
+  "ru": [
+    "Индикатор увеличения теперь появляется на том экране, где находится указатель, а не только на главном.",
+    "Настройки каждый раз открываются на вкладке «Основные».",
+    "⌘A, ⌘C, ⌘V и ⌘X теперь работают в текстовых полях."
+  ],
+  "uk": [
+    "Індикатор збільшення тепер з’являється на тому екрані, де розташований вказівник, а не лише на головному.",
+    "Параметри щоразу відкриваються на вкладці «Загальні».",
+    "⌘A, ⌘C, ⌘V і ⌘X тепер працюють у текстових полях."
+  ],
+  "zh": [
+    "缩放指示现在会显示在指针所在的屏幕上，而不只是主屏幕。",
+    "每次打开“设置”，都会回到“通用”。",
+    "文本框中现在可以使用 ⌘A、⌘C、⌘V 和 ⌘X。"
+  ]
+}

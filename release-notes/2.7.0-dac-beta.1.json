@@ -1,0 +1,16 @@
+{
+  "version": "2.7.0-dac-beta.1",
+  "date": "2026-10-25",
+  "de": ["Die Gesamtlautstärke funktioniert jetzt auch an einem Ausgang, dessen Lautstärke macOS nicht einstellen kann, wie bei manchen USB-DACs: TheeJ gibt jede App mit eigener Lautstärke wieder."],
+  "en": ["Master volume now works on an output whose volume macOS can’t set, as on some USB DACs: TheeJ plays every app at its own level."],
+  "es": ["El volumen general ahora funciona en una salida cuyo volumen macOS no puede ajustar, como en algunos DAC USB: TheeJ reproduce cada app con su propio nivel."],
+  "fr": ["Le volume général fonctionne désormais sur une sortie dont macOS ne peut pas régler le volume, comme certains DAC USB : TheeJ joue chaque app à son propre niveau."],
+  "it": ["Il volume principale ora funziona su un’uscita di cui macOS non può regolare il volume, come su alcuni DAC USB: TheeJ riproduce ogni app al proprio livello."],
+  "ja": ["macOS が音量を設定できない出力（一部の USB DAC など）でも、マスター音量が働くようになりました。TheeJ が各アプリを自分のレベルで再生します。"],
+  "ko": ["일부 USB DAC처럼 macOS가 음량을 설정할 수 없는 출력에서도 마스터 음량이 작동합니다. TheeJ가 각 앱을 자체 레벨로 재생합니다."],
+  "pl": ["Głośność główna działa teraz na wyjściu, którego głośności macOS nie może ustawić, jak w niektórych przetwornikach USB DAC: TheeJ odtwarza każdą aplikację z własnym poziomem."],
+  "pt": ["O volume geral agora funciona em uma saída cujo volume o macOS não consegue ajustar, como em alguns DACs USB: o TheeJ toca cada app no seu próprio nível."],
+  "ru": ["Общая громкость теперь работает на выходе, громкость которого macOS не может задать, как у некоторых USB-ЦАП: TheeJ воспроизводит каждое приложение со своим уровнем."],
+  "uk": ["Загальна гучність тепер працює на виході, гучність якого macOS не може задати, як у деяких USB-ЦАП: TheeJ відтворює кожен застосунок зі своїм рівнем."],
+  "zh": ["在 macOS 无法设置音量的输出上（例如某些 USB DAC），主音量现在也能工作：TheeJ 会以自己的音量级别播放每个应用。"]
+}

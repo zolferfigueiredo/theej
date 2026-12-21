@@ -1,0 +1,52 @@
+{
+  "version": "2.6.4",
+  "date": "2026-10-26",
+  "de": [
+    "Unter macOS 26 und neuer verwendet TheeJ jetzt das neue Erscheinungsbild des Systems: Tasten und Tableiste passen zu den Systemeinstellungen.",
+    "Karten in den Einstellungen verwenden dasselbe Grau wie die Systemeinstellungen."
+  ],
+  "en": [
+    "On macOS 26 and later, TheeJ now uses the system’s new look: its buttons and tab bar match System Settings.",
+    "Cards in Settings use the same grey as System Settings."
+  ],
+  "es": [
+    "En macOS 26 y posteriores, TheeJ ahora usa el nuevo aspecto del sistema: sus botones y su barra de pestañas coinciden con Ajustes del Sistema.",
+    "Las tarjetas de los ajustes usan el mismo gris que Ajustes del Sistema."
+  ],
+  "fr": [
+    "Sous macOS 26 et versions ultérieures, TheeJ adopte désormais le nouveau style du système : ses boutons et sa barre d’onglets correspondent à Réglages Système.",
+    "Les cartes des réglages utilisent le même gris que Réglages Système."
+  ],
+  "it": [
+    "Su macOS 26 e successivi, TheeJ ora usa il nuovo aspetto del sistema: pulsanti e barra delle schede corrispondono a Impostazioni di Sistema.",
+    "Le schede nelle impostazioni usano lo stesso grigio di Impostazioni di Sistema."
+  ],
+  "ja": [
+    "macOS 26 以降で、TheeJ がシステムの新しい外観になりました。ボタンやタブバーがシステム設定と揃います。",
+    "設定のカードには、システム設定と同じグレーを使います。"
+  ],
+  "ko": [
+    "macOS 26 이상에서 TheeJ가 시스템의 새 디자인으로 표시됩니다. 버튼과 탭 막대가 시스템 설정과 같아집니다.",
+    "설정의 카드가 시스템 설정과 같은 회색을 씁니다."
+  ],
+  "pl": [
+    "W macOS 26 i nowszych TheeJ używa teraz nowego wyglądu systemu: przyciski i pasek kart pasują do Ustawień systemowych.",
+    "Karty w ustawieniach mają ten sam szary kolor co Ustawienia systemowe."
+  ],
+  "pt": [
+    "No macOS 26 e posteriores, o TheeJ agora usa o novo visual do sistema: botões e barra de abas combinam com os Ajustes do Sistema.",
+    "Os cartões dos ajustes usam o mesmo cinza dos Ajustes do Sistema."
+  ],
+  "ru": [
+    "В macOS 26 и новее TheeJ теперь использует новый вид системы: кнопки и панель вкладок совпадают с «Системными настройками».",
+    "Карточки в настройках используют тот же серый цвет, что и «Системные настройки»."
+  ],
+  "uk": [
+    "У macOS 26 і новіших TheeJ тепер використовує новий вигляд системи: кнопки та панель вкладок збігаються з «Системними параметрами».",
+    "Картки в параметрах мають той самий сірий колір, що й «Системні параметри»."
+  ],
+  "zh": [
+    "在 macOS 26 及更高版本上，TheeJ 现在采用系统的新外观：按钮和标签栏与“系统设置”一致。",
+    "“设置”中的卡片使用与“系统设置”相同的灰色。"
+  ]
+}

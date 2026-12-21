@@ -1,0 +1,52 @@
+{
+  "version": "2.4.1",
+  "date": "2026-10-16",
+  "de": [
+    "In den Einstellungen unter „Allgemein“ enthält „App“ jetzt Sprache und die m1ddc-Zeile, und ein neuer Abschnitt „Menüleiste“ enthält Symbol anzeigen, Profilnamen anzeigen, Profilliste und Symbol.",
+    "„Symbol anzeigen“ ersetzt „Menüleistensymbol ausblenden“: dieselbe Einstellung andersherum, standardmäßig an."
+  ],
+  "en": [
+    "In Settings, General, App now holds Language and the m1ddc row, and a new Menu bar section holds Show icon, Show profile name, Profile list and Icon.",
+    "Show icon replaces Hide menu bar icon: the same setting the other way round, and on by default."
+  ],
+  "es": [
+    "En Ajustes, General, «App» ahora reúne el idioma y la fila de m1ddc, y una sección nueva, «Barra de menús», reúne Mostrar el icono, Mostrar el nombre del perfil, Lista de perfiles e Icono.",
+    "«Mostrar el icono» sustituye a «Ocultar el icono de la barra de menús»: el mismo ajuste al revés, y activado por defecto."
+  ],
+  "fr": [
+    "Dans les réglages, onglet Général, « App » réunit désormais la langue et la ligne m1ddc, et une nouvelle section « Barre des menus » réunit Afficher l’icône, Afficher le nom du profil, Liste des profils et Icône.",
+    "« Afficher l’icône » remplace « Masquer l’icône de la barre des menus » : le même réglage à l’envers, activé par défaut."
+  ],
+  "it": [
+    "Nelle impostazioni, in Generali, «App» ora riunisce la lingua e la riga di m1ddc, e una nuova sezione «Barra dei menu» riunisce Mostra l’icona, Mostra il nome del profilo, Elenco dei profili e Icona.",
+    "«Mostra l’icona» sostituisce «Nascondi l’icona nella barra dei menu»: la stessa impostazione al contrario, attiva di default."
+  ],
+  "ja": [
+    "設定の「一般」で、「アプリ」に言語と m1ddc の行がまとまり、新しい「メニューバー」セクションに「アイコンを表示」「プロファイル名を表示」「プロファイル一覧」「アイコン」がまとまりました。",
+    "「アイコンを表示」は「メニューバーのアイコンを隠す」に代わるもので、同じ設定を逆にしたものです。初期状態ではオンです。"
+  ],
+  "ko": [
+    "설정의 ‘일반’에서 ‘앱’에 언어와 m1ddc 항목이 모였고, 새 ‘메뉴 막대’ 섹션에 ‘아이콘 보기’, ‘프로필 이름 보기’, ‘프로필 목록’, ‘아이콘’이 모였습니다.",
+    "‘아이콘 보기’가 ‘메뉴 막대 아이콘 숨기기’를 대신합니다. 같은 설정을 반대로 바꾼 것이며 기본값은 켜짐입니다."
+  ],
+  "pl": [
+    "W ustawieniach, na karcie Ogólne, sekcja „Aplikacja” zawiera teraz język i wiersz m1ddc, a nowa sekcja „Pasek menu” zawiera Pokazuj ikonę, Pokazuj nazwę profilu, Lista profili i Ikona.",
+    "„Pokazuj ikonę” zastępuje „Ukryj ikonę na pasku menu”: to samo ustawienie na odwrót, domyślnie włączone."
+  ],
+  "pt": [
+    "Em Ajustes, Geral, «App» agora reúne o idioma e a linha do m1ddc, e uma nova seção «Barra de menus» reúne Mostrar ícone, Mostrar nome do perfil, Lista de perfis e Ícone.",
+    "«Mostrar ícone» substitui «Ocultar ícone da barra de menus»: o mesmo ajuste ao contrário, ativado por padrão."
+  ],
+  "ru": [
+    "В настройках, на вкладке «Основные», раздел «Приложение» теперь содержит язык и строку m1ddc, а новый раздел «Строка меню» содержит «Показывать значок», «Показывать имя профиля», «Список профилей» и «Значок».",
+    "«Показывать значок» заменяет «Скрыть значок в строке меню»: та же настройка наоборот, по умолчанию включена."
+  ],
+  "uk": [
+    "У параметрах, на вкладці «Загальні», розділ «Застосунок» тепер містить мову та рядок m1ddc, а новий розділ «Рядок меню» містить «Показувати іконку», «Показувати назву профілю», «Список профілів» та «Іконка».",
+    "«Показувати іконку» замінює «Сховати іконку в рядку меню»: те саме налаштування навпаки, типово ввімкнене."
+  ],
+  "zh": [
+    "在“设置”的“通用”中，“App”现在包含语言和 m1ddc 一行，新增的“菜单栏”部分包含“显示图标”“显示配置方案名称”“配置方案列表”和“图标”。",
+    "“显示图标”取代了“隐藏菜单栏图标”：同一设置反过来，默认开启。"
+  ]
+}

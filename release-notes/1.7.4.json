@@ -1,0 +1,52 @@
+{
+  "version": "1.7.4",
+  "date": "2026-10-03",
+  "de": [
+    "„Im Dock behalten“ fragt jetzt nach, bevor das Dock neu gestartet wird, wobei Bildschirm und Menüleiste kurz flackern.",
+    "TheeJ lässt sich jetzt mit Homebrew installieren."
+  ],
+  "en": [
+    "Keep in Dock now asks before restarting the Dock, which makes the screen and the menu bar blink for a moment.",
+    "TheeJ can now be installed with Homebrew."
+  ],
+  "es": [
+    "«Mantener en el Dock» ahora pregunta antes de reiniciar el Dock, lo que hace parpadear la pantalla y la barra de menús un instante.",
+    "TheeJ ahora se puede instalar con Homebrew."
+  ],
+  "fr": [
+    "« Garder dans le Dock » demande désormais confirmation avant de redémarrer le Dock, ce qui fait clignoter l’écran et la barre des menus un instant.",
+    "TheeJ peut désormais s’installer avec Homebrew."
+  ],
+  "it": [
+    "«Mantieni nel Dock» ora chiede conferma prima di riavviare il Dock, cosa che fa lampeggiare per un attimo lo schermo e la barra dei menu.",
+    "TheeJ ora si può installare con Homebrew."
+  ],
+  "ja": [
+    "「Dock に残す」は、Dock を再起動する前に確認するようになりました。再起動中は画面とメニューバーが一瞬ちらつきます。",
+    "Homebrew で TheeJ をインストールできるようになりました。"
+  ],
+  "ko": [
+    "‘Dock에 유지’가 Dock을 다시 시작하기 전에 먼저 물어봅니다. 다시 시작하는 동안 화면과 메뉴 막대가 잠깐 깜박입니다.",
+    "이제 Homebrew로 TheeJ를 설치할 수 있습니다."
+  ],
+  "pl": [
+    "„Zostaw w Docku” pyta teraz przed ponownym uruchomieniem Docka, przez co ekran i pasek menu na chwilę migają.",
+    "TheeJ można teraz zainstalować przez Homebrew."
+  ],
+  "pt": [
+    "«Manter no Dock» agora pergunta antes de reiniciar o Dock, o que faz a tela e a barra de menus piscarem por um instante.",
+    "O TheeJ agora pode ser instalado com o Homebrew."
+  ],
+  "ru": [
+    "«Оставить в Dock» теперь спрашивает подтверждение перед перезапуском Dock, из-за которого экран и строка меню на мгновение мигают.",
+    "TheeJ теперь можно установить через Homebrew."
+  ],
+  "uk": [
+    "«Залишити в Dock» тепер питає підтвердження перед перезапуском Dock, через який екран і рядок меню на мить блимають.",
+    "TheeJ тепер можна встановити через Homebrew."
+  ],
+  "zh": [
+    "“保留在 Dock 中”现在会先询问，再重新启动 Dock；重启时屏幕和菜单栏会闪一下。",
+    "现在可以用 Homebrew 安装 TheeJ。"
+  ]
+}

@@ -423,8 +423,8 @@ in [Version.swift](Sources/TheeJ/Version.swift). The app and the DMG are signed 
 notarized and stapled, and the DMG is published as a GitHub release of the current commit, which
 must be pushed. Notarization needs a one-time `xcrun notarytool store-credentials bihan` with an App
 Store Connect API key, as the top of `release.sh` shows; ClaudioStat uses the same profile.
-The release's text is the English notes, and its `latest.json` carries the notes of the newest 20
-versions (betas only in a beta), which the app shows before it updates.
+The release's text is the English notes, and its `latest.json` carries the notes of every
+version (betas only in a beta), which the app shows before it updates.
 `./release.sh --url` also makes the permanent url.zolfer.com download link.
 
 Each version's notes are `release-notes/<version>.json`: its `version`, its `date` and, for each of

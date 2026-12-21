@@ -68,13 +68,12 @@ echo "Release ready: $DMG"
   echo "Download link: https://url.zolfer.com/${loc##*c=}"
 }
 # The apps learn the newest version from releases/latest/download/latest.json, the same file the website reads, and show
-# the notes of each version after theirs: the newest 20 in release-notes/, newest first, as sort -V orders a beta's "-"
+# the notes of each version after theirs: every version in release-notes/, newest first, as sort -V orders a beta's "-"
 # written "~". A release leaves the betas' notes out, a beta keeps them. Older apps read only "version".
 files=()
 for version in $(cd release-notes && printf '%s\n' *.json | sed 's/\.json$//;s/-/~/' | sort -rV | sed 's/~/-/'); do
   case $version in *-*) [ ${#PRERELEASE[@]} -gt 0 ] || continue ;; esac
   files+=("release-notes/$version.json")
-  [ ${#files[@]} -lt 20 ] || break
 done
 jq -cn --arg version "$VERSION" '{version: $version, notes: [inputs]}' "${files[@]}" > dist/latest.json
 jq -r '.en[] | "- " + .' "$NOTES" > dist/notes.md

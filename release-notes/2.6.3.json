@@ -1,0 +1,76 @@
+{
+  "version": "2.6.3",
+  "date": "2026-10-26",
+  "de": [
+    "„Einstellungen“ ist jetzt der erste Eintrag im Menü.",
+    "„Daten darunter anzeigen“ heißt jetzt „Werte anzeigen“ und erscheint nur, solange ein Board verbunden ist.",
+    "Die Sprache steht nicht mehr im Menü, sondern nur noch in den Einstellungen.",
+    "Der Tab „Boards“ behält die Breite von „Allgemein“, wenn kein Board verbunden ist."
+  ],
+  "en": [
+    "Settings is now the first item in the menu.",
+    "Show data below is now called Show levels, and it appears only while a board is connected.",
+    "Language is no longer in the menu. It stays in Settings.",
+    "The Boards tab keeps General’s width when no board is connected."
+  ],
+  "es": [
+    "«Ajustes» es ahora la primera opción del menú.",
+    "«Mostrar datos debajo» ahora se llama «Mostrar niveles» y solo aparece mientras hay una placa conectada.",
+    "El idioma ya no está en el menú; sigue en Ajustes.",
+    "La pestaña Placas mantiene el ancho de General cuando no hay ninguna placa conectada."
+  ],
+  "fr": [
+    "Les réglages sont désormais le premier élément du menu.",
+    "« Afficher les données dessous » devient « Afficher les niveaux » et n’apparaît que lorsqu’un boîtier est connecté.",
+    "La langue n’est plus dans le menu ; elle reste dans les réglages.",
+    "L’onglet Boîtiers garde la largeur de Général quand aucun boîtier n’est connecté."
+  ],
+  "it": [
+    "Impostazioni è ora la prima voce del menu.",
+    "«Mostra i dati sotto» ora si chiama «Mostra i livelli» e compare solo mentre una scheda è collegata.",
+    "La lingua non è più nel menu; resta nelle impostazioni.",
+    "La sezione Schede mantiene la larghezza di Generali quando nessuna scheda è collegata."
+  ],
+  "ja": [
+    "メニューの先頭の項目が「設定」になりました。",
+    "「データを下に表示」は「レベルを表示」という名前になり、ボードが接続されている間だけ表示されます。",
+    "言語はメニューから外れ、設定にだけ残ります。",
+    "ボードが接続されていないとき、「ボード」タブは「一般」と同じ幅を保ちます。"
+  ],
+  "ko": [
+    "설정이 이제 메뉴의 첫 번째 항목입니다.",
+    "‘아래에 데이터 표시’의 이름이 ‘레벨 표시’로 바뀌었고, 보드가 연결되어 있을 때만 나타납니다.",
+    "언어가 메뉴에서 빠지고 설정에만 남습니다.",
+    "보드가 연결되어 있지 않을 때 ‘보드’ 탭이 ‘일반’ 탭과 같은 너비를 유지합니다."
+  ],
+  "pl": [
+    "Ustawienia są teraz pierwszą pozycją w menu.",
+    "„Pokaż dane poniżej” nazywa się teraz „Pokaż poziomy” i pojawia się tylko wtedy, gdy płytka jest podłączona.",
+    "Języka nie ma już w menu; został w ustawieniach.",
+    "Karta Płytki zachowuje szerokość karty Ogólne, gdy żadna płytka nie jest podłączona."
+  ],
+  "pt": [
+    "Ajustes agora é o primeiro item do menu.",
+    "«Mostrar dados abaixo» agora se chama «Mostrar níveis» e só aparece enquanto há uma placa conectada.",
+    "O idioma não está mais no menu; continua nos Ajustes.",
+    "A aba Placas mantém a largura de Geral quando nenhuma placa está conectada."
+  ],
+  "ru": [
+    "«Настройки» теперь первый пункт меню.",
+    "«Показывать данные ниже» теперь называется «Показывать уровни» и появляется, только пока подключена плата.",
+    "Языка больше нет в меню; он остался в настройках.",
+    "Вкладка «Платы» сохраняет ширину вкладки «Основные», когда ни одна плата не подключена."
+  ],
+  "uk": [
+    "«Параметри» тепер перший пункт меню.",
+    "«Показувати дані нижче» тепер називається «Показувати рівні» і з’являється, лише поки під’єднана плата.",
+    "Мови більше немає в меню; вона залишилася в параметрах.",
+    "Вкладка «Плати» зберігає ширину вкладки «Загальні», коли жодну плату не під’єднано."
+  ],
+  "zh": [
+    "“设置”现在是菜单中的第一项。",
+    "“在下方显示数据”现在叫“显示数值”，只在设备板已连接时出现。",
+    "语言不再出现在菜单中，仍可在“设置”里更改。",
+    "没有连接设备板时，“设备板”标签页保持与“通用”相同的宽度。"
+  ]
+}

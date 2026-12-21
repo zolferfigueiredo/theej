@@ -1,0 +1,52 @@
+{
+  "version": "2.7.0",
+  "date": "2026-11-03",
+  "de": [
+    "Die Gesamtlautstärke funktioniert jetzt auch an einem Ausgang, dessen Lautstärke macOS nicht einstellen kann, wie bei manchen USB-DACs: TheeJ gibt jede App mit eigener Lautstärke wieder.",
+    "Die Einstellungen fragen nach der Erlaubnis zur Audioaufnahme, wenn „Gesamtlautstärke“ eine Aufgabe ist und der Ausgang keine eigene Lautstärke hat."
+  ],
+  "en": [
+    "Master volume now works on an output whose volume macOS can’t set, as on some USB DACs: TheeJ plays every app at its own level.",
+    "Settings asks for permission to capture audio when Master volume is a job and the output has no volume of its own."
+  ],
+  "es": [
+    "El volumen general ahora funciona en una salida cuyo volumen macOS no puede ajustar, como en algunos DAC USB: TheeJ reproduce cada app con su propio nivel.",
+    "Los ajustes piden permiso para capturar audio cuando «Volumen general» es una tarea y la salida no tiene volumen propio."
+  ],
+  "fr": [
+    "Le volume général fonctionne désormais sur une sortie dont macOS ne peut pas régler le volume, comme certains DAC USB : TheeJ joue chaque app à son propre niveau.",
+    "Les réglages demandent l’autorisation de capturer l’audio quand « Volume général » est un rôle et que la sortie n’a pas de volume propre."
+  ],
+  "it": [
+    "Il volume principale ora funziona su un’uscita di cui macOS non può regolare il volume, come su alcuni DAC USB: TheeJ riproduce ogni app al proprio livello.",
+    "Le impostazioni chiedono il permesso di catturare l’audio quando «Volume principale» è un compito e l’uscita non ha un volume proprio."
+  ],
+  "ja": [
+    "macOS が音量を設定できない出力（一部の USB DAC など）でも、マスター音量が働くようになりました。TheeJ が各アプリを自分のレベルで再生します。",
+    "マスター音量を操作に割り当てていて、出力に独自の音量がない場合は、設定で音声キャプチャの許可を求めます。"
+  ],
+  "ko": [
+    "일부 USB DAC처럼 macOS가 음량을 설정할 수 없는 출력에서도 마스터 음량이 작동합니다. TheeJ가 각 앱을 자체 레벨로 재생합니다.",
+    "마스터 음량을 작업으로 지정했는데 출력에 자체 음량이 없으면, 설정에서 오디오 캡처 권한을 요청합니다."
+  ],
+  "pl": [
+    "Głośność główna działa teraz na wyjściu, którego głośności macOS nie może ustawić, jak w niektórych przetwornikach USB DAC: TheeJ odtwarza każdą aplikację z własnym poziomem.",
+    "Ustawienia proszą o zgodę na przechwytywanie dźwięku, gdy zadaniem jest Głośność główna, a wyjście nie ma własnej głośności."
+  ],
+  "pt": [
+    "O volume geral agora funciona em uma saída cujo volume o macOS não consegue ajustar, como em alguns DACs USB: o TheeJ toca cada app no seu próprio nível.",
+    "Os ajustes pedem permissão para capturar áudio quando «Volume geral» é uma tarefa e a saída não tem volume próprio."
+  ],
+  "ru": [
+    "Общая громкость теперь работает на выходе, громкость которого macOS не может задать, как у некоторых USB-ЦАП: TheeJ воспроизводит каждое приложение со своим уровнем.",
+    "Настройки запрашивают разрешение на захват звука, когда задача это «Общая громкость», а у выхода нет собственной громкости."
+  ],
+  "uk": [
+    "Загальна гучність тепер працює на виході, гучність якого macOS не може задати, як у деяких USB-ЦАП: TheeJ відтворює кожен застосунок зі своїм рівнем.",
+    "Параметри запитують дозвіл на захоплення звуку, коли завдання це «Загальна гучність», а вихід не має власної гучності."
+  ],
+  "zh": [
+    "在 macOS 无法设置音量的输出上（例如某些 USB DAC），主音量现在也能工作：TheeJ 会以自己的音量级别播放每个应用。",
+    "当“主音量”被设为任务、而输出本身没有音量时，“设置”会请求音频捕获权限。"
+  ]
+}

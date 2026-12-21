@@ -1,0 +1,16 @@
+{
+  "version": "2.6.5",
+  "date": "2026-10-28",
+  "de": ["⌘W und ⌘Q schließen jetzt das vorderste Fenster, statt nichts zu tun. TheeJ läuft weiter und das Symbol bleibt."],
+  "en": ["⌘W and ⌘Q now close the window in front instead of doing nothing. TheeJ keeps running and its icon stays."],
+  "es": ["⌘W y ⌘Q ahora cierran la ventana en primer plano en lugar de no hacer nada. TheeJ sigue funcionando y su icono se queda."],
+  "fr": ["⌘W et ⌘Q ferment désormais la fenêtre au premier plan au lieu de ne rien faire. TheeJ continue de tourner et son icône reste."],
+  "it": ["⌘W e ⌘Q ora chiudono la finestra in primo piano invece di non fare nulla. TheeJ resta attivo e la sua icona rimane."],
+  "ja": ["⌘W と ⌘Q で、何も起きる代わりに最前面のウインドウが閉じるようになりました。TheeJ は動き続け、アイコンも残ります。"],
+  "ko": ["⌘W와 ⌘Q가 이제 아무 일도 하지 않는 대신 맨 앞의 창을 닫습니다. TheeJ는 계속 실행되고 아이콘도 그대로 남습니다."],
+  "pl": ["⌘W i ⌘Q zamykają teraz okno na wierzchu zamiast nie robić nic. TheeJ działa dalej, a jego ikona zostaje."],
+  "pt": ["⌘W e ⌘Q agora fecham a janela da frente em vez de não fazer nada. O TheeJ continua rodando e o ícone permanece."],
+  "ru": ["⌘W и ⌘Q теперь закрывают окно на переднем плане, а не бездействуют. TheeJ продолжает работать, его значок остаётся."],
+  "uk": ["⌘W і ⌘Q тепер закривають вікно на передньому плані, а не бездіють. TheeJ продовжує працювати, його іконка лишається."],
+  "zh": ["⌘W 和 ⌘Q 现在会关闭最前面的窗口，而不是毫无反应。TheeJ 继续运行，图标也会保留。"]
+}

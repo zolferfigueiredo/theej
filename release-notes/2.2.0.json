@@ -1,0 +1,136 @@
+{
+  "version": "2.2.0",
+  "date": "2026-10-08",
+  "de": [
+    "TheeJ unterstützt jetzt beliebig viele Boards: ein selbstgebautes Arduino-Board, den M-VAVE SMC-Mixer oder einen anderen MIDI-Controller, jedes mit eigenen Profilen, Tastenkürzeln, Geschwindigkeit und Kalibrierung.",
+    "Der SMC-Mixer verbindet sich per USB oder Bluetooth. Deine Einstellungen aus 1.8 werden als dein erstes Board übernommen.",
+    "Ein neuer Tab „Boards“ zeichnet dein Board oder listet seine Bedienelemente auf.",
+    "Tasten können Aktionen ausführen, etwa Wiedergabe/Pause, Lautstärke, den ganzen Ton oder nur das Mikrofon stummschalten.",
+    "Eine neue Kalibrierung führt dich Schritt für Schritt durch die Regler.",
+    "Lichter des SMC-Mixers: 28 Lichtmuster für die Tasten, drei davon folgen dem Ton deines Macs (macOS fragt nach der Erlaubnis, den Systemton aufzunehmen, und nichts wird gespeichert), und das Licht eines Faders blinkt, solange sein Regler gedreht wird.",
+    "Profile exportieren und importieren, in einer Datei, die auch WeeJ liest, und die config.yaml von deej importieren.",
+    "Ein Bedienelement auf einem gezeichneten Board lässt sich mit den Pfeiltasten verschieben.",
+    "Beim ersten Öffnen fragt TheeJ, wie viele Boards du hast, und fügt sie nacheinander hinzu."
+  ],
+  "en": [
+    "TheeJ now works with any number of boards: a DIY Arduino board, the M-VAVE SMC-Mixer or another MIDI controller, each with its own profiles, shortcuts, speed and calibration.",
+    "The SMC-Mixer connects over USB or Bluetooth. Your settings from 1.8 carry over as your first board.",
+    "A new Boards tab draws your board or lists its controls.",
+    "Buttons can run actions, such as play or pause, volume, muting all sound or only the microphone.",
+    "A new calibration takes you through the knobs one step at a time.",
+    "SMC-Mixer lights: 28 button light patterns, three that follow your Mac’s sound (macOS asks for permission to record system audio, and nothing is kept), and a blink on a fader’s light while its knob turns.",
+    "Export and import profiles in a file that WeeJ reads too, and import a deej config.yaml.",
+    "Move a control on a drawn board with the arrow keys.",
+    "The first time you open TheeJ it asks how many boards you have and adds them one by one."
+  ],
+  "es": [
+    "TheeJ ahora funciona con cualquier número de placas: una placa Arduino casera, el M-VAVE SMC-Mixer u otro controlador MIDI, cada una con sus propios perfiles, atajos, velocidad y calibración.",
+    "El SMC-Mixer se conecta por USB o Bluetooth. Tus ajustes de la 1.8 pasan a ser tu primera placa.",
+    "Una nueva pestaña Placas dibuja tu placa o enumera sus controles.",
+    "Los botones pueden ejecutar acciones, como reproducir o pausar, el volumen, o silenciar todo el sonido o solo el micrófono.",
+    "Una nueva calibración te guía por los controles paso a paso.",
+    "Luces del SMC-Mixer: 28 patrones de luz para los botones, tres que siguen el sonido de tu Mac (macOS pide permiso para grabar el audio del sistema, y no se guarda nada) y un parpadeo en la luz de un fader mientras giras su control.",
+    "Exporta e importa perfiles en un archivo que WeeJ también lee, e importa el config.yaml de deej.",
+    "Mueve un control de una placa dibujada con las teclas de flecha.",
+    "La primera vez que abres TheeJ te pregunta cuántas placas tienes y las añade una por una."
+  ],
+  "fr": [
+    "TheeJ gère désormais autant de boîtiers que vous voulez : une carte Arduino maison, le M-VAVE SMC-Mixer ou un autre contrôleur MIDI, chacun avec ses profils, ses raccourcis, sa vitesse et sa calibration.",
+    "Le SMC-Mixer se connecte en USB ou en Bluetooth. Vos réglages de la 1.8 deviennent votre premier boîtier.",
+    "Un nouvel onglet Boîtiers dessine votre boîtier ou en liste les commandes.",
+    "Les boutons peuvent lancer des actions, comme lecture/pause, le volume, ou couper tout le son ou seulement le micro.",
+    "Une nouvelle calibration vous guide pas à pas à travers les boutons.",
+    "Éclairage du SMC-Mixer : 28 motifs lumineux pour les boutons, dont trois suivent le son de votre Mac (macOS demande l’autorisation d’enregistrer le son du système, et rien n’est conservé), et un clignotement sur le voyant d’un fader pendant que son bouton tourne.",
+    "Exportez et importez des profils dans un fichier que WeeJ lit aussi, et importez le config.yaml de deej.",
+    "Déplacez une commande d’un boîtier dessiné avec les flèches du clavier.",
+    "À la première ouverture, TheeJ demande combien de boîtiers vous avez et les ajoute un par un."
+  ],
+  "it": [
+    "TheeJ ora funziona con un numero qualsiasi di schede: una scheda Arduino fai da te, l’M-VAVE SMC-Mixer o un altro controller MIDI, ciascuna con i propri profili, scorciatoie, velocità e calibrazione.",
+    "L’SMC-Mixer si collega via USB o Bluetooth. Le tue impostazioni della 1.8 diventano la tua prima scheda.",
+    "Una nuova sezione Schede disegna la tua scheda o ne elenca i controlli.",
+    "I pulsanti possono eseguire azioni, come play/pausa, il volume, o disattivare tutto l’audio o solo il microfono.",
+    "Una nuova calibrazione ti guida tra le manopole un passo alla volta.",
+    "Luci dell’SMC-Mixer: 28 schemi di luce per i pulsanti, tre dei quali seguono il suono del Mac (macOS chiede il permesso di registrare l’audio di sistema, e non viene conservato nulla), e un lampeggio sulla luce di un fader mentre ruoti la sua manopola.",
+    "Esporta e importa i profili in un file che legge anche WeeJ, e importa il config.yaml di deej.",
+    "Sposta un controllo di una scheda disegnata con i tasti freccia.",
+    "La prima volta che apri TheeJ ti chiede quante schede hai e le aggiunge una alla volta."
+  ],
+  "ja": [
+    "TheeJ は任意の数のボードに対応しました。自作の Arduino ボード、M-VAVE の SMC-Mixer、その他の MIDI コントローラを使え、それぞれ独自のプロファイル、ショートカット、速度、キャリブレーションを持てます。",
+    "SMC-Mixer は USB または Bluetooth で接続します。1.8 の設定は最初のボードとして引き継がれます。",
+    "新しい「ボード」タブに、ボードの図またはコントロールの一覧が表示されます。",
+    "ボタンで、再生/一時停止、音量、すべての音またはマイクだけのミュートなどの操作を実行できます。",
+    "新しいキャリブレーションが、ノブを 1 つずつ順に案内します。",
+    "SMC-Mixer のライト：ボタン用の 28 種類の点灯パターン、Mac の音に合わせて光る 3 種類（macOS がシステム音声の録音の許可を求めますが、何も保存されません）、ノブを回している間のフェーダーのライトの点滅。",
+    "プロファイルを WeeJ でも読めるファイルに書き出したり、読み込んだりでき、deej の config.yaml も読み込めます。",
+    "描画されたボードのコントロールを矢印キーで動かせます。",
+    "初めて TheeJ を開くと、ボードの数を尋ねて 1 台ずつ追加します。"
+  ],
+  "ko": [
+    "TheeJ가 이제 보드를 몇 개든 지원합니다. 직접 만든 Arduino 보드, M-VAVE SMC-Mixer, 그 밖의 MIDI 컨트롤러를 쓸 수 있고, 보드마다 프로필, 단축키, 속도, 보정을 따로 가집니다.",
+    "SMC-Mixer는 USB나 Bluetooth로 연결합니다. 1.8의 설정은 첫 번째 보드로 이어집니다.",
+    "새 ‘보드’ 탭이 보드를 그림으로 보여 주거나 컨트롤을 목록으로 보여 줍니다.",
+    "버튼으로 재생/일시 정지, 음량, 모든 소리 또는 마이크만 음소거 같은 동작을 실행할 수 있습니다.",
+    "새 보정 기능이 노브를 한 단계씩 안내합니다.",
+    "SMC-Mixer 조명: 버튼용 조명 패턴 28가지, Mac의 소리를 따라가는 패턴 3가지(macOS가 시스템 오디오 녹음 권한을 요청하지만 아무것도 저장되지 않습니다), 노브를 돌리는 동안 페이더 조명이 깜박이는 기능.",
+    "WeeJ에서도 읽을 수 있는 파일로 프로필을 내보내고 가져올 수 있고, deej의 config.yaml도 가져올 수 있습니다.",
+    "그려진 보드의 컨트롤을 화살표 키로 옮길 수 있습니다.",
+    "TheeJ를 처음 열면 보드가 몇 개인지 물어보고 하나씩 추가합니다."
+  ],
+  "pl": [
+    "TheeJ obsługuje teraz dowolną liczbę płytek: własnoręcznie zbudowaną płytkę Arduino, M-VAVE SMC-Mixer lub inny kontroler MIDI, każdą z własnymi profilami, skrótami, szybkością i kalibracją.",
+    "SMC-Mixer łączy się przez USB lub Bluetooth. Ustawienia z wersji 1.8 stają się pierwszą płytką.",
+    "Nowa karta Płytki rysuje płytkę albo wypisuje jej elementy sterujące.",
+    "Przyciski mogą uruchamiać działania, takie jak odtwarzanie/pauza, głośność, wyciszenie całego dźwięku lub tylko mikrofonu.",
+    "Nowa kalibracja prowadzi przez pokrętła krok po kroku.",
+    "Światła SMC-Mixera: 28 wzorów podświetlenia przycisków, w tym trzy podążające za dźwiękiem Maca (macOS prosi o zgodę na nagrywanie dźwięku systemu, a nic nie jest zapisywane) oraz miganie światła suwaka, gdy kręci się jego pokrętłem.",
+    "Eksport i import profili w pliku, który czyta też WeeJ, oraz import pliku config.yaml z deej.",
+    "Element sterujący na narysowanej płytce można przesuwać klawiszami strzałek.",
+    "Przy pierwszym otwarciu TheeJ pyta, ile masz płytek, i dodaje je po kolei."
+  ],
+  "pt": [
+    "O TheeJ agora funciona com qualquer número de placas: uma placa Arduino caseira, o M-VAVE SMC-Mixer ou outro controlador MIDI, cada uma com seus próprios perfis, atalhos, velocidade e calibração.",
+    "O SMC-Mixer se conecta por USB ou Bluetooth. Seus ajustes da 1.8 viram a sua primeira placa.",
+    "Uma nova aba Placas desenha a sua placa ou lista os controles dela.",
+    "Os botões podem executar ações, como reproduzir ou pausar, volume, silenciar todo o som ou só o microfone.",
+    "Uma nova calibração leva você pelos botões passo a passo.",
+    "Luzes do SMC-Mixer: 28 padrões de luz para os botões, três que acompanham o som do Mac (o macOS pede permissão para gravar o áudio do sistema, e nada é guardado) e um piscar na luz de um fader enquanto o botão dele gira.",
+    "Exporte e importe perfis em um arquivo que o WeeJ também lê, e importe o config.yaml do deej.",
+    "Mova um controle de uma placa desenhada com as teclas de seta.",
+    "Na primeira vez que abre o TheeJ, ele pergunta quantas placas você tem e as adiciona uma a uma."
+  ],
+  "ru": [
+    "TheeJ теперь работает с любым числом плат: самодельной платой Arduino, M-VAVE SMC-Mixer или другим MIDI-контроллером, у каждой свои профили, сочетания клавиш, скорость и калибровка.",
+    "SMC-Mixer подключается по USB или Bluetooth. Ваши настройки из версии 1.8 становятся первой платой.",
+    "Новая вкладка «Платы» рисует плату или перечисляет её элементы управления.",
+    "Кнопки могут выполнять действия: воспроизведение или паузу, громкость, отключение всего звука или только микрофона.",
+    "Новая калибровка проводит вас по ручкам шаг за шагом.",
+    "Подсветка SMC-Mixer: 28 узоров подсветки кнопок, три из них следуют за звуком вашего Mac (macOS запрашивает разрешение на запись системного звука, при этом ничего не сохраняется), и мигание подсветки фейдера, пока вращается его ручка.",
+    "Экспорт и импорт профилей в файл, который читает и WeeJ, а также импорт config.yaml из deej.",
+    "Элемент управления на нарисованной плате можно переместить клавишами со стрелками.",
+    "При первом запуске TheeJ спрашивает, сколько у вас плат, и добавляет их по одной."
+  ],
+  "uk": [
+    "TheeJ тепер працює з будь-якою кількістю плат: саморобною платою Arduino, M-VAVE SMC-Mixer або іншим MIDI-контролером, у кожної свої профілі, комбінації клавіш, швидкість і калібрування.",
+    "SMC-Mixer під’єднується через USB або Bluetooth. Ваші параметри з версії 1.8 стають першою платою.",
+    "Нова вкладка «Плати» малює плату або перелічує її елементи керування.",
+    "Кнопки можуть виконувати дії: відтворення чи паузу, гучність, вимкнення всього звуку або лише мікрофона.",
+    "Нове калібрування провадить вас по ручках крок за кроком.",
+    "Підсвітка SMC-Mixer: 28 візерунків підсвітки кнопок, три з них слідують за звуком вашого Mac (macOS просить дозвіл на запис системного звуку, але нічого не зберігається), і блимання підсвітки фейдера, поки обертається його ручка.",
+    "Експорт та імпорт профілів у файл, який читає і WeeJ, а також імпорт config.yaml з deej.",
+    "Елемент керування на намальованій платі можна переміщувати клавішами зі стрілками.",
+    "Під час першого запуску TheeJ питає, скільки у вас плат, і додає їх по одній."
+  ],
+  "zh": [
+    "TheeJ 现在支持任意数量的设备板：自制 Arduino 板、M-VAVE SMC-Mixer 或其他 MIDI 控制器，每块都有自己的配置方案、快捷键、速度和校准。",
+    "SMC-Mixer 通过 USB 或蓝牙连接。1.8 的设置会成为你的第一块设备板。",
+    "新的“设备板”标签页会画出你的设备板，或列出它的控件。",
+    "按钮可以执行操作，例如播放/暂停、音量、全部静音或仅麦克风静音。",
+    "新的校准会一步一步带你设置旋钮。",
+    "SMC-Mixer 灯光：28 种按钮灯光图案，其中 3 种会跟随 Mac 的声音（macOS 会请求录制系统音频的权限，不会保存任何内容），转动旋钮时推子的灯会闪烁。",
+    "导出和导入配置方案，文件 WeeJ 也能读取，还可以导入 deej 的 config.yaml。",
+    "用方向键移动已绘制设备板上的控件。",
+    "第一次打开 TheeJ 时，它会询问你有几块设备板，并逐块添加。"
+  ]
+}

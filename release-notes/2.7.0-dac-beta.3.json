@@ -1,0 +1,16 @@
+{
+  "version": "2.7.0-dac-beta.3",
+  "date": "2026-10-28",
+  "de": ["Enthält 2.6.5: ⌘W und ⌘Q schließen das vorderste Fenster."],
+  "en": ["Includes 2.6.5: ⌘W and ⌘Q close the window in front."],
+  "es": ["Incluye la 2.6.5: ⌘W y ⌘Q cierran la ventana en primer plano."],
+  "fr": ["Inclut la 2.6.5 : ⌘W et ⌘Q ferment la fenêtre au premier plan."],
+  "it": ["Include la 2.6.5: ⌘W e ⌘Q chiudono la finestra in primo piano."],
+  "ja": ["2.6.5 の内容を含みます。⌘W と ⌘Q で最前面のウインドウが閉じます。"],
+  "ko": ["2.6.5의 내용을 포함합니다. ⌘W와 ⌘Q가 맨 앞의 창을 닫습니다."],
+  "pl": ["Zawiera 2.6.5: ⌘W i ⌘Q zamykają okno na wierzchu."],
+  "pt": ["Inclui a 2.6.5: ⌘W e ⌘Q fecham a janela da frente."],
+  "ru": ["Включает 2.6.5: ⌘W и ⌘Q закрывают окно на переднем плане."],
+  "uk": ["Містить 2.6.5: ⌘W і ⌘Q закривають вікно на передньому плані."],
+  "zh": ["包含 2.6.5：⌘W 和 ⌘Q 会关闭最前面的窗口。"]
+}

@@ -1,0 +1,64 @@
+{
+  "version": "2.2.2",
+  "date": "2026-10-09",
+  "de": [
+    "Behoben: Die Symbole der Checkliste in den Einstellungen waren im hellen Modus weiß.",
+    "Behoben: Der Tab „Boards“ quetschte beim ersten Öffnen sein Seitenfeld zusammen.",
+    "Die Einstellung für die Profilliste in der Menüleiste heißt jetzt „Profilliste im Menü“."
+  ],
+  "en": [
+    "Fixed the checklist icons in Settings, which were drawn white in light mode.",
+    "Fixed the Boards tab squeezing its side panel the first time it opens.",
+    "The menu bar setting for the profile list is now called Profile list in tray menu."
+  ],
+  "es": [
+    "Corregido: los iconos de la lista de opciones de los ajustes se veían blancos en modo claro.",
+    "Corregido: la pestaña Placas comprimía su panel lateral la primera vez que se abría.",
+    "El ajuste de la lista de perfiles en el menú ahora se llama «Lista de perfiles en el menú»."
+  ],
+  "fr": [
+    "Correction : les icônes de la liste à cocher des réglages s’affichaient en blanc en mode clair.",
+    "Correction : l’onglet Boîtiers écrasait son panneau latéral à sa première ouverture.",
+    "Le réglage de la liste des profils dans le menu s’appelle désormais « Liste des profils dans le menu »."
+  ],
+  "it": [
+    "Corretto: le icone dell’elenco con spunte nelle impostazioni erano bianche in modalità chiara.",
+    "Corretto: la sezione Schede comprimeva il pannello laterale alla prima apertura.",
+    "L’opzione per l’elenco dei profili nel menu ora si chiama «Elenco dei profili nel menu»."
+  ],
+  "ja": [
+    "修正：設定のチェックリストのアイコンが、ライトモードで白く表示されていました。",
+    "修正：「ボード」タブを初めて開いたときに、サイドパネルが狭くなっていました。",
+    "メニューのプロファイル一覧の設定は「メニューのプロファイル一覧」という名前になりました。"
+  ],
+  "ko": [
+    "수정: 설정의 체크리스트 아이콘이 라이트 모드에서 흰색으로 그려지던 문제.",
+    "수정: ‘보드’ 탭을 처음 열 때 사이드 패널이 좁아지던 문제.",
+    "메뉴의 프로필 목록 설정 이름이 ‘메뉴의 프로필 목록’으로 바뀌었습니다."
+  ],
+  "pl": [
+    "Naprawiono: ikony listy opcji w ustawieniach były białe w trybie jasnym.",
+    "Naprawiono: karta Płytki ściskała panel boczny przy pierwszym otwarciu.",
+    "Ustawienie listy profili w menu nazywa się teraz „Lista profili w menu”."
+  ],
+  "pt": [
+    "Corrigido: os ícones da lista de opções dos ajustes apareciam brancos no modo claro.",
+    "Corrigido: a aba Placas comprimia o painel lateral na primeira vez que abria.",
+    "O ajuste da lista de perfis no menu agora se chama «Lista de perfis no menu»."
+  ],
+  "ru": [
+    "Исправлено: значки в списке флажков в настройках были белыми в светлой теме.",
+    "Исправлено: вкладка «Платы» сжимала боковую панель при первом открытии.",
+    "Настройка списка профилей в меню теперь называется «Список профилей в меню»."
+  ],
+  "uk": [
+    "Виправлено: іконки в списку прапорців у параметрах були білими у світлій темі.",
+    "Виправлено: вкладка «Плати» стискала бічну панель під час першого відкриття.",
+    "Параметр списку профілів у меню тепер називається «Список профілів у меню»."
+  ],
+  "zh": [
+    "修复：“设置”中清单的图标在浅色模式下是白色的。",
+    "修复：首次打开“设备板”标签页时，侧边栏被挤窄。",
+    "菜单中配置方案列表的设置现在叫“菜单中的配置方案列表”。"
+  ]
+}
