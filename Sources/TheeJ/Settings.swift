@@ -373,21 +373,35 @@ extension MenuBar: NSToolbarDelegate {
         return page
     }
 
-    // App's row saying whether m1ddc, which external screens need, is installed, with a button that installs it.
+    // App's row saying whether m1ddc, which external screens need, is installed and works, with a button that
+    // installs it, or reinstalls one that fails.
     func m1ddcRow() -> NSStackView {
         let site = link("github.com/waydabber/m1ddc", "https://github.com/waydabber/m1ddc")
         site.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
         m1ddcSupport = NSStackView(views: [small(tr("m1ddc.support")), site])
         m1ddcSupport.spacing = 3
         m1ddcSupport.alignment = .firstBaseline
-        let text = NSStackView(views: [NSTextField(labelWithString: "m1ddc"), small(tr("m1ddc.note")), m1ddcSupport])
+        let note = NSTextField(wrappingLabelWithString: tr("m1ddc.note"))
+        note.font = site.font
+        note.textColor = .secondaryLabelColor
+        note.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        let text = NSStackView(views: [NSTextField(labelWithString: "m1ddc"), note, m1ddcSupport])
         text.orientation = .vertical
         text.alignment = .leading
         text.spacing = 2
         m1ddcStatus.textColor = .secondaryLabelColor
         m1ddcButton.target = self
         m1ddcButton.action = #selector(installM1ddc)
-        let row = row([text], m1ddcStatus, m1ddcButton)
+        // One above the other: side by side they leave the text too little room in most languages.
+        let state = NSStackView(views: [m1ddcStatus, m1ddcButton])
+        state.orientation = .vertical
+        state.alignment = .trailing
+        state.spacing = 4
+        for view in [m1ddcStatus, m1ddcButton] { view.setContentCompressionResistancePriority(.required, for: .horizontal) }
+        let row = row([text], state)
+        // The note takes all the width the status leaves, or it wraps far narrower.
+        text.trailingAnchor.constraint(equalTo: state.leadingAnchor, constant: -8).isActive = true
+        note.widthAnchor.constraint(equalTo: text.widthAnchor).isActive = true
         // As with a control's list, the row centres its text without keeping its padding round it.
         text.topAnchor.constraint(greaterThanOrEqualTo: row.topAnchor, constant: 8).isActive = true
         text.bottomAnchor.constraint(lessThanOrEqualTo: row.bottomAnchor, constant: -8).isActive = true
@@ -400,11 +414,25 @@ extension MenuBar: NSToolbarDelegate {
     func showM1ddc() {
         guard isAppleSilicon else { return }
         let path = findM1ddc()
-        ddcQueue.async { m1ddcPath = path }
-        m1ddcStatus.stringValue = path == nil ? "⚠️ " + tr("m1ddc.missing") : "✅ " + tr("m1ddc.installed")
-        m1ddcButton.title = tr(m1ddcInstallStarted ? "m1ddc.refresh" : "m1ddc.install")
-        m1ddcButton.isHidden = path != nil
-        m1ddcSupport.isHidden = path != nil
+        drawM1ddc(installed: path != nil)
+        ddcQueue.async {
+            m1ddcPath = path
+            let works = path.map { runM1ddc($0, ["display", "list"]) } ?? false
+            DispatchQueue.main.async {
+                if works { self.m1ddcInstallStarted = false }
+                self.m1ddcBroken = path != nil && !works
+                self.drawM1ddc(installed: path != nil)
+                self.fitSettings()
+            }
+        }
+    }
+
+    func drawM1ddc(installed: Bool) {
+        let works = installed && !m1ddcBroken
+        m1ddcStatus.stringValue = (works ? "✅ " : "⚠️ ") + tr(!installed ? "m1ddc.missing" : works ? "m1ddc.installed" : "m1ddc.broken")
+        m1ddcButton.title = tr(m1ddcInstallStarted ? "m1ddc.refresh" : installed ? "m1ddc.reinstall" : "m1ddc.install")
+        m1ddcButton.isHidden = works
+        m1ddcSupport.isHidden = works
     }
 
     // A .command file opens in Terminal and runs there, with no Automation permission to ask for. Its
@@ -412,12 +440,15 @@ extension MenuBar: NSToolbarDelegate {
     @objc func installM1ddc() {
         if !m1ddcInstallStarted {
             let script = FileManager.default.temporaryDirectory.appendingPathComponent("install-m1ddc.command")
+            // An upgrade does nothing to a copy that is already the newest, so one that still fails is reinstalled.
+            let brew = m1ddcBroken ? "brew upgrade m1ddc && { m1ddc display list >/dev/null || brew reinstall m1ddc; }"
+                : "brew install m1ddc"
             let text = """
             #!/bin/zsh
             export PATH="/opt/homebrew/bin:$PATH"
-            echo '$ brew install m1ddc'
+            echo '$ \(brew)'
             command -v brew >/dev/null || { echo 'Homebrew is needed first: https://brew.sh'; exit 1; }
-            brew install m1ddc && open -b \(Bundle.main.bundleIdentifier ?? "com.zolfer.theej")
+            \(brew) && open -b \(Bundle.main.bundleIdentifier ?? "com.zolfer.theej")
 
             """
             guard (try? text.write(to: script, atomically: true, encoding: .utf8)) != nil,

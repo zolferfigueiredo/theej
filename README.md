@@ -49,7 +49,7 @@ You need:
 
 - macOS 14 or later, on Apple silicon or Intel
 - Any deej board, over USB, and your Arduino sketch stays as it is. Or an M-VAVE SMC-Mixer, over USB or Bluetooth MIDI, or any other MIDI controller. As many as you like, at once.
-- For external screens: Apple silicon and [m1ddc](https://github.com/waydabber/m1ddc) (`brew install m1ddc`)
+- For an external monitor's own brightness and contrast: Apple silicon and [m1ddc](https://github.com/waydabber/m1ddc) 1.3 or later (`brew install m1ddc`)
 - For one app's volume: macOS 14.2 or later
 - TheeJ in Applications, for launch at login and updates
 
@@ -151,7 +151,8 @@ You need:
   screen. It is macOS's own Night Shift, so a schedule still switches it on and off at its set
   times.
 - **Screen brightness** and **Screen contrast**: each external screen over DDC/CI, through
-  m1ddc.
+  m1ddc. A screen that DDC/CI can't reach, such as a virtual one from OpenDisplay or Sidecar, is
+  dimmed by TheeJ instead, until TheeJ quits, and has no contrast.
 - **Built-in keyboard backlight**: the MacBook keyboard. macOS still turns it off when the keyboard
   sits idle or the room is bright, and brings it back at the knob's level.
 - **External keyboard backlight**: a QMK keyboard with VIA, such as a Keychron K8 Pro, on its USB
@@ -218,7 +219,9 @@ small Swift app that speaks the same serial protocol and drives macOS instead.
 - **Each app's volume** goes through Core Audio process taps (macOS 14.2), and the **alert volume**
   through AppleScript's Standard Additions, run in TheeJ itself.
 - **External screens** go over DDC/CI through m1ddc. Screens are identified by their CoreGraphics
-  UUID and ordered by on-screen position, so two identical panels stay left and right.
+  UUID and ordered by on-screen position, so two identical panels stay left and right. When a
+  brightness write fails, a black window that lets clicks through dims the screen, so screenshots of
+  that screen come out dimmed too.
 - The **built-in display**, **Night Shift**, the **MacBook keyboard** and **screen zoom** go through
   private macOS frameworks, so a future macOS update could break them. A **VIA keyboard's backlight** goes over USB.
 - The HUD is macOS's own, asked for over XPC to `com.apple.OSDUIHelper`.
@@ -278,7 +281,7 @@ Next then calibrates it. The gear holds the board's name, its status with Reconn
 for a DIY board, its baud rate and **Speed**, for an SMC-Mixer its **Button lights**, then the board's
 **Next profile** and **Previous profile** shortcuts, with Remove board and Calibrate. Its Save applies at once. Under the boards,
 **App** holds **Language**, **Launch at login** (the same login item as the menu's, for the copy in
-Applications) and, on Apple silicon, whether m1ddc is installed, with a button that installs it. **Menu bar** holds **Show icon**, **Show profile name**, **Profile list**, which puts the
+Applications) and, on Apple silicon, whether m1ddc is installed and working, with a button that installs it, or reinstalls one that fails. **Menu bar** holds **Show icon**, **Show profile name**, **Profile list**, which puts the
 profiles in the menu, and **Icon** (Mixer, Dial or App icon).
 
 **Boards** shows one connected board at a time. Its toolbar picks the board and the profile you are

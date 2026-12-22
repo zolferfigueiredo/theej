@@ -160,15 +160,8 @@ var hudShown = 0  // bumped per show, so an older fade leaves a newer HUD alone
 
 func makeHUD() -> (window: NSWindow, view: HUDView) {
     let view = HUDView(frame: NSRect(x: 0, y: 0, width: 200, height: 200))
-    let window = NSWindow(contentRect: view.frame, styleMask: .borderless, backing: .buffered, defer: true)
-    // Screen zoom leaves the cursor level alone, so the HUD stays where it is, at its own size, while a
-    // knob zooms in. Seen on macOS 26: the screen saver and accessibility overlay levels zoom with the rest.
-    window.level = NSWindow.Level(Int(CGWindowLevelForKey(.cursorWindow)))
-    window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
-    window.ignoresMouseEvents = true
-    window.isOpaque = false
+    let window = overlayWindow(view.frame)
     window.backgroundColor = .clear
-    window.hasShadow = false
     window.appearance = NSAppearance(named: .darkAqua)  // the dark square in light mode too
     let blur = NSVisualEffectView(frame: view.frame)
     blur.material = .hudWindow
@@ -193,9 +186,7 @@ func showHUD(_ symbol: String, on displayID: CGDirectDisplayID, _ scalar: Float3
 func showHUD(on displayID: CGDirectDisplayID, _ scalar: Float32, text: String? = nil, place: (index: Int, count: Int) = (0, 0),
              image: @escaping () -> NSImage?) {
     DispatchQueue.main.async {
-        guard let screen = NSScreen.screens.first(where: {
-            $0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID == displayID
-        }) else { return }
+        guard let screen = screen(displayID) else { return }
         let (window, view) = hud ?? makeHUD()
         hud = (window, view)
         hudShown += 1

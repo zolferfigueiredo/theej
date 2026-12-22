@@ -17,6 +17,20 @@ import Carbon.HIToolbox
     #expect(orderExternals([fake("BUILTIN", 0, true)]).isEmpty)
 }
 
+// A crash counts as a failure, which Settings offers to reinstall and brightness dims around.
+@Test func m1ddcFailsWhenItCrashes() {
+    #expect(runM1ddc("/usr/bin/true", []))
+    #expect(!runM1ddc("/bin/sh", ["-c", "kill -SEGV $$"]))
+    #expect(!runM1ddc("/nowhere/m1ddc", []))
+}
+
+// Full brightness must leave no window, and the bottom of the knob must never black the screen out.
+@Test func shadeForAScreenWithoutDDC() {
+    #expect(shadeAlpha(1) == 0)
+    #expect(shadeAlpha(0) == maxShade && maxShade < 1)
+    #expect(shadeAlpha(0.25) > shadeAlpha(0.75))
+}
+
 @Test func shortcutModifiersForCarbon() {
     #expect(carbonModifiers([.command, .shift]) == UInt32(cmdKey | shiftKey))
 }
