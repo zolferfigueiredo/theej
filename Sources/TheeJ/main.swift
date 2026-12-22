@@ -59,7 +59,7 @@ for board in saved.boards {
     }
 }
 if m1ddcPath == nil {
-    fputs("m1ddc not found, external brightness and contrast are disabled. brew install m1ddc\n", stderr)
+    fputs("m1ddc not found, external screens are only dimmed and their contrast is disabled. brew install m1ddc\n", stderr)
 }
 if displayServices == nil {
     fputs("DisplayServices unavailable, built-in brightness is disabled.\n", stderr)

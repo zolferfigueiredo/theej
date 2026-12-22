@@ -12,6 +12,16 @@ private func defaults(_ name: String) -> UserDefaults {
     return UserDefaults(suiteName: suite)!
 }
 
+// UserDefaults raises on a value it can't store, which ends TheeJ as it quits.
+@Test func fadersThatNeverMovedAreSavedToo() {
+    let suite = defaults("faders")
+    saveFaders("d1", [2: (5, 100)], in: suite)
+    let faders = savedFaders("d1", in: suite)
+    #expect(faders.count == 1 && faders[2]?.lsb == 5 && faders[2]?.msb == 100)
+    saveFaders("d2", [:], in: suite)
+    #expect(savedFaders("d2", in: suite).isEmpty && savedFaders("d1", in: suite).count == 1)
+}
+
 @Test func newBoardsHaveTheirControls() {
     let desk = Board.make(id: "d1", name: "Desk", type: .diy, knobs: 2, faders: 1, buttons: 2, profileName: "Default")
     #expect(desk.controls.map(\.kind) == [.knob, .knob, .fader, .button, .button])

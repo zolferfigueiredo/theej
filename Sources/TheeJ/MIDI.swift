@@ -135,9 +135,10 @@ func midiSend(_ destination: MIDIEndpointRef, _ message: UInt32) {
 let spectrum = Spectrum()
 
 // A fader's LED only stops when the mixer is told where the fader is, and a fader doesn't move while TheeJ
-// is closed, so each SMC-Mixer's faders are kept between runs, by board: [lsb, msb] or null per strip.
-func savedFaders(_ id: String) -> [Int: (lsb: Int, msb: Int)] {
-    let saved = prefs.dictionary(forKey: "mixerFaders")?[id] as? [Any] ?? []
+// is closed, so each SMC-Mixer's faders are kept between runs, by board: [lsb, msb] per strip, or
+// [] for one that hasn't moved, since UserDefaults raises on a null.
+func savedFaders(_ id: String, in defaults: UserDefaults = prefs) -> [Int: (lsb: Int, msb: Int)] {
+    let saved = defaults.dictionary(forKey: "mixerFaders")?[id] as? [Any] ?? []
     var faders: [Int: (lsb: Int, msb: Int)] = [:]
     for (strip, pair) in saved.prefix(8).enumerated() {
         if let pair = pair as? [Int], pair.count == 2 { faders[strip] = (pair[0] & 0x7F, pair[1] & 0x7F) }
@@ -145,10 +146,10 @@ func savedFaders(_ id: String) -> [Int: (lsb: Int, msb: Int)] {
     return faders
 }
 
-func saveFaders(_ id: String, _ faders: [Int: (lsb: Int, msb: Int)]) {
-    var saved = prefs.dictionary(forKey: "mixerFaders") ?? [:]
-    saved[id] = (0..<8).map { strip -> Any in faders[strip].map { [$0.lsb, $0.msb] } ?? NSNull() }
-    prefs.set(saved, forKey: "mixerFaders")
+func saveFaders(_ id: String, _ faders: [Int: (lsb: Int, msb: Int)], in defaults: UserDefaults = prefs) {
+    var saved = defaults.dictionary(forKey: "mixerFaders") ?? [:]
+    saved[id] = (0..<8).map { faders[$0].map { [$0.lsb, $0.msb] } ?? [] }
+    defaults.set(saved, forKey: "mixerFaders")
 }
 
 // An SMC-Mixer's button lights: its pattern, and a button lit while held or while its mute is on, all on the

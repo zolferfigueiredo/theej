@@ -1,0 +1,64 @@
+{
+  "version": "3.0.0",
+  "date": "2026-12-22",
+  "de": [
+    "Die Helligkeit externer Displays funktioniert jetzt auch bei virtuellen Displays wie OpenDisplay: TheeJ dunkelt das Bild ab.",
+    "Die Einstellungen zeigen jetzt, wenn m1ddc installiert ist, aber nicht funktioniert, mit einer Taste zum Neuinstallieren.",
+    "TheeJ stürzt nicht mehr ab, wenn du es beendest oder einen SMC-Mixer trennst."
+  ],
+  "en": [
+    "External screen brightness now works on virtual screens too, such as OpenDisplay: TheeJ dims the picture.",
+    "Settings now shows when m1ddc is installed but not working, with a button to reinstall it.",
+    "TheeJ no longer crashes when you quit it or disconnect an SMC-Mixer."
+  ],
+  "es": [
+    "El brillo de las pantallas externas ahora también funciona en pantallas virtuales, como OpenDisplay: TheeJ oscurece la imagen.",
+    "Los ajustes ahora muestran si m1ddc está instalado pero no funciona, con un botón para reinstalarlo.",
+    "TheeJ ya no se cierra inesperadamente al salir de la app ni al desconectar un SMC-Mixer."
+  ],
+  "fr": [
+    "La luminosité des écrans externes fonctionne désormais aussi sur les écrans virtuels, comme OpenDisplay : TheeJ assombrit l’image.",
+    "Les réglages indiquent désormais si m1ddc est installé mais ne fonctionne pas, avec un bouton pour le réinstaller.",
+    "TheeJ ne plante plus lorsque vous le quittez ou déconnectez un SMC-Mixer."
+  ],
+  "it": [
+    "La luminosità degli schermi esterni ora funziona anche sugli schermi virtuali, come OpenDisplay: TheeJ scurisce l’immagine.",
+    "Le impostazioni ora mostrano se m1ddc è installato ma non funziona, con un pulsante per reinstallarlo.",
+    "TheeJ non si chiude più in modo anomalo quando esci dall’app o scolleghi un SMC-Mixer."
+  ],
+  "ja": [
+    "外部画面の輝度調整が、OpenDisplayなどの仮想画面でも使えるようになりました。TheeJが映像を暗くします。",
+    "m1ddcがインストール済みでも動作していない場合、設定に表示され、ボタンで再インストールできるようになりました。",
+    "TheeJの終了時やSMC-Mixerの切断時にクラッシュする問題を修正しました。"
+  ],
+  "ko": [
+    "이제 OpenDisplay 같은 가상 화면에서도 외부 화면 밝기를 조절할 수 있습니다. TheeJ가 화면을 어둡게 합니다.",
+    "이제 m1ddc가 설치되어 있지만 작동하지 않으면 설정에 표시되고, 버튼으로 재설치할 수 있습니다.",
+    "TheeJ를 종료하거나 SMC-Mixer의 연결을 끊을 때 더 이상 충돌하지 않습니다."
+  ],
+  "pl": [
+    "Jasność ekranów zewnętrznych działa teraz także na ekranach wirtualnych, takich jak OpenDisplay: TheeJ przyciemnia obraz.",
+    "Ustawienia pokazują teraz, gdy m1ddc jest zainstalowane, ale nie działa, i mają przycisk do ponownej instalacji.",
+    "TheeJ nie ulega już awarii przy zamykaniu ani przy odłączaniu SMC-Mixera."
+  ],
+  "pt": [
+    "O brilho de telas externas agora também funciona em telas virtuais, como o OpenDisplay: o TheeJ escurece a imagem.",
+    "Os ajustes agora mostram quando o m1ddc está instalado, mas não funciona, com um botão para reinstalá-lo.",
+    "O TheeJ não trava mais ao ser encerrado nem ao desconectar um SMC-Mixer."
+  ],
+  "ru": [
+    "Яркость внешних экранов теперь работает и на виртуальных экранах, таких как OpenDisplay: TheeJ затемняет изображение.",
+    "В настройках теперь видно, если m1ddc установлен, но не работает, и есть кнопка для его переустановки.",
+    "TheeJ больше не завершается со сбоем при выходе или отключении SMC-Mixer."
+  ],
+  "uk": [
+    "Яскравість зовнішніх екранів тепер працює і на віртуальних екранах, як-от OpenDisplay: TheeJ затемнює зображення.",
+    "У налаштуваннях тепер видно, якщо m1ddc встановлено, але він не працює, і є кнопка для його перевстановлення.",
+    "TheeJ більше не завершується зі збоєм під час виходу або від’єднання SMC-Mixer."
+  ],
+  "zh": [
+    "外部屏幕亮度调节现在也适用于虚拟屏幕，例如 OpenDisplay：TheeJ 会调暗画面。",
+    "当 m1ddc 已安装但无法正常工作时，设置中现在会显示提示，并提供重新安装按钮。",
+    "退出 TheeJ 或断开 SMC-Mixer 时，不再发生崩溃。"
+  ]
+}

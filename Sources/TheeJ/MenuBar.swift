@@ -57,6 +57,7 @@ final class MenuBar: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDe
     let m1ddcButton = NSButton(title: "", target: nil, action: nil)
     var m1ddcSupport = NSStackView()
     var m1ddcInstallStarted = false  // the button checks again instead of installing
+    var m1ddcBroken = false  // installed, but it fails
     let boardsPage = NSStackView()  // the Boards tab, built again on each change
     var shownBoard: String?  // the board the Boards tab shows
     var picked: [String: Int] = [:]  // each board's picked control in Draw
@@ -333,6 +334,8 @@ final class MenuBar: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDe
         openSettings()
         return false
     }
+
+    func applicationDidChangeScreenParameters(_ notification: Notification) { placeShades() }
 
     // Only TheeJ's own zoom, so quitting leaves one from Accessibility Zoom alone. A mixer's lights go off.
     func applicationWillTerminate(_ notification: Notification) {

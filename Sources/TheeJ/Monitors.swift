@@ -78,16 +78,75 @@ func pointerDisplayID() -> CGDirectDisplayID {
 // serial thread: lines would back up behind it and stall the volume knob too.
 let ddcQueue = DispatchQueue(label: "theej.ddc")
 
-// Write only, never read back: these Dells answer every `get` with 0.
-func writeDDC(_ uuid: String, _ feature: String, _ value: Int) -> Bool {
-    guard let m1ddc = m1ddcPath else { return false }
+// False too when m1ddc crashes, as 1.2 does on every command while a virtual screen is connected.
+func runM1ddc(_ path: String, _ arguments: [String]) -> Bool {
     let task = Process()
-    task.executableURL = URL(fileURLWithPath: m1ddc)
-    task.arguments = ["display", uuid, "set", feature, String(value)]
+    task.executableURL = URL(fileURLWithPath: path)
+    task.arguments = arguments
     task.standardOutput = FileHandle.nullDevice
     task.standardError = FileHandle.nullDevice
     guard (try? task.run()) != nil else { return false }
     task.waitUntilExit()
     return task.terminationStatus == 0
+}
+
+// Write only, never read back: these Dells answer every `get` with 0.
+func writeDDC(_ uuid: String, _ feature: String, _ value: Int) -> Bool {
+    guard let m1ddc = m1ddcPath else { return false }
+    return runM1ddc(m1ddc, ["display", uuid, "set", feature, String(value)])
+}
+
+func screen(_ id: CGDirectDisplayID) -> NSScreen? {
+    NSScreen.screens.first { $0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID == id }
+}
+
+// Shows over everything on every Space and lets clicks through.
+func overlayWindow(_ frame: NSRect) -> NSWindow {
+    let window = NSWindow(contentRect: frame, styleMask: .borderless, backing: .buffered, defer: true)
+    // Screen zoom leaves the cursor level alone, so the window stays where it is, at its own size, while a
+    // knob zooms in. Seen on macOS 26: the screen saver and accessibility overlay levels zoom with the rest.
+    window.level = NSWindow.Level(Int(CGWindowLevelForKey(.cursorWindow)))
+    window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
+    window.ignoresMouseEvents = true
+    window.isOpaque = false
+    window.hasShadow = false
+    return window
+}
+
+// ponytail: how black a screen gets at the bottom of the knob. Short of 1, so it can still be read.
+let maxShade: CGFloat = 0.85
+
+func shadeAlpha(_ scalar: Float32) -> CGFloat { (1 - CGFloat(min(1, max(0, scalar)))) * maxShade }
+
+var shades: [String: NSWindow] = [:]  // main thread only, by display UUID, so a screen plugged back in gets its own
+
+// Brightness for a screen DDC can't reach, such as a virtual one: a black window over it. Not the gamma
+// table, which apps that stream a virtual screen never see. At 1 the window goes.
+func setShade(_ uuid: String, _ scalar: Float32) {
+    let alpha = shadeAlpha(scalar)
+    guard alpha > 0 else {
+        shades.removeValue(forKey: uuid)?.orderOut(nil)
+        return
+    }
+    let window = shades[uuid] ?? overlayWindow(.zero)
+    window.backgroundColor = .black
+    window.canHide = false  // or another app's Hide Others would brighten the screen
+    window.alphaValue = alpha
+    shades[uuid] = window
+    placeShades()
+}
+
+// macOS moves the windows of an unplugged screen to another one, so each is hidden until its screen is back.
+func placeShades() {
+    guard !shades.isEmpty else { return }
+    let displays = activeDisplays()
+    for (uuid, window) in shades {
+        guard let display = displays.first(where: { $0.uuid == uuid }), let screen = screen(display.id) else {
+            window.orderOut(nil)
+            continue
+        }
+        window.setFrame(screen.frame, display: true)
+        if !window.isVisible { window.orderFrontRegardless() }
+    }
 }
 #endif

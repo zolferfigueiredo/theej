@@ -165,9 +165,11 @@ func applyJobs(_ jobs: [Target], _ scalar: Float32, _ settle: Double, _ shown: i
                 let display = externals[ordinal]
                 let brightness = target == .brightness(ordinal)
                 debounce(target, on: ddcQueue, after: settle) {
-                    if !writeDDC(display.uuid, brightness ? "luminance" : "contrast", percent(scalar)) {
-                        fputs("\n\(title(target)) write failed. Is m1ddc installed?\n", stderr)
+                    let written = writeDDC(display.uuid, brightness ? "luminance" : "contrast", percent(scalar))
+                    if !written {
+                        log("no DDC/CI. A real monitor needs m1ddc: brew install m1ddc, or brew upgrade m1ddc", for: title(target))
                     }
+                    if brightness { DispatchQueue.main.async { setShade(display.uuid, written ? 1 : scalar) } }
                 }
                 once(on: display.id) {
                     if brightness { showOSD(osdBrightnessImage, on: display.id, scalar) }
