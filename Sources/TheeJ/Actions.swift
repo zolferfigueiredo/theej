@@ -6,11 +6,13 @@ let plainActions: Set<String> = [
     "media.playpause", "media.play", "media.pause", "media.stop", "media.previous", "media.next", "volume.up",
     "volume.down", "mute.all", "mute.mic", "nightlight", "screens.off", "pc.lock", "pc.sleep", "profile.next",
     "profile.previous", "settings", "lights.next", "lights.previous", "lights.on", "lights.off", "claude.allow",
-    "claude.deny", "claude.stop",
+    "claude.always", "claude.deny", "claude.stop", "claude.dictate", "claude.new", "claude.previous", "claude.next",
+    "claude.changes", "claude.files", "claude.terminal", "claude.browser", "claude.simulator", "claude.sidechat",
+    "claude.mode", "claude.model",
 ]
 
-// The actions whose setting a button asks for under its tick.
-let settingActions = ["open:", "close:", "url:", "keys:"]
+// The actions with something under their tick: a setting to give, or how to set up the app they press keys in.
+let settingActions = ["open:", "close:", "url:", "keys:", "claude.simulator"]
 
 private func setting(_ action: String, _ prefix: String) -> String? {
     guard action.hasPrefix(prefix), action.count > prefix.count else { return nil }
@@ -45,13 +47,39 @@ func pressedKeys(_ action: String) -> Shortcut? {
     return Shortcut(keyCode: keyCode, modifiers: modifiers, key: String(fields[2]))
 }
 
-// The Claude app's own keys, pressed in whichever window is in front. ⌘Return allows a request or sends the main
-// suggested reply. Escape denies the request shown, and stops Claude when there is none.
+// The Claude app's own keys, on a US keyboard. ⌘Return allows a request or sends the main suggested reply.
+// Escape denies the request shown, and stops Claude when there is none.
 func claudeKeys(_ action: String) -> Shortcut? {
+    let command: UInt = 1 << 20, shift: UInt = 1 << 17, control: UInt = 1 << 18
     switch action {
-    case "claude.allow": return Shortcut(keyCode: 36, modifiers: 1 << 20, key: "\r")
+    case "claude.allow": return Shortcut(keyCode: 36, modifiers: command, key: "\r")
+    case "claude.always": return Shortcut(keyCode: 36, modifiers: command | shift, key: "\r")
     case "claude.deny", "claude.stop": return Shortcut(keyCode: 53, modifiers: 0, key: "\u{1B}")
+    case "claude.dictate": return Shortcut(keyCode: 2, modifiers: command, key: "d")
+    case "claude.new": return Shortcut(keyCode: 45, modifiers: command, key: "n")
+    case "claude.previous": return Shortcut(keyCode: 33, modifiers: command | shift, key: "[")
+    case "claude.next": return Shortcut(keyCode: 30, modifiers: command | shift, key: "]")
+    case "claude.changes": return Shortcut(keyCode: 2, modifiers: command | shift, key: "d")
+    case "claude.files": return Shortcut(keyCode: 3, modifiers: command | shift, key: "f")
+    case "claude.terminal": return Shortcut(keyCode: 38, modifiers: command, key: "j")
+    case "claude.browser": return Shortcut(keyCode: 35, modifiers: command | shift, key: "p")
+    // The Claude app has this command but no keys for it. These are free there, for its settings to take.
+    case "claude.simulator": return Shortcut(keyCode: 1, modifiers: control | shift | command, key: "s")
+    case "claude.sidechat": return Shortcut(keyCode: 41, modifiers: command, key: ";")
+    case "claude.mode": return Shortcut(keyCode: 46, modifiers: command | shift, key: "m")
+    case "claude.model": return Shortcut(keyCode: 34, modifiers: command | shift, key: "i")
     default: return nil
+    }
+}
+
+// A shortcut where this keyboard has its key, since the Claude app goes by what a key types. It doesn't look for
+// the brackets where a layout has them behind Option, and there ⌃Tab goes through the sessions.
+func onKeyboard(_ shortcut: Shortcut, typing keyCode: (String) -> UInt16?) -> Shortcut {
+    if let code = keyCode(shortcut.key) { return Shortcut(keyCode: code, modifiers: shortcut.modifiers, key: shortcut.key) }
+    switch shortcut.key {
+    case "[": return Shortcut(keyCode: 48, modifiers: 1 << 18 | 1 << 17, key: "\t")
+    case "]": return Shortcut(keyCode: 48, modifiers: 1 << 18, key: "\t")
+    default: return shortcut
     }
 }
 
@@ -87,8 +115,10 @@ func perform(_ action: String, on id: String) {
         NSRunningApplication.runningApplications(withBundleIdentifier: bundle).forEach { $0.terminate() }
     } else if let url = website(action) {
         NSWorkspace.shared.open(url)
-    } else if let keys = pressedKeys(action) ?? claudeKeys(action) {
+    } else if let keys = pressedKeys(action) {
         postKeys(keys)
+    } else if let keys = claudeKeys(action) {
+        pressClaude(action, keys)
     } else if let profile = profileTarget(action) {
         menuBar?.setProfiles([HotKeyTarget(board: id, profile: profile)])
     }
@@ -122,6 +152,24 @@ func perform(_ action: String, on id: String) {
 // The keys a key action and the media keys post are what macOS asks Accessibility for.
 func postsKeys(_ action: String) -> Bool {
     action.hasPrefix("media.") || pressedKeys(action) != nil || claudeKeys(action) != nil
+}
+
+// Allow, Deny and Stop press in whichever window is in front. The others' keys mean something else in other
+// apps, such as ⌘N.
+func pressClaude(_ action: String, _ keys: Shortcut) {
+    if ["claude.allow", "claude.deny", "claude.stop"].contains(action) {
+        postKeys(keys)
+    } else if NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.anthropic.claudefordesktop" {
+        postKeys(onKeyboard(keys, typing: keyCode(typing:)))
+    }
+}
+
+// The key that types a character with no modifiers, nil when this layout has none.
+func keyCode(typing character: String) -> UInt16? {
+    (0..<128 as Range<UInt16>).first { code in
+        CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: true).flatMap { NSEvent(cgEvent: $0) }?
+            .characters(byApplyingModifiers: []) == character
+    }
 }
 
 func postKeys(_ shortcut: Shortcut) {
@@ -184,7 +232,13 @@ func actionTitle(_ action: String, on board: Board) -> String {
                 "pc.sleep": "action.sleep", "profile.previous": "previous_profile", "profile.next": "next_profile",
                 "settings": "action.open_settings", "lights.next": "action.next_lights", "lights.previous": "action.previous_lights",
                 "lights.on": "action.lights_on", "lights.off": "action.lights_off", "claude.allow": "action.claude_allow",
-                "claude.deny": "action.claude_deny", "claude.stop": "action.claude_stop"]
+                "claude.always": "action.claude_always", "claude.deny": "action.claude_deny", "claude.stop": "action.claude_stop",
+                "claude.dictate": "action.claude_dictate", "claude.new": "action.claude_new",
+                "claude.previous": "action.claude_previous", "claude.next": "action.claude_next",
+                "claude.changes": "action.claude_changes", "claude.files": "action.claude_files",
+                "claude.terminal": "action.claude_terminal", "claude.browser": "action.claude_browser",
+                "claude.simulator": "action.claude_simulator", "claude.sidechat": "action.claude_sidechat", "claude.mode": "action.claude_mode",
+                "claude.model": "action.claude_model"]
     return keys[actionKind(action)].map { tr($0) } ?? action
 }
 
@@ -198,7 +252,11 @@ func actionIcon(_ action: String, tint: NSColor? = nil) -> NSImage? {
                    "profile.previous": "arrow.left", "profile.next": "arrow.right", "settings": "gearshape",
                    "lights.next": "lightbulb", "lights.previous": "lightbulb", "lights.on": "lightbulb.fill",
                    "lights.off": "lightbulb.slash", "claude.allow": "checkmark", "claude.deny": "xmark",
-                   "claude.stop": "stop.fill"]
+                   "claude.stop": "stop.fill", "claude.always": "checkmark.circle", "claude.dictate": "mic.fill",
+                   "claude.new": "plus", "claude.previous": "arrow.left", "claude.next": "arrow.right",
+                   "claude.changes": "plus.forwardslash.minus", "claude.files": "folder", "claude.terminal": "terminal",
+                   "claude.browser": "globe", "claude.simulator": "iphone", "claude.sidechat": "bubble.left", "claude.mode": "list.bullet",
+                   "claude.model": "list.bullet"]
     let kind = actionKind(action)
     let name = mutedControl(action) != nil ? "speaker.slash" : profileTarget(action) != nil ? "list.bullet" : symbols[kind]
     return name.flatMap { NSImage(systemSymbolName: $0, accessibilityDescription: nil) }.map { squareIcon($0, tint: tint) }

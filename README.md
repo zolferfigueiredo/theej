@@ -179,10 +179,14 @@ A button does any number of these, in order, each time it is pressed:
   website (http and https only).
 - **System**: Mute microphone, Press a shortcut (any keys, recorded in Settings), Night Shift on/off,
   Turn off screens, Lock the Mac and Sleep.
-- **Claude**: Allow or accept, Deny request and Stop Claude, for the Claude app. They press its own keys,
-  ⌘Return to allow a request or send its main suggested reply and Esc to deny or stop, in whichever
-  window is in front, so have Claude there. A suggested step such as **Commit changes** has no key, and
-  a request the Claude app takes only by mouse has none either, so those still need a click.
+- **Claude**: Allow or accept, Always allow, Deny request, Stop Claude, Dictate, New session, Previous
+  session and Next session, the Changes, Files, Terminal, Browser and iOS Simulator panels, Side chat,
+  and the permission mode and model menus, for the Claude app. They press its own keys, such as ⌘Return
+  to allow a request or send its main suggested reply and Esc to deny or stop, so have Claude in front.
+  A suggested step such as **Commit changes** has no key, and some requests, such as the one to work in
+  a folder, have none either, so those still need a click. The iOS Simulator panel, which Claude has on
+  macOS 15 or later with Xcode, comes with no key: once, in Claude's Settings, under **Keyboard
+  shortcuts**, set **Open iOS Simulator** to ⌃⇧⌘S.
 - **TheeJ**: Previous profile, Next profile, Go to a profile, and Open Settings, on the board the
   button is on, and Next button lights, Previous button lights, Button lights on and Button lights off,
   for the SMC-Mixer the button is on, or every SMC-Mixer when it is on another board. The HUD names

@@ -166,5 +166,30 @@ private func fader(_ value: Int) -> UInt32 { 0xE0 | UInt32(value) << 16 }
     #expect(claudeKeys("claude.allow") == Shortcut(keyCode: 36, modifiers: 1_048_576, key: "\r"))
     #expect(claudeKeys("claude.deny") == Shortcut(keyCode: 53, modifiers: 0, key: "\u{1B}"))
     #expect(claudeKeys("claude.stop") == claudeKeys("claude.deny"))
+    let command: UInt = 1 << 20, shift: UInt = 1 << 17, control: UInt = 1 << 18
+    let others: [(String, UInt16, UInt, String)] = [
+        ("claude.always", 36, command | shift, "\r"), ("claude.dictate", 2, command, "d"), ("claude.new", 45, command, "n"),
+        ("claude.previous", 33, command | shift, "["), ("claude.next", 30, command | shift, "]"),
+        ("claude.changes", 2, command | shift, "d"), ("claude.files", 3, command | shift, "f"),
+        ("claude.terminal", 38, command, "j"), ("claude.browser", 35, command | shift, "p"),
+        ("claude.simulator", 1, control | shift | command, "s"),
+        ("claude.sidechat", 41, command, ";"), ("claude.mode", 46, command | shift, "m"),
+        ("claude.model", 34, command | shift, "i"),
+    ]
+    for (action, keyCode, modifiers, key) in others {
+        #expect(claudeKeys(action) == Shortcut(keyCode: keyCode, modifiers: modifiers, key: key), "\(action)")
+        #expect(validAction(action), "\(action)")
+    }
     #expect(claudeKeys("media.next") == nil)
+}
+
+@Test func claudeKeysFollowTheKeyboard() throws {
+    // A French keyboard types M right of L, and its brackets take Option.
+    let french: (String) -> UInt16? = { ["m": 41, "d": 2, "\r": 36][$0] }
+    let mode = try #require(claudeKeys("claude.mode")), chat = try #require(claudeKeys("claude.sidechat"))
+    let previous = try #require(claudeKeys("claude.previous")), next = try #require(claudeKeys("claude.next"))
+    #expect(onKeyboard(mode, typing: french) == Shortcut(keyCode: 41, modifiers: mode.modifiers, key: "m"))
+    #expect(onKeyboard(chat, typing: french) == chat)
+    #expect(onKeyboard(previous, typing: french) == Shortcut(keyCode: 48, modifiers: 1 << 18 | 1 << 17, key: "\t"))
+    #expect(onKeyboard(next, typing: french) == Shortcut(keyCode: 48, modifiers: 1 << 18, key: "\t"))
 }
