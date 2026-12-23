@@ -288,7 +288,7 @@ for a DIY board, its baud rate and **Speed**, for an SMC-Mixer its **Button ligh
 Applications) and, on Apple silicon, whether m1ddc is installed and working, with a button that installs it, or reinstalls one that fails. **Menu bar** holds **Show icon**, **Show profile name**, **Profile list**, which puts the
 profiles in the menu, and **Icon** (Mixer, Dial or App icon).
 
-**Boards** shows one connected board at a time. Its toolbar picks the board and the profile you are
+**Boards** shows one board at a time, connected or not, with its status beside it when it is not. Its toolbar picks the board and the profile you are
 editing, and its ⋯ menu edits the profile's name and shortcut, adds a profile, removes the one shown,
 imports or exports a profile, or opens the board's settings. **Draw** draws the board: an SMC-Mixer as
 its panel sits, any other board as a row of knobs, one of faders and one of buttons, until the gear

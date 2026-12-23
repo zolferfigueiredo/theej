@@ -63,7 +63,6 @@ extension Strings {
         "board.up": "Monter d’une rangée",
         "boards.add": "Ajouter un boîtier",
         "boards.none": "Aucun boîtier pour l'instant.",
-        "boards.none_connected": "Aucun boîtier n’est connecté.",
         "boards.on": "{name} allumé",
         "boards.set_up": "Configurer les boîtiers",
         "boards.settings": "Réglages du boîtier",

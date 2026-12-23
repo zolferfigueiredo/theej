@@ -63,7 +63,6 @@ extension Strings {
         "board.up": "Rząd wyżej",
         "boards.add": "Dodaj płytkę",
         "boards.none": "Brak płytek.",
-        "boards.none_connected": "Żadna płytka nie jest podłączona.",
         "boards.on": "{name} włączona",
         "boards.set_up": "Skonfiguruj płytki",
         "boards.settings": "Ustawienia płytki",

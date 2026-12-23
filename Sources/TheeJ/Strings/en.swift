@@ -63,7 +63,6 @@ extension Strings {
         "board.up": "Move up a row",
         "boards.add": "Add board",
         "boards.none": "No boards yet.",
-        "boards.none_connected": "No board is connected.",
         "boards.on": "{name} on",
         "boards.set_up": "Set up boards",
         "boards.settings": "Board settings",

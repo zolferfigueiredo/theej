@@ -63,7 +63,6 @@ extension Strings {
         "board.up": "Eine Reihe nach oben",
         "boards.add": "Board hinzufügen",
         "boards.none": "Noch keine Boards.",
-        "boards.none_connected": "Kein Board ist verbunden.",
         "boards.on": "{name} an",
         "boards.set_up": "Boards einrichten",
         "boards.settings": "Board-Einstellungen",

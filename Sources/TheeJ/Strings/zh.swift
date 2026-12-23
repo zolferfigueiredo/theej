@@ -63,7 +63,6 @@ extension Strings {
         "board.up": "上移一行",
         "boards.add": "添加设备板",
         "boards.none": "还没有设备板。",
-        "boards.none_connected": "没有已连接的设备板。",
         "boards.on": "{name} 开",
         "boards.set_up": "设置设备板",
         "boards.settings": "设备板设置",

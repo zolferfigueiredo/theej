@@ -5,11 +5,9 @@ import UniformTypeIdentifiers
 private let inspectorWidth: CGFloat = 300
 private let popoverHeight: CGFloat = 420
 
-// The Boards tab: one connected board at a time, its profile, and the board drawn or listed with what each
-// control does, as WeeJ's Boards tab.
+// The Boards tab: one board at a time, its profile, and the board drawn or listed with what each control does,
+// as WeeJ's Boards tab.
 extension MenuBar {
-    var connectedBoards: [Board] { draft.boards.filter { $0.enabled && shared.status($0.id).connected } }
-
     var shownIndex: Int? { shownBoard.flatMap { draft.index(of: $0) } }
 
     func reloadBoards() {
@@ -20,8 +18,9 @@ extension MenuBar {
         let scrolled = scrollers.mapValues { $0.contentView.bounds.origin.y }
         scrollers = [:]
         for view in boardsPage.arrangedSubviews { view.removeFromSuperview() }
-        let boards = connectedBoards
-        let board = boards.first { $0.id == shownBoard } ?? boards.first
+        // Connected or not, so a board can be edited while it is unplugged.
+        let boards = draft.boards
+        let board = boards.first { $0.id == shownBoard } ?? boards.first { shared.status($0.id).connected } ?? boards.first
         shownBoard = board?.id
         shared.setWatching(selectedTab == .boards && settingsWindow?.isVisible == true ? board?.id : nil)
         if let board { jobMenu = jobChoices(board) }
@@ -30,13 +29,13 @@ extension MenuBar {
             let note = importNote.flatMap { $0.board == board.id ? [footnote($0.text, width: boardsWidth)] : nil } ?? []
             views = [boardToolbar(board, boards)] + note + (board.list ? listView(board) : drawView(board))
         } else {
-            let text = NSTextField(wrappingLabelWithString: tr(draft.boards.isEmpty ? "boards.none" : "boards.none_connected"))
+            let text = NSTextField(wrappingLabelWithString: tr("boards.none"))
             text.textColor = .secondaryLabelColor
             text.alignment = .center
             let empty = NSStackView(views: [text])
             empty.orientation = .vertical
             empty.edgeInsets = NSEdgeInsets(top: 40, left: 0, bottom: 40, right: 0)
-            if draft.boards.isEmpty { empty.addArrangedSubview(NSButton(title: tr("boards.set_up"), target: self, action: #selector(showGeneral))) }
+            empty.addArrangedSubview(NSButton(title: tr("boards.set_up"), target: self, action: #selector(showGeneral)))
             views = [empty]
         }
         if boardsFooter == nil { boardsFooter = saveFooter() }
@@ -129,7 +128,7 @@ extension MenuBar {
 
     @objc func showGeneral() { showTab(.general) }
 
-    // [board] [profile] [⋯]  ...  [Draw | List]
+    // [board] [profile] [⋯] status unless connected  ...  [Draw | List]
     func boardToolbar(_ board: Board, _ boards: [Board]) -> NSStackView {
         let boardPicker = NSPopUpButton()
         for other in boards {
@@ -159,6 +158,10 @@ extension MenuBar {
         view.selectedSegment = board.list ? 1 : 0
         let bar = NSStackView()
         for item in [boardPicker, profilePicker, more] { bar.addView(item, in: .leading) }
+        if !shared.status(board.id).connected {
+            let (line, color) = statusLine(board)
+            bar.addView(small(line, color), in: .leading)
+        }
         if !board.list, board.type != .smc, !board.controls.isEmpty {
             let arrange = NSButton(image: NSImage(systemSymbolName: "gearshape", accessibilityDescription: tr("board.arrange"))!,
                                    target: self, action: #selector(toggleArrange))

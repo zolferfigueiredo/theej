@@ -63,7 +63,6 @@ extension Strings {
         "board.up": "На ряд вище",
         "boards.add": "Додати плату",
         "boards.none": "Плат ще немає.",
-        "boards.none_connected": "Немає підключених плат.",
         "boards.on": "{name}: увімк.",
         "boards.set_up": "Налаштувати плати",
         "boards.settings": "Налаштування плати",

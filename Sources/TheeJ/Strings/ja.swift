@@ -63,7 +63,6 @@ extension Strings {
         "board.up": "1 行上へ",
         "boards.add": "ボードを追加",
         "boards.none": "ボードはまだありません。",
-        "boards.none_connected": "接続されているボードはありません。",
         "boards.on": "{name} オン",
         "boards.set_up": "ボードを設定",
         "boards.settings": "ボードの設定",

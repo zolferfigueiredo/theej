@@ -63,7 +63,6 @@ extension Strings {
         "board.up": "한 줄 위로",
         "boards.add": "보드 추가",
         "boards.none": "아직 보드가 없습니다.",
-        "boards.none_connected": "연결된 보드가 없습니다.",
         "boards.on": "{name} 켜기",
         "boards.set_up": "보드 설정하기",
         "boards.settings": "보드 설정",

@@ -63,7 +63,6 @@ extension Strings {
         "board.up": "Subir uma fileira",
         "boards.add": "Adicionar placa",
         "boards.none": "Ainda sem placas.",
-        "boards.none_connected": "Nenhuma placa está conectada.",
         "boards.on": "{name} ligada",
         "boards.set_up": "Configurar placas",
         "boards.settings": "Configurações da placa",

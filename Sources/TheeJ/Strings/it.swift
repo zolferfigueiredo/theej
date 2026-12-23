@@ -63,7 +63,6 @@ extension Strings {
         "board.up": "Su di una riga",
         "boards.add": "Aggiungi scheda",
         "boards.none": "Ancora nessuna scheda.",
-        "boards.none_connected": "Nessuna scheda è collegata.",
         "boards.on": "{name} accesa",
         "boards.set_up": "Configura le schede",
         "boards.settings": "Impostazioni della scheda",
