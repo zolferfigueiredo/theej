@@ -179,6 +179,10 @@ A button does any number of these, in order, each time it is pressed:
   website (http and https only).
 - **System**: Mute microphone, Press a shortcut (any keys, recorded in Settings), Night Shift on/off,
   Turn off screens, Lock the Mac and Sleep.
+- **Claude**: Allow or accept, Deny request and Stop Claude, for the Claude app. They press its own keys,
+  ⌘Return to allow a request or send its main suggested reply and Esc to deny or stop, in whichever
+  window is in front, so have Claude there. A suggested step such as **Commit changes** has no key, and
+  a request the Claude app takes only by mouse has none either, so those still need a click.
 - **TheeJ**: Previous profile, Next profile, Go to a profile, and Open Settings, on the board the
   button is on, and Next button lights, Previous button lights, Button lights on and Button lights off,
   for the SMC-Mixer the button is on, or every SMC-Mixer when it is on another board. The HUD names
@@ -187,7 +191,7 @@ A button does any number of these, in order, each time it is pressed:
 - **Knobs**: Mute a knob or fader of the board, which sets its jobs to 0 until pressed again, when
   they go back to where the control now is. On an SMC-Mixer the button lights up while it is muted.
 
-The media keys and Press a shortcut post key presses, which macOS only allows an app under
+The media keys, Press a shortcut and the Claude actions post key presses, which macOS only allows an app under
 Accessibility in Privacy & Security; Apply asks for it when a button first does one of them. A new
 SMC-Mixer profile has M1 to M8 muting faders 1 to 8, and the « and » buttons stepping through the
 profiles.
@@ -284,14 +288,15 @@ for a DIY board, its baud rate and **Speed**, for an SMC-Mixer its **Button ligh
 Applications) and, on Apple silicon, whether m1ddc is installed and working, with a button that installs it, or reinstalls one that fails. **Menu bar** holds **Show icon**, **Show profile name**, **Profile list**, which puts the
 profiles in the menu, and **Icon** (Mixer, Dial or App icon).
 
-**Boards** shows one connected board at a time. Its toolbar picks the board and the profile you are
+**Boards** shows one board at a time, connected or not, with its status beside it when it is not. Its toolbar picks the board and the profile you are
 editing, and its ⋯ menu edits the profile's name and shortcut, adds a profile, removes the one shown,
 imports or exports a profile, or opens the board's settings. **Draw** draws the board: an SMC-Mixer as
 its panel sits, any other board as a row of knobs, one of faders and one of buttons, until the gear
 beside Draw arranges it, with arrow keys that move the picked control along its row or to the row
 above or below. Its knobs and faders move with the real ones. Click a control, or move or press it on
 the board, to pick it, and the group beside the drawing lists everything it can do, ticked where it
-does it. **List** shows the knobs, faders and buttons side by side instead, each with its menu; drag a
+does it. **List** shows the knobs, faders and buttons side by side instead, and a click on one opens the
+same list beside it; drag a
 knob or fader by the six dots before its name onto another of its kind to move its jobs there, while
 the controls stay where they are. Draw or List sticks per board.
 
@@ -303,7 +308,7 @@ for. From deej, master, mic, monitor brightness, `system` as System sounds, `dee
 app and `deej.unmapped` as Other apps come in, each on the knob or fader that reads its slider, or on a
 MIDI board the one at its place. A line under the toolbar says what was left out.
 
-A knob's or fader's menu holds the jobs under [What a knob or fader can do](#what-a-knob-or-fader-can-do),
+A knob's or fader's list holds the jobs under [What a knob or fader can do](#what-a-knob-or-fader-can-do),
 each under the header of its section: Volume, Brightness, Contrast, Night Shift, Keyboard backlight,
 Zoom or Apps. Clicking a job ticks it and clicking it again unticks it, so one control can do several
 at once, of any kind, and Clear at the top unticks them all. Apps starts with Focused app and Other apps,
@@ -311,8 +316,12 @@ then lists the apps that make sound: the ones playing right now, the well-known 
 call apps you have installed, open or not, and any app a profile already uses. Other… at its end picks
 any app from Applications. Brightness and Contrast list one Screen per external screen plugged in,
 counted left to right by their position in System Settings, plus any a profile already uses while it is
-unplugged. A button's menu holds the under [What a button can do](#what-a-button-can-do); one that needs a setting, such as a website or the
-keys to press, asks for it beside the button's name.
+unplugged. A button's list holds the actions under [What a button can do](#what-a-button-can-do); one that needs a setting, such as a website or the
+keys to press, asks for it under its tick, or in List under the button's name.
+
+The search box above either list finds items by their name or their section's, whatever the case or
+accents. A click on a section's name folds it, and folded it shows how many of its items are ticked.
+TheeJ remembers which ones are folded, for every board.
 
 Those jobs and actions belong to a **profile**, which also has a name and an optional keyboard
 shortcut. Each board has its own. Switch profiles from the menu bar, with a button, or with a

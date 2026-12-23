@@ -68,6 +68,11 @@ final class MenuBar: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDe
     weak var inspectorClear: NSButton?
     var scrollers: [String: NSScrollView] = [:]  // the Boards tab's lists that scroll, kept where they were as it is built again
     var listRows: [Int: NSView] = [:]  // List's rows by control, which light up as they move
+    var listArrows: [Int: NSButton] = [:]  // what opens each row's list of what its control can do
+    var picksPopover: NSPopover?  // that list, while it is open
+    weak var pickRows: NSStackView?  // the rows of the list shown, in Draw or in the popover
+    weak var pickField: NSSearchField?
+    var pickSearch = (of: "", query: "")  // what is typed in it, and the control it was typed for
     var jobMenu: (jobs: [Target], apps: Bool) = ([], false)  // the shown board's job choices, as last built
     var recorder: Any?  // the key monitor while a shortcut is being recorded
     weak var recordingField: ShortcutField?

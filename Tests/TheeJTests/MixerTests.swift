@@ -148,11 +148,11 @@ private func fader(_ value: Int) -> UInt32 { 0xE0 | UInt32(value) << 16 }
 @Test func buttonActionsValidate() {
     for action in ["media.playpause", "media.stop", "profile.next", "settings", "mute:0", "mute:15", "open:com.spotify.client",
                    "close:com.spotify.client", "url:https://theej.zolfer.com", "url:HTTP://example.com", "keys:1048576:46:m",
-                   "keys:0:41::", "profile:2", "nightlight", "pc.lock", "lights.next"] {
+                   "keys:0:41::", "profile:2", "nightlight", "pc.lock", "lights.next", "claude.allow", "claude.deny", "claude.stop"] {
         #expect(validAction(action), "\(action)")
     }
     for action in ["bogus", "mute:", "mute:-1", "mute:x", "mute:01", "open:", "url:file:///etc", "url:", "keys:", "keys:x:1:a",
-                   "profile:-1", "pc.reboot"] {
+                   "profile:-1", "pc.reboot", "claude.other"] {
         #expect(!validAction(action), "\(action)")
     }
     let colon = Shortcut(keyCode: 41, modifiers: 131072, key: ":")
@@ -160,4 +160,11 @@ private func fader(_ value: Int) -> UInt32 { 0xE0 | UInt32(value) << 16 }
     #expect(mutedControl("mute:3") == 3 && profileTarget("profile:3") == 3 && profileTarget("mute:1") == nil)
     #expect(functionKeys.count == 8 && functionKeys.allSatisfy { validAction($0.action) && actionKind($0.action) == $0.action })
     #expect(actionKind("url:https://x.y") == "url:" && actionKind("keys:0:4:h") == "keys:" && actionKind("pc.sleep") == "pc.sleep")
+}
+
+@Test func claudeActionsPressTheClaudeAppsKeys() {
+    #expect(claudeKeys("claude.allow") == Shortcut(keyCode: 36, modifiers: 1_048_576, key: "\r"))
+    #expect(claudeKeys("claude.deny") == Shortcut(keyCode: 53, modifiers: 0, key: "\u{1B}"))
+    #expect(claudeKeys("claude.stop") == claudeKeys("claude.deny"))
+    #expect(claudeKeys("media.next") == nil)
 }
