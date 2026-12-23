@@ -13,8 +13,30 @@ permissions:
 concurrency:
   group: release-${{ github.ref }}
 jobs:
+  # On Linux, so a merge that releases nothing doesn't wait for one of GitHub's Macs, or fail without one.
+  check:
+    name: Anything to release?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^let appVersion = "\(.*\)"$/\1/p' Sources/TheeJ/Version.swift)
+          [ -n "$version" ] || { echo "::error file=Sources/TheeJ/Version.swift::No version found."; exit 1; }
+          if gh release view "v$version" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v$version is already released."
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
   build:
     name: Build the unsigned app
+    needs: check
+    if: needs.check.outputs.release
     runs-on: macos-26
     timeout-minutes: 30
     outputs:
