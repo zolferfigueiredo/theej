@@ -1,6 +1,6 @@
 name: Release
 # Every push to main whose version isn't released yet becomes a release, and every push to a beta branch
-# (dac-beta) a pre-release. GitHub's Mac builds the unsigned app, and the self-hosted runner on z's Mac signs,
+# (dac-beta) a pre-release. A virtual Mac builds the unsigned app, and the runner on z's own Mac signs,
 # notarizes and publishes it, since the Developer ID key stays in its keychain.
 on:
   push:
@@ -37,7 +37,9 @@ jobs:
     name: Build the unsigned app
     needs: check
     if: needs.check.outputs.release
-    runs-on: macos-26
+    # In a throwaway virtual Mac on z's Mac (Deploydz), as in ci.yml: GitHub's Macs can take too long to start. Never
+    # the release label here: only the sign job may reach z's keychain.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted", "macOS"]') || 'macos-26' }}
     timeout-minutes: 30
     outputs:
       built: ${{ steps.app.outputs.built }}
