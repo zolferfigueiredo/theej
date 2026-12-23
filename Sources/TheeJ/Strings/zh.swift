@@ -15,6 +15,8 @@ extension Strings {
         "action.claude_next": "下一个会话",
         "action.claude_previous": "上一个会话",
         "action.claude_sidechat": "侧边聊天",
+        "action.claude_simulator": "iOS 模拟器",
+        "action.claude_simulator_setup": "只需一次：在 Claude 的设置中，于“Keyboard shortcuts”下将“Open iOS Simulator”设为 {keys}。",
         "action.claude_stop": "停止 Claude",
         "action.claude_terminal": "终端面板",
         "action.close_app": "关闭应用",

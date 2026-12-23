@@ -15,6 +15,8 @@ extension Strings {
         "action.claude_next": "Next session",
         "action.claude_previous": "Previous session",
         "action.claude_sidechat": "Side chat",
+        "action.claude_simulator": "iOS Simulator",
+        "action.claude_simulator_setup": "Once, in Claude’s Settings, under Keyboard shortcuts, set Open iOS Simulator to {keys}.",
         "action.claude_stop": "Stop Claude",
         "action.claude_terminal": "Terminal panel",
         "action.close_app": "Close an app",

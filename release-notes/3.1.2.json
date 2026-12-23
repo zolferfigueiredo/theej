@@ -2,39 +2,39 @@
   "version": "3.1.2",
   "date": "2026-12-24",
   "de": [
-    "Neue Tastenaktionen im Abschnitt Claude: immer erlauben, diktieren, eine neue Sitzung starten, zur vorherigen oder nächsten wechseln, die Bereiche Änderungen, Dateien, Terminal und Browser anzeigen, einen Seiten-Chat öffnen und die Menüs für Berechtigungsmodus und Modell öffnen. Sie wirken, wenn Claude im Vordergrund ist."
+    "Neue Tastenaktionen im Abschnitt Claude: immer erlauben, diktieren, eine neue Sitzung starten, zur vorherigen oder nächsten wechseln, die Bereiche Änderungen, Dateien, Terminal, Browser und iOS-Simulator anzeigen, einen Seiten-Chat öffnen und die Menüs für Berechtigungsmodus und Modell öffnen. Sie wirken, wenn Claude im Vordergrund ist."
   ],
   "en": [
-    "New button actions under Claude: always allow, dictate, start a session, go to the previous or next one, show the Changes, Files, Terminal and Browser panels, open a side chat, and open the permission mode and model menus. They work with Claude in front."
+    "New button actions under Claude: always allow, dictate, start a session, go to the previous or next one, show the Changes, Files, Terminal, Browser and iOS Simulator panels, open a side chat, and open the permission mode and model menus. They work with Claude in front."
   ],
   "es": [
-    "Nuevas acciones de botón en la sección Claude: permitir siempre, dictar, iniciar una sesión, ir a la anterior o a la siguiente, mostrar los paneles de cambios, archivos, terminal y navegador, abrir un chat lateral y abrir los menús del modo de permisos y de modelos. Funcionan con Claude en primer plano."
+    "Nuevas acciones de botón en la sección Claude: permitir siempre, dictar, iniciar una sesión, ir a la anterior o a la siguiente, mostrar los paneles de cambios, archivos, terminal, navegador y simulador de iOS, abrir un chat lateral y abrir los menús del modo de permisos y de modelos. Funcionan con Claude en primer plano."
   ],
   "fr": [
-    "Nouvelles actions de bouton dans la section Claude : toujours autoriser, dicter, démarrer une session, passer à la précédente ou à la suivante, afficher les volets des modifications, des fichiers, du terminal et du navigateur, ouvrir une conversation annexe et ouvrir les menus du mode d’autorisation et des modèles. Elles fonctionnent quand Claude est au premier plan."
+    "Nouvelles actions de bouton dans la section Claude : toujours autoriser, dicter, démarrer une session, passer à la précédente ou à la suivante, afficher les volets des modifications, des fichiers, du terminal, du navigateur et du simulateur iOS, ouvrir une conversation annexe et ouvrir les menus du mode d’autorisation et des modèles. Elles fonctionnent quand Claude est au premier plan."
   ],
   "it": [
-    "Nuove azioni dei pulsanti nella sezione Claude: consentire sempre, dettare, avviare una sessione, passare alla precedente o alla successiva, mostrare i pannelli modifiche, file, terminale e browser, aprire una chat laterale e aprire i menu della modalità permessi e dei modelli. Funzionano con Claude in primo piano."
+    "Nuove azioni dei pulsanti nella sezione Claude: consentire sempre, dettare, avviare una sessione, passare alla precedente o alla successiva, mostrare i pannelli modifiche, file, terminale, browser e simulatore iOS, aprire una chat laterale e aprire i menu della modalità permessi e dei modelli. Funzionano con Claude in primo piano."
   ],
   "ja": [
-    "「Claude」セクションに新しいボタン操作を追加しました。常に許可、音声入力、新しいセッションの開始、前や次のセッションへの移動、変更・ファイル・ターミナル・ブラウザの各パネルの表示、サイドチャット、権限モードとモデルのメニューです。Claude が最前面にあるときに働きます。"
+    "「Claude」セクションに新しいボタン操作を追加しました。常に許可、音声入力、新しいセッションの開始、前や次のセッションへの移動、変更・ファイル・ターミナル・ブラウザ・iOS シミュレータの各パネルの表示、サイドチャット、権限モードとモデルのメニューです。Claude が最前面にあるときに働きます。"
   ],
   "ko": [
-    "Claude 섹션에 새 버튼 동작이 추가되었습니다. 항상 허용, 받아쓰기, 새 세션 시작, 이전 또는 다음 세션으로 이동, 변경 사항, 파일, 터미널, 브라우저 패널 표시, 사이드 채팅 열기, 권한 모드와 모델 메뉴 열기입니다. Claude가 맨 앞에 있을 때 작동합니다."
+    "Claude 섹션에 새 버튼 동작이 추가되었습니다. 항상 허용, 받아쓰기, 새 세션 시작, 이전 또는 다음 세션으로 이동, 변경 사항, 파일, 터미널, 브라우저, iOS 시뮬레이터 패널 표시, 사이드 채팅 열기, 권한 모드와 모델 메뉴 열기입니다. Claude가 맨 앞에 있을 때 작동합니다."
   ],
   "pl": [
-    "Nowe działania przycisków w sekcji Claude: zawsze zezwalaj, dyktuj, rozpocznij sesję, przejdź do poprzedniej lub następnej, pokaż panele zmian, plików, terminala i przeglądarki, otwórz czat boczny oraz menu trybu uprawnień i modeli. Działają, gdy Claude jest na pierwszym planie."
+    "Nowe działania przycisków w sekcji Claude: zawsze zezwalaj, dyktuj, rozpocznij sesję, przejdź do poprzedniej lub następnej, pokaż panele zmian, plików, terminala, przeglądarki i symulatora iOS, otwórz czat boczny oraz menu trybu uprawnień i modeli. Działają, gdy Claude jest na pierwszym planie."
   ],
   "pt": [
-    "Novas ações de botão na seção Claude: sempre permitir, ditar, iniciar uma sessão, ir para a anterior ou a próxima, mostrar os painéis de alterações, arquivos, terminal e navegador, abrir uma conversa paralela e abrir os menus do modo de permissão e de modelos. Funcionam com o Claude em primeiro plano."
+    "Novas ações de botão na seção Claude: sempre permitir, ditar, iniciar uma sessão, ir para a anterior ou a próxima, mostrar os painéis de alterações, arquivos, terminal, navegador e simulador de iOS, abrir uma conversa paralela e abrir os menus do modo de permissão e de modelos. Funcionam com o Claude em primeiro plano."
   ],
   "ru": [
-    "Новые действия кнопок в разделе Claude: всегда разрешать, диктовать, начать сеанс, перейти к предыдущему или следующему, показать панели изменений, файлов, терминала и браузера, открыть боковой чат, а также меню режима разрешений и моделей. Они работают, когда Claude на переднем плане."
+    "Новые действия кнопок в разделе Claude: всегда разрешать, диктовать, начать сеанс, перейти к предыдущему или следующему, показать панели изменений, файлов, терминала, браузера и симулятора iOS, открыть боковой чат, а также меню режима разрешений и моделей. Они работают, когда Claude на переднем плане."
   ],
   "uk": [
-    "Нові дії кнопок у розділі Claude: завжди дозволяти, диктувати, почати сеанс, перейти до попереднього або наступного, показати панелі змін, файлів, термінала й браузера, відкрити бічний чат, а також меню режиму дозволів і моделей. Вони працюють, коли Claude на передньому плані."
+    "Нові дії кнопок у розділі Claude: завжди дозволяти, диктувати, почати сеанс, перейти до попереднього або наступного, показати панелі змін, файлів, термінала, браузера й симулятора iOS, відкрити бічний чат, а також меню режиму дозволів і моделей. Вони працюють, коли Claude на передньому плані."
   ],
   "zh": [
-    "Claude 部分新增按钮操作：始终允许、听写、新建会话、切换到上一个或下一个会话、显示更改、文件、终端和浏览器面板、打开侧边聊天，以及打开权限模式和模型菜单。Claude 位于最前面时有效。"
+    "Claude 部分新增按钮操作：始终允许、听写、新建会话、切换到上一个或下一个会话、显示更改、文件、终端、浏览器和 iOS 模拟器面板、打开侧边聊天，以及打开权限模式和模型菜单。Claude 位于最前面时有效。"
   ]
 }

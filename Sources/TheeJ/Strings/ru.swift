@@ -15,6 +15,8 @@ extension Strings {
         "action.claude_next": "Следующий сеанс",
         "action.claude_previous": "Предыдущий сеанс",
         "action.claude_sidechat": "Боковой чат",
+        "action.claude_simulator": "Симулятор iOS",
+        "action.claude_simulator_setup": "Один раз в настройках Claude, в разделе «Keyboard shortcuts», назначьте {keys} для «Open iOS Simulator».",
         "action.claude_stop": "Остановить Claude",
         "action.claude_terminal": "Панель терминала",
         "action.close_app": "Закрыть приложение",

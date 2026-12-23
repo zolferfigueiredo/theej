@@ -15,6 +15,8 @@ extension Strings {
         "action.claude_next": "다음 세션",
         "action.claude_previous": "이전 세션",
         "action.claude_sidechat": "사이드 채팅",
+        "action.claude_simulator": "iOS 시뮬레이터",
+        "action.claude_simulator_setup": "처음 한 번, Claude 설정의 ‘단축키’에서 ‘iOS 시뮬레이터 열기’에 {keys} 키를 지정하세요.",
         "action.claude_stop": "Claude 중지",
         "action.claude_terminal": "터미널 패널",
         "action.close_app": "앱 닫기",

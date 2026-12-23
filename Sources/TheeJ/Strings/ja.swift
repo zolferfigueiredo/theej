@@ -15,6 +15,8 @@ extension Strings {
         "action.claude_next": "次のセッション",
         "action.claude_previous": "前のセッション",
         "action.claude_sidechat": "サイドチャット",
+        "action.claude_simulator": "iOS シミュレータ",
+        "action.claude_simulator_setup": "最初に一度だけ、Claude の設定の「キーボードショートカット」で「iOS シミュレータを開く」に {keys} を割り当ててください。",
         "action.claude_stop": "Claude を停止",
         "action.claude_terminal": "ターミナルパネル",
         "action.close_app": "アプリを閉じる",

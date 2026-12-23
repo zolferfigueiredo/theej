@@ -743,7 +743,8 @@ extension MenuBar {
         return row
     }
 
-    // What sets the part of an action after its colon: a web address, keys to record or an app.
+    // What sets the part of an action after its colon: a web address, keys to record or an app. The iOS Simulator
+    // has how to give the Claude app its keys, as they do nothing until then.
     func settingControl(_ board: Board, _ key: Int, _ action: String) -> NSView? {
         let kind = actionKind(action)
         let setting = String(action.dropFirst(kind.count))
@@ -769,6 +770,13 @@ extension MenuBar {
             button.tag = key
             button.identifier = NSUserInterfaceItemIdentifier(kind)
             return button
+        case "claude.simulator":
+            let keys = claudeKeys(action)?.label ?? ""
+            let note = NSTextField(wrappingLabelWithString: tr("action.claude_simulator_setup", ["keys": keys]))
+            note.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+            note.textColor = .secondaryLabelColor
+            note.preferredMaxLayoutWidth = inspectorWidth - 46  // its line's insets under a tick
+            return note
         default:
             return nil
         }
@@ -910,7 +918,7 @@ extension MenuBar {
             ("system", tr("action.group.system"), ["mute.mic", "keys:", "nightlight", "screens.off", "pc.lock", "pc.sleep"]),
             ("claude", tr("action.group.claude"),
              ["allow", "always", "deny", "stop", "dictate", "new", "previous", "next", "changes", "files", "terminal", "browser",
-              "sidechat", "mode", "model"].map { "claude.\($0)" }),
+              "simulator", "sidechat", "mode", "model"].map { "claude.\($0)" }),
             ("app", appName, profiles + ["settings", "lights.next", "lights.previous", "lights.on", "lights.off"]),
             ("fkeys", tr("action.group.fkeys"), functionKeys.map(\.action)),
             ("knobs", tr("action.group.knobs"), pots.map { "mute:\($0)" }),
