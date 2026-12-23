@@ -2,9 +2,13 @@
 extension Strings {
     static let pl: [String: String] = [
         "about": "O TheeJ",
+        "action.claude_allow": "Zezwól lub zaakceptuj",
+        "action.claude_deny": "Odrzuć prośbę",
+        "action.claude_stop": "Zatrzymaj Claude",
         "action.close_app": "Zamknij aplikację",
         "action.go_profile": "Przejdź do: {name}",
         "action.group.apps": "Aplikacje",
+        "action.group.claude": "Claude",
         "action.group.fkeys": "Klawisze funkcyjne",
         "action.group.knobs": "Pokrętła",
         "action.group.media": "Multimedia",
@@ -193,6 +197,8 @@ extension Strings {
         "on_windows": "Na Windowsie? Pobierz",
         "open_settings": "Otwórz Ustawienia systemowe",
         "other": "Inna…",
+        "picks.none": "Brak wyników",
+        "picks.search": "Szukaj",
         "port": "Urządzenie",
         "port_auto": "Automatycznie",
         "port_busy": "{port} jest używany przez inną aplikację",

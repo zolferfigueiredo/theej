@@ -2,8 +2,8 @@
 import AppKit
 import UniformTypeIdentifiers
 
-private let otherApp = "other"  // what the Other… item of a control's menu carries in place of a job
 private let inspectorWidth: CGFloat = 300
+private let popoverHeight: CGFloat = 420
 
 // The Boards tab: one connected board at a time, its profile, and the board drawn or listed with what each
 // control does, as WeeJ's Boards tab.
@@ -14,7 +14,9 @@ extension MenuBar {
 
     func reloadBoards() {
         stopRecordingOnPages()
+        closePicks()
         listRows = [:]
+        listArrows = [:]
         let scrolled = scrollers.mapValues { $0.contentView.bounds.origin.y }
         scrollers = [:]
         for view in boardsPage.arrangedSubviews { view.removeFromSuperview() }
@@ -59,12 +61,17 @@ extension MenuBar {
             if let y = scrolled[key] {
                 scroll.contentView.scroll(to: NSPoint(x: 0, y: y))
                 scroll.reflectScrolledClipView(scroll.contentView)
-            } else if let ticked = firstTicked(in: scroll.documentView) {
-                // A list opened fresh starts on the first thing its control already does.
-                scroll.contentView.scroll(to: NSPoint(x: 0, y: max(ticked.convert(ticked.bounds, to: scroll.contentView).minY - 40, 0)))
-                scroll.reflectScrolledClipView(scroll.contentView)
+            } else {
+                showTicked(in: scroll)
             }
         }
+    }
+
+    // A list opened fresh starts on the first thing its control already does.
+    private func showTicked(in scroll: NSScrollView) {
+        guard let ticked = firstTicked(in: scroll.documentView) else { return }
+        scroll.contentView.scroll(to: NSPoint(x: 0, y: max(ticked.convert(ticked.bounds, to: scroll.contentView).minY - 40, 0)))
+        scroll.reflectScrolledClipView(scroll.contentView)
     }
 
     private func firstTicked(in view: NSView?) -> NSView? {
@@ -356,43 +363,99 @@ extension MenuBar {
         fitSettings()
     }
 
-    // The picked control's name and Clear, the arrows while the board is arranged, then everything it can do,
-    // ticked where it does it.
     func inspector(_ board: Board, _ control: Int?) -> NSBox {
         let content = NSStackView()
         let box = group(content, width: inspectorWidth)
-        guard let control else {
+        if let control {
+            fillInspector(content, board, control)
+        } else {
             setRows(content, [emptyRow(tr("board.empty"))])
-            return box
         }
+        return box
+    }
+
+    // The control's name and Clear, the arrows while the board is arranged, a search box, then everything it
+    // can do, ticked where it does it.
+    func fillInspector(_ content: NSStackView, _ board: Board, _ control: Int) {
         let name = NSTextField(labelWithString: board.controlName(control))
         name.font = .boldSystemFont(ofSize: NSFont.systemFontSize)
         name.lineBreakMode = .byTruncatingTail
         name.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         let clear = NSButton(title: tr("clear"), target: self, action: #selector(clearControl))
+        clear.isEnabled = doesSomething(board, control)
         inspectorClear = clear
         var rows: [NSView] = [row([name], clear)]
-        if arranging.contains(board.id), board.type != .smc { rows.append(arrowKeys(board, control)) }
+        if !board.list, arranging.contains(board.id), board.type != .smc { rows.append(arrowKeys(board, control)) }
+        if !board.isButton(control) || board.buttonKey(control) != nil { rows.append(searchRow("\(board.id)-\(control)")) }
         let picks = NSStackView()
-        if !board.isButton(control) {
-            clear.isEnabled = !board.profile.jobs(of: control).isEmpty
-            jobPicks(board, control, into: picks)
-        } else if let key = board.buttonKey(control) {
-            clear.isEnabled = !(board.profile.buttons[key] ?? []).isEmpty
-            actionPicks(board, key, into: picks)
-        } else {
-            clear.isEnabled = false
-            picks.addArrangedSubview(row([small(tr("needs_calibration"), .systemRed)]))
-        }
+        pickRows = picks
         let list = scroller(picks, key: "inspector-\(board.id)-\(control)")
-        for view in picks.arrangedSubviews { view.widthAnchor.constraint(equalTo: picks.widthAnchor).isActive = true }
+        fillPicks(picks, board, control)
         rows.append(list)
         setRows(content, rows)
         // The list takes the height the drawing leaves, and scrolls.
         content.distribution = .fill
         for case let view as NSStackView in rows.dropLast() { view.setHuggingPriority(.defaultHigh, for: .vertical) }
         list.setContentHuggingPriority(.defaultLow - 1, for: .vertical)
-        return box
+    }
+
+    func doesSomething(_ board: Board, _ control: Int) -> Bool {
+        guard board.isButton(control) else { return !board.profile.jobs(of: control).isEmpty }
+        return !(board.buttonKey(control).flatMap { board.profile.buttons[$0] } ?? []).isEmpty
+    }
+
+    func searchRow(_ of: String) -> NSStackView {
+        if pickSearch.of != of { pickSearch = (of, "") }
+        let field = NSSearchField()
+        field.stringValue = pickSearch.query
+        field.placeholderString = tr("picks.search")
+        field.setAccessibilityLabel(tr("picks.search"))
+        field.sendsSearchStringImmediately = true
+        field.target = self
+        field.action = #selector(searchPicks)
+        pickField = field
+        let line = NSStackView(views: [field])
+        line.edgeInsets = NSEdgeInsets(top: 8, left: 12, bottom: 8, right: 12)
+        field.widthAnchor.constraint(equalTo: line.widthAnchor, constant: -24).isActive = true
+        return line
+    }
+
+    func fillPicks(_ picks: NSStackView, _ board: Board, _ control: Int) {
+        for view in picks.arrangedSubviews { view.removeFromSuperview() }
+        if !board.isButton(control) {
+            jobPicks(board, control, into: picks)
+        } else if let key = board.buttonKey(control) {
+            actionPicks(board, key, into: picks)
+        } else {
+            picks.addArrangedSubview(row([small(tr("needs_calibration"), .systemRed)]))
+        }
+        for view in picks.arrangedSubviews { view.widthAnchor.constraint(equalTo: picks.widthAnchor).isActive = true }
+    }
+
+    // The list alone is built again, which leaves the search box its cursor.
+    func refillPicks(toTop: Bool) {
+        guard let picks = pickRows, let scroll = picks.enclosingScrollView, let index = shownIndex,
+              let control = pickedControl(draft.boards[index]) else { return }
+        stopRecordingOnPages()
+        fillPicks(picks, draft.boards[index], control)
+        scroll.layoutSubtreeIfNeeded()
+        let clip = scroll.contentView
+        clip.scroll(to: toTop ? .zero : clip.constrainBoundsRect(clip.bounds).origin)
+        scroll.reflectScrolledClipView(clip)
+    }
+
+    // Return and leaving the box send this too, with nothing new typed.
+    @objc func searchPicks(_ sender: NSSearchField) {
+        guard sender.stringValue != pickSearch.query else { return }
+        pickSearch.query = sender.stringValue
+        refillPicks(toTop: true)
+    }
+
+    @objc func foldSection(_ sender: NSButton) {
+        guard let id = sender.identifier?.rawValue else { return }
+        let folded = prefs.stringArray(forKey: foldedSections) ?? []
+        prefs.set(folded.contains(id) ? folded.filter { $0 != id } : folded + [id], forKey: foldedSections)
+        refillPicks(toTop: false)
     }
 
     // ↑ over ← ↓ →, as on a keyboard.
@@ -440,20 +503,58 @@ extension MenuBar {
         return box
     }
 
-    func pickHead(_ title: String, into picks: NSStackView) {
-        let line = NSStackView(views: [small(title)])
+    // A section's name, which folds it, with how many of its items are ticked while it is folded.
+    func pickHead(_ section: (id: String, title: String), open: Bool, ticked: Int, into picks: NSStackView) {
+        let head = NSButton(title: section.title, target: self, action: #selector(foldSection))
+        head.identifier = NSUserInterfaceItemIdentifier(section.id)
+        head.image = NSImage(systemSymbolName: open ? "chevron.down" : "chevron.right", accessibilityDescription: nil)?
+            .withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 8, weight: .semibold))
+        head.imagePosition = .imageLeading
+        head.isBordered = false
+        head.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        head.contentTintColor = .secondaryLabelColor
+        head.setAccessibilityExpanded(open)
+        let line = NSStackView()
         line.edgeInsets = NSEdgeInsets(top: 10, left: 12, bottom: 2, right: 12)
+        line.addView(head, in: .leading)
+        if !open, ticked > 0 { line.addView(small("\(ticked)"), in: .trailing) }
         picks.addArrangedSubview(line)
     }
 
-    // The jobs of the control's menu, by section, then Other… for any app.
+    // Each section under its name, the folded ones by name alone. A search opens them all and leaves out what
+    // it doesn't find. add makes an item's row, from its title, the item and whether it is ticked.
+    func addSections<Item>(_ sections: [PickSection<Item>], ticked: (Item) -> Bool, into picks: NSStackView,
+                           add: (String, Item, Bool) -> Void) {
+        let hits = found(sections, pickSearch.query)
+        let folded = prefs.stringArray(forKey: foldedSections) ?? []
+        for section in hits ?? sections {
+            let open = hits != nil || !folded.contains(section.id)
+            if hits == nil {
+                let count = section.items.filter { ticked($0.item) }.count
+                pickHead((section.id, section.title), open: open, ticked: count, into: picks)
+            } else {
+                let line = NSStackView(views: [small(section.title)])
+                line.edgeInsets = NSEdgeInsets(top: 10, left: 12, bottom: 2, right: 12)
+                picks.addArrangedSubview(line)
+            }
+            guard open else { continue }
+            for (title, item) in section.items { add(title, item, ticked(item)) }
+        }
+        if hits?.isEmpty == true { picks.addArrangedSubview(emptyRow(tr("picks.none"))) }
+    }
+
+    // The jobs a control can have, by section, then Other… for any app.
     func jobPicks(_ board: Board, _ control: Int, into picks: NSStackView) {
         let jobs = board.profile.jobs(of: control)
         let (choices, apps) = jobMenu
+        var sections: [PickSection<Int>] = []
         for (i, choice) in choices.enumerated() {
-            if i == 0 || rank(choice) / 100 != rank(choices[i - 1]) / 100 { pickHead(section(choice), into: picks) }
-            pick(shortTitle(choice), icon: jobIcon(choice, tint: .labelColor), on: jobs.contains(choice), action: #selector(tickJob),
-                 into: picks).tag = i
+            let id = sectionID(choice)
+            if sections.last?.id != id { sections.append(PickSection(id: id, title: section(choice), items: [])) }
+            sections[sections.count - 1].items.append((shortTitle(choice), i))
+        }
+        addSections(sections, ticked: { jobs.contains(choices[$0]) }, into: picks) { title, i, on in
+            pick(title, icon: jobIcon(choices[i], tint: .labelColor), on: on, action: #selector(tickJob), into: picks).tag = i
         }
         guard apps else { return }
         let other = NSButton(title: tr("other"), target: self, action: #selector(pickOtherApp))
@@ -462,24 +563,21 @@ extension MenuBar {
         picks.addArrangedSubview(line)
     }
 
-    // The button's menu, ticked in place, with what sets an action that takes a setting under its tick.
+    // The actions a button can have, with what sets one that takes a setting under its tick. List has that in
+    // the button's row.
     func actionPicks(_ board: Board, _ key: Int, into picks: NSStackView) {
         let actions = board.profile.buttons[key] ?? []
         let kinds = Set(actions.map(actionKind))
-        for (heading, group) in actionGroups(board) where !group.isEmpty {
-            pickHead(heading, into: picks)
-            for action in group {
-                let kind = actionKind(action)
-                let box = pick(actionTitle(action, on: board), icon: actionIcon(action, tint: .labelColor), on: kinds.contains(kind),
-                               action: #selector(tickAction),
-                               into: picks)
-                box.tag = key
-                box.identifier = NSUserInterfaceItemIdentifier(action)
-                guard let current = actions.first(where: { actionKind($0) == kind }), let setting = settingControl(board, key, current) else { continue }
-                let line = NSStackView(views: [setting])
-                line.edgeInsets = NSEdgeInsets(top: 0, left: 34, bottom: 6, right: 12)
-                picks.addArrangedSubview(line)
-            }
+        addSections(actionSections(board), ticked: { kinds.contains(actionKind($0)) }, into: picks) { title, action, on in
+            let kind = actionKind(action)
+            let box = pick(title, icon: actionIcon(action, tint: .labelColor), on: on, action: #selector(tickAction), into: picks)
+            box.tag = key
+            box.identifier = NSUserInterfaceItemIdentifier(action)
+            guard !board.list, let current = actions.first(where: { actionKind($0) == kind }),
+                  let setting = settingControl(board, key, current) else { return }
+            let line = NSStackView(views: [setting])
+            line.edgeInsets = NSEdgeInsets(top: 0, left: 34, bottom: 6, right: 12)
+            picks.addArrangedSubview(line)
         }
     }
 
@@ -525,10 +623,7 @@ extension MenuBar {
     func inspectorChanged() {
         drawing?.needsDisplay = true
         guard let index = shownIndex, let control = pickedControl(draft.boards[index]) else { return }
-        let board = draft.boards[index]
-        inspectorClear?.isEnabled = board.isButton(control)
-            ? !(board.buttonKey(control).flatMap { board.profile.buttons[$0] } ?? []).isEmpty
-            : !board.profile.jobs(of: control).isEmpty
+        inspectorClear?.isEnabled = doesSomething(draft.boards[index], control)
     }
 
     func pickControl(_ control: Int) {
@@ -596,35 +691,36 @@ extension MenuBar {
         return [list]
     }
 
-    // A control's jobs in full, one under the other, each with its icon, and its menu. The grip drags them
+    // A control's jobs in full, one under the other, each with its icon, and its list. The grip drags them
     // onto another control of its kind.
     func potRow(_ board: Board, _ control: Int, width: CGFloat) -> NSStackView {
-        let popup = jobPopup(board, control)
         let jobs = board.profile.jobs(of: control)
+        let arrow = picksArrow(board, control, does: title(jobs))
         let grip = KnobHandle(image: grip)
         grip.control = control
         grip.contentTintColor = .tertiaryLabelColor
         let note = board.controls[control].input == nil ? tr("needs_calibration") : nil
         let name = label(board.controlName(control), note: note, noteColor: .systemRed)
-        let room = width - 24 - grip.fittingSize.width - name.fittingSize.width - popup.fittingSize.width - 3 * 8
+        let room = width - 24 - grip.fittingSize.width - name.fittingSize.width - arrow.fittingSize.width - 3 * 8
         let list = itemList(jobs.isEmpty ? [(tr("job.empty"), nil)] : jobs.map { (title($0), jobIcon($0, tint: .labelColor)) },
-                            opens: popup, empty: jobs.isEmpty, width: room)
-        let row = row([grip, name], list, popup)
+                            opens: arrow, empty: jobs.isEmpty, width: room)
+        let row = row([grip, name], list, arrow)
         // The row centres the list without keeping its own padding round it, so a tall one needs it spelt out.
         list.topAnchor.constraint(greaterThanOrEqualTo: row.topAnchor, constant: 8).isActive = true
         list.bottomAnchor.constraint(lessThanOrEqualTo: row.bottomAnchor, constant: -8).isActive = true
         return row
     }
 
-    // A button's actions and its menu, with what sets an action that takes a setting under them.
+    // A button's actions and its list, with what sets an action that takes a setting under them.
     func buttonRow(_ board: Board, _ key: Int, width: CGFloat) -> NSStackView {
-        let popup = actionPopup(board, key)
         let actions = board.profile.buttons[key] ?? []
-        let name = NSTextField(labelWithString: board.controlName(board.control(ofKey: key) ?? key))
-        let room = width - 24 - name.fittingSize.width - popup.fittingSize.width - 2 * 8
+        let control = board.control(ofKey: key) ?? key
+        let arrow = picksArrow(board, control, does: actions.map { actionTitle($0, on: board) }.joined(separator: ", "))
+        let name = NSTextField(labelWithString: board.controlName(control))
+        let room = width - 24 - name.fittingSize.width - arrow.fittingSize.width - 2 * 8
         let list = itemList(actions.isEmpty ? [(tr("job.empty"), nil)] : actions.map { (actionTitle($0, on: board), actionIcon($0, tint: .labelColor)) },
-                            opens: popup, empty: actions.isEmpty, width: room)
-        let top = row([name], list, popup)
+                            opens: arrow, empty: actions.isEmpty, width: room)
+        let top = row([name], list, arrow)
         list.topAnchor.constraint(greaterThanOrEqualTo: top.topAnchor, constant: 8).isActive = true
         list.bottomAnchor.constraint(lessThanOrEqualTo: top.bottomAnchor, constant: -8).isActive = true
         let row = NSStackView(views: [top])
@@ -743,124 +839,84 @@ extension MenuBar {
         return ((fixed + monitors).sorted { rank($0) < rank($1) } + apps, appsAvailable)
     }
 
-    // A checklist, not a choice of one: the ticks are set from the control's jobs, not by the last click. The
-    // popup itself shows only its arrows: a popup draws one line, and the jobs are listed beside it.
-    func checklist(_ tag: Int, _ action: Selector, label: String) -> NSPopUpButton {
-        let popup = NSPopUpButton()
-        popup.isBordered = false
-        (popup.cell as? NSPopUpButtonCell)?.altersStateOfSelectedItem = false
-        popup.addItem(withTitle: tr("clear"))
-        popup.menu?.addItem(.separator())
-        popup.tag = tag
-        popup.target = self
-        popup.action = action
-        popup.setAccessibilityLabel(label)
-        let cell = popup.cell as? NSPopUpButtonCell
-        cell?.usesItemFromMenu = false
-        cell?.menuItem = NSMenuItem(title: "", action: nil, keyEquivalent: "")
-        return popup
+    // What opens a row's list of what its control can do.
+    func picksArrow(_ board: Board, _ control: Int, does: String) -> NSButton {
+        let arrow = NSButton(image: NSImage(systemSymbolName: "chevron.up.chevron.down", accessibilityDescription: nil)!,
+                             target: self, action: #selector(openPicks))
+        arrow.isBordered = false
+        arrow.tag = control
+        arrow.setAccessibilityLabel(board.controlName(control))
+        arrow.setAccessibilityValue(does)
+        listArrows[control] = arrow
+        return arrow
     }
 
-    func jobPopup(_ board: Board, _ control: Int) -> NSPopUpButton {
-        let popup = checklist(control, #selector(pickJob), label: board.controlName(control))
-        let jobs = board.profile.jobs(of: control)
-        let (choices, apps) = jobMenu
-        for (i, choice) in choices.enumerated() {
-            if i == 0 || rank(choice) / 100 != rank(choices[i - 1]) / 100 {
-                popup.menu?.addItem(.sectionHeader(title: section(choice)))
-            }
-            // Not addItem(withTitle:), which drops the Screen 1 under Brightness for the one under Contrast.
-            let item = popup.menu?.addItem(withTitle: shortTitle(choice), action: nil, keyEquivalent: "")
-            item?.representedObject = choice
-            item?.image = jobIcon(choice)
-            item?.state = jobs.contains(choice) ? .on : .off
+    // The list the inspector holds in Draw, in a popover beside the row. The row shows the new ticks once it closes.
+    @objc func openPicks(_ sender: NSButton) {
+        let control = sender.tag
+        if picksPopover != nil {
+            reloadBoards()
+            fitSettings()
         }
-        if apps {
-            popup.menu?.addItem(.separator())
-            popup.menu?.addItem(withTitle: tr("other"), action: nil, keyEquivalent: "").representedObject = otherApp
-        }
-        popup.setAccessibilityValue(title(jobs))
-        if let menu = popup.menu { showImages(menu) }
-        return popup
+        // Not sender, which the reload took out of the window.
+        guard let index = shownIndex, let arrow = listArrows[control], arrow.window != nil else { return }
+        let board = draft.boards[index]
+        picked[board.id] = control
+        let content = NSStackView()
+        content.orientation = .vertical
+        content.spacing = 0
+        content.alignment = .trailing
+        content.translatesAutoresizingMaskIntoConstraints = false
+        fillInspector(content, board, control)
+        let view = NSView(frame: NSRect(x: 0, y: 0, width: inspectorWidth, height: popoverHeight))
+        view.addSubview(content)
+        NSLayoutConstraint.activate([
+            content.topAnchor.constraint(equalTo: view.topAnchor),
+            content.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            content.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            content.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+        ])
+        let controller = NSViewController()
+        controller.view = view  // before the popover has it, which looks for a nib of a controller with no view
+        let popover = NSPopover()
+        popover.contentViewController = controller
+        popover.contentSize = view.frame.size
+        popover.behavior = .transient
+        popover.delegate = self
+        picksPopover = popover
+        popover.show(relativeTo: arrow.bounds, of: arrow, preferredEdge: .maxX)
+        view.layoutSubtreeIfNeeded()
+        if let scroll = pickRows?.enclosingScrollView { showTicked(in: scroll) }
+        view.window?.makeFirstResponder(pickField)
+    }
+
+    // Closed from here, it leaves drawing the rows again to the caller.
+    func closePicks() {
+        let popover = picksPopover
+        picksPopover = nil
+        popover?.close()
     }
 
     // A button's choices, in WeeJ's groups. Each kind of action that takes a setting is there once.
-    func actionGroups(_ board: Board) -> [(String, [String])] {
+    func actionSections(_ board: Board) -> [PickSection<String>] {
         let pots = board.controls.indices.filter { board.controls[$0].kind != .button }
-        return [
-            (tr("action.group.media"), ["media.playpause", "media.previous", "media.next", "volume.up", "volume.down", "mute.all"]),
-            (tr("action.group.apps"), ["open:", "close:", "url:"]),
-            (tr("action.group.system"), ["mute.mic", "keys:", "nightlight", "screens.off", "pc.lock", "pc.sleep"]),
-            (appName, ["profile.previous", "profile.next"] + board.profiles.indices.map { "profile:\($0)" }
-                + ["settings", "lights.next", "lights.previous", "lights.on", "lights.off"]),
-            (tr("action.group.fkeys"), functionKeys.map(\.action)),
-            (tr("action.group.knobs"), pots.map { "mute:\($0)" }),
+        let profiles = ["profile.previous", "profile.next"] + board.profiles.indices.map { "profile:\($0)" }
+        let groups: [(id: String, title: String, actions: [String])] = [
+            ("media", tr("action.group.media"), ["media.playpause", "media.previous", "media.next", "volume.up", "volume.down", "mute.all"]),
+            ("apps", tr("action.group.apps"), ["open:", "close:", "url:"]),
+            ("system", tr("action.group.system"), ["mute.mic", "keys:", "nightlight", "screens.off", "pc.lock", "pc.sleep"]),
+            ("claude", tr("action.group.claude"), ["claude.allow", "claude.deny", "claude.stop"]),
+            ("app", appName, profiles + ["settings", "lights.next", "lights.previous", "lights.on", "lights.off"]),
+            ("fkeys", tr("action.group.fkeys"), functionKeys.map(\.action)),
+            ("knobs", tr("action.group.knobs"), pots.map { "mute:\($0)" }),
         ]
-    }
-
-    func actionPopup(_ board: Board, _ key: Int) -> NSPopUpButton {
-        let popup = checklist(key, #selector(pickAction), label: board.controlName(board.control(ofKey: key) ?? key))
-        let kinds = Set((board.profile.buttons[key] ?? []).map(actionKind))
-        for (heading, actions) in actionGroups(board) where !actions.isEmpty {
-            popup.menu?.addItem(.sectionHeader(title: heading))
-            for action in actions {
-                let item = popup.menu?.addItem(withTitle: actionTitle(action, on: board), action: nil, keyEquivalent: "")
-                item?.representedObject = action
-                item?.image = actionIcon(action) ?? NSImage(size: NSSize(width: 16, height: 16))
-                item?.state = kinds.contains(actionKind(action)) ? .on : .off
-            }
-        }
-        if let menu = popup.menu { showImages(menu) }
-        return popup
-    }
-
-    @objc func pickJob(_ sender: NSPopUpButton) {
-        guard let index = shownIndex else { return }
-        let control = sender.tag
-        guard sender.selectedItem?.representedObject as? String != otherApp else {
-            chooseApp(forControl: control)
-            return
-        }
-        // A click ticks a job or unticks it, and Clear unticks them all.
-        var jobs = draft.boards[index].profile.jobs(of: control)
-        if let job = sender.selectedItem?.representedObject as? Target {
-            if let ticked = jobs.firstIndex(of: job) { jobs.remove(at: ticked) } else { jobs.append(job) }
-        } else {
-            jobs = []
-        }
-        setJobs(jobs, control: control)
-        // The rows are rebuilt to list the jobs anew, once this popup's own click is over.
-        DispatchQueue.main.async { [self] in
-            reloadBoards()
-            fitSettings()
+        return groups.filter { !$0.actions.isEmpty }.map { group in
+            PickSection(id: "action.group.\(group.id)", title: group.title,
+                        items: group.actions.map { (title: actionTitle($0, on: board), item: $0) })
         }
     }
 
-    @objc func pickAction(_ sender: NSPopUpButton) {
-        guard let index = shownIndex else { return }
-        let key = sender.tag
-        var actions = draft.boards[index].profile.buttons[key] ?? []
-        if let action = sender.selectedItem?.representedObject as? String {
-            let kind = actionKind(action)
-            if actions.contains(where: { actionKind($0) == kind }) {
-                actions.removeAll { actionKind($0) == kind }
-            } else if kind == "open:" || kind == "close:" {
-                return chooseApp(forButton: key, kind: kind)
-            } else {
-                actions.append(action)
-                if kind == "keys:" { recordNext = key }
-            }
-        } else {
-            actions = []
-        }
-        setActions(actions, key: key)
-        DispatchQueue.main.async { [self] in
-            reloadBoards()
-            fitSettings()
-        }
-    }
-
-    // Other… in a control's menu: any app on disk. The menus are rebuilt either way, to list the choice or to
+    // Other… in a control's list: any app on disk. The rows are rebuilt either way, to list the choice or to
     // put this one back on the job it had.
     func chooseApp(forControl control: Int) {
         pickApp { [self] id in
@@ -890,6 +946,7 @@ extension MenuBar {
 
     func pickApp(_ done: @escaping (String?) -> Void) {
         guard let window = settingsWindow else { return }
+        closePicks()
         let panel = NSOpenPanel()
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
         panel.allowedContentTypes = [.application]
@@ -900,8 +957,8 @@ extension MenuBar {
     }
 
     // A control's jobs or a button's actions in full, one under the other, each with its icon. A click on
-    // them opens the menu. One label with the icons in its text: the row lays that out as it does any other.
-    func itemList(_ items: [(String, NSImage?)], opens popup: NSPopUpButton, empty: Bool, width: CGFloat) -> NSTextField {
+    // them opens the list. One label with the icons in its text: the row lays that out as it does any other.
+    func itemList(_ items: [(String, NSImage?)], opens arrow: NSButton, empty: Bool, width: CGFloat) -> NSTextField {
         let text = NSMutableAttributedString()
         for (name, icon) in items {
             if text.length > 0 { text.append(NSAttributedString(string: "\n")) }
@@ -928,7 +985,7 @@ extension MenuBar {
                                      options: [.usesLineFragmentOrigin, .usesFontLeading]).size
         list.widthAnchor.constraint(equalToConstant: size.width.rounded(.up) + 4).isActive = true
         list.heightAnchor.constraint(equalToConstant: size.height.rounded(.up)).isActive = true
-        list.addGestureRecognizer(NSClickGestureRecognizer(target: popup, action: #selector(NSPopUpButton.performClick(_:))))
+        list.addGestureRecognizer(NSClickGestureRecognizer(target: arrow, action: #selector(NSButton.performClick(_:))))
         return list
     }
 
@@ -952,13 +1009,24 @@ extension MenuBar {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { row.layer?.backgroundColor = nil }
             return
         }
-        let typing = settingsWindow?.firstResponder is NSText
+        let responder = settingsWindow?.firstResponder
+        let emptySearch = pickField?.currentEditor().map { $0 === responder && $0.string.isEmpty } ?? false
+        let typing = responder is NSText && !emptySearch
         if picked[id] != control, recorder == nil, sheet == nil, !typing { pickControl(control) }
         drawing?.light(control)
     }
 
     func pressed(_ id: String, _ key: Int) {
         if let control = draft.board(id)?.control(ofKey: key) { touched(id, control) }
+    }
+}
+
+extension MenuBar: NSPopoverDelegate {
+    func popoverDidClose(_ notification: Notification) {
+        guard let popover = picksPopover, notification.object as? NSPopover === popover else { return }
+        picksPopover = nil
+        reloadBoards()
+        fitSettings()
     }
 }
 #endif

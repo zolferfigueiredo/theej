@@ -246,7 +246,7 @@ func legacyBoard(_ defaults: UserDefaults) -> Board? {
     return board
 }
 
-// The order of the jobs in a knob's popup in Settings. Each hundred is a section there, under the
+// The order of the jobs in a knob's list in Settings. Each hundred is a section there, under the
 // header section() gives it. Screens count left to right within theirs, and activeDisplays() stops
 // at 16, so they cannot reach the next section.
 func rank(_ target: Target) -> Int {
@@ -293,9 +293,12 @@ func title(_ target: Target?) -> String {
     }
 }
 
-func section(_ target: Target) -> String {
-    tr("section." + ["volume", "brightness", "contrast", "night_shift", "keyboard", "zoom", "apps"][rank(target) / 100])
+// The key of its section's name, which is also what the section is folded by.
+func sectionID(_ target: Target) -> String {
+    "section." + ["volume", "brightness", "contrast", "night_shift", "keyboard", "zoom", "apps"][rank(target) / 100]
 }
+
+func section(_ target: Target) -> String { tr(sectionID(target)) }
 
 // A job's name under its section's header, which says the rest of title().
 func shortTitle(_ target: Target) -> String {

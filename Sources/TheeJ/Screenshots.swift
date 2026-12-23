@@ -8,7 +8,8 @@ import ScreenCaptureKit
 func takeScreenshots(into dir: URL) -> Never {
     // The argument domain is never written to disk. updateEvery 0 keeps MenuBar.init from checking for updates, and
     // WhenScrolling hides the scroll bars a connected mouse would show.
-    UserDefaults.standard.setVolatileDomain(["language": "en", "updateEvery": 0, "AppleShowScrollBars": "WhenScrolling"],
+    UserDefaults.standard.setVolatileDomain(["language": "en", "updateEvery": 0, "AppleShowScrollBars": "WhenScrolling",
+                                             foldedSections: [String]()],
                                             forName: UserDefaults.argumentDomain)
     var board = Board.make(id: nextBoardID(0), name: "Desk board", type: .diy, knobs: 5, faders: 5, buttons: 5,
                            profileName: tr("default_profile"))

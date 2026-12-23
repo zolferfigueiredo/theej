@@ -2,9 +2,13 @@
 extension Strings {
     static let uk: [String: String] = [
         "about": "Про TheeJ",
+        "action.claude_allow": "Дозволити або прийняти",
+        "action.claude_deny": "Відхилити запит",
+        "action.claude_stop": "Зупинити Claude",
         "action.close_app": "Закрити застосунок",
         "action.go_profile": "Перейти до профілю «{name}»",
         "action.group.apps": "Застосунки",
+        "action.group.claude": "Claude",
         "action.group.fkeys": "Функціональні клавіші",
         "action.group.knobs": "Ручки",
         "action.group.media": "Медіа",
@@ -193,6 +197,8 @@ extension Strings {
         "on_windows": "На Windows? Завантажте",
         "open_settings": "Відкрити Системні параметри",
         "other": "Інше…",
+        "picks.none": "Нічого не знайдено",
+        "picks.search": "Пошук",
         "port": "Пристрій",
         "port_auto": "Автоматично",
         "port_busy": "{port} зайнятий іншим застосунком",

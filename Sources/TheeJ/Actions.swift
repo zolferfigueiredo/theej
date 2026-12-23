@@ -5,7 +5,8 @@ import Foundation
 let plainActions: Set<String> = [
     "media.playpause", "media.play", "media.pause", "media.stop", "media.previous", "media.next", "volume.up",
     "volume.down", "mute.all", "mute.mic", "nightlight", "screens.off", "pc.lock", "pc.sleep", "profile.next",
-    "profile.previous", "settings", "lights.next", "lights.previous", "lights.on", "lights.off",
+    "profile.previous", "settings", "lights.next", "lights.previous", "lights.on", "lights.off", "claude.allow",
+    "claude.deny", "claude.stop",
 ]
 
 // The actions whose setting a button asks for under its tick.
@@ -44,6 +45,16 @@ func pressedKeys(_ action: String) -> Shortcut? {
     return Shortcut(keyCode: keyCode, modifiers: modifiers, key: String(fields[2]))
 }
 
+// The Claude app's own keys, pressed in whichever window is in front. ⌘Return allows a request or sends the main
+// suggested reply. Escape denies the request shown, and stops Claude when there is none.
+func claudeKeys(_ action: String) -> Shortcut? {
+    switch action {
+    case "claude.allow": return Shortcut(keyCode: 36, modifiers: 1 << 20, key: "\r")
+    case "claude.deny", "claude.stop": return Shortcut(keyCode: 53, modifiers: 0, key: "\u{1B}")
+    default: return nil
+    }
+}
+
 func validAction(_ action: String) -> Bool {
     plainActions.contains(action) || mutedControl(action) != nil || profileTarget(action) != nil
         || appToOpen(action) != nil || appToClose(action) != nil || website(action) != nil || pressedKeys(action) != nil
@@ -76,7 +87,7 @@ func perform(_ action: String, on id: String) {
         NSRunningApplication.runningApplications(withBundleIdentifier: bundle).forEach { $0.terminate() }
     } else if let url = website(action) {
         NSWorkspace.shared.open(url)
-    } else if let keys = pressedKeys(action) {
+    } else if let keys = pressedKeys(action) ?? claudeKeys(action) {
         postKeys(keys)
     } else if let profile = profileTarget(action) {
         menuBar?.setProfiles([HotKeyTarget(board: id, profile: profile)])
@@ -110,7 +121,7 @@ func perform(_ action: String, on id: String) {
 
 // The keys a key action and the media keys post are what macOS asks Accessibility for.
 func postsKeys(_ action: String) -> Bool {
-    action.hasPrefix("media.") || pressedKeys(action) != nil
+    action.hasPrefix("media.") || pressedKeys(action) != nil || claudeKeys(action) != nil
 }
 
 func postKeys(_ shortcut: Shortcut) {
@@ -172,7 +183,8 @@ func actionTitle(_ action: String, on board: Board) -> String {
                 "nightlight": "action.night_light", "screens.off": "action.screens_off", "pc.lock": "action.lock",
                 "pc.sleep": "action.sleep", "profile.previous": "previous_profile", "profile.next": "next_profile",
                 "settings": "action.open_settings", "lights.next": "action.next_lights", "lights.previous": "action.previous_lights",
-                "lights.on": "action.lights_on", "lights.off": "action.lights_off"]
+                "lights.on": "action.lights_on", "lights.off": "action.lights_off", "claude.allow": "action.claude_allow",
+                "claude.deny": "action.claude_deny", "claude.stop": "action.claude_stop"]
     return keys[actionKind(action)].map { tr($0) } ?? action
 }
 
@@ -185,7 +197,8 @@ func actionIcon(_ action: String, tint: NSColor? = nil) -> NSImage? {
                    "nightlight": "moon.fill", "screens.off": "display", "pc.lock": "lock.fill", "pc.sleep": "powersleep",
                    "profile.previous": "arrow.left", "profile.next": "arrow.right", "settings": "gearshape",
                    "lights.next": "lightbulb", "lights.previous": "lightbulb", "lights.on": "lightbulb.fill",
-                   "lights.off": "lightbulb.slash"]
+                   "lights.off": "lightbulb.slash", "claude.allow": "checkmark", "claude.deny": "xmark",
+                   "claude.stop": "stop.fill"]
     let kind = actionKind(action)
     let name = mutedControl(action) != nil ? "speaker.slash" : profileTarget(action) != nil ? "list.bullet" : symbols[kind]
     return name.flatMap { NSImage(systemSymbolName: $0, accessibilityDescription: nil) }.map { squareIcon($0, tint: tint) }

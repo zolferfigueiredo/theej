@@ -2,9 +2,13 @@
 extension Strings {
     static let zh: [String: String] = [
         "about": "关于 TheeJ",
+        "action.claude_allow": "允许或接受",
+        "action.claude_deny": "拒绝请求",
+        "action.claude_stop": "停止 Claude",
         "action.close_app": "关闭应用",
         "action.go_profile": "切换到 {name}",
         "action.group.apps": "应用",
+        "action.group.claude": "Claude",
         "action.group.fkeys": "功能键",
         "action.group.knobs": "旋钮",
         "action.group.media": "媒体",
@@ -193,6 +197,8 @@ extension Strings {
         "on_windows": "Windows 版本:",
         "open_settings": "打开系统设置",
         "other": "其他…",
+        "picks.none": "无结果",
+        "picks.search": "搜索",
         "port": "设备",
         "port_auto": "自动",
         "port_busy": "{port} 正被另一个应用占用",
