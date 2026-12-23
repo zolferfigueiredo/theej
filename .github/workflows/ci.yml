@@ -6,10 +6,14 @@ on:
 concurrency:  # a newer push to the same branch replaces the run
   group: ci-${{ github.ref }}
   cancel-in-progress: true
+permissions:
+  contents: read
 jobs:
   test:
     name: Build and test
-    runs-on: macos-26
+    # In a throwaway virtual Mac on z's Mac (Deploydz), as GitHub's Macs can take too long to start. A fork's pull request
+    # runs on GitHub's: Deploydz refuses it. Never the release label: that runner signs with z's keychain.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted", "macOS"]') || 'macos-26' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
