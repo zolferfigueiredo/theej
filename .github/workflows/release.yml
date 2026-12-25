@@ -38,8 +38,9 @@ jobs:
     needs: check
     if: needs.check.outputs.release
     # In a throwaway virtual Mac on z's Mac (Deploydz), as in ci.yml: GitHub's Macs can take too long to start. Never
-    # the release label here: only the sign job may reach z's keychain.
-    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted", "macOS"]') || 'macos-26' }}
+    # the release label here: only the sign job may reach z's keychain. The app label keeps this build off a runner that
+    # was started for a check, which goes first.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted", "macOS", "app"]') || 'macos-26' }}
     timeout-minutes: 30
     outputs:
       built: ${{ steps.app.outputs.built }}
