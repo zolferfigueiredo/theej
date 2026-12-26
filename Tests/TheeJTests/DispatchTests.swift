@@ -8,7 +8,11 @@ import Testing
     var landed: [Int] = []
     let queue = DispatchQueue(label: "debounce")
     let last = DispatchSemaphore(value: 0)
-    for v in 1...3 { debounce(.brightness(0), on: queue, after: 0.05) { landed.append(v); if v == 3 { last.signal() } } }
+    for v in 1...3 {
+        debounce(.brightness(0), on: queue, after: 0.05) {
+            landed.append(v); if v == 3 { last.signal() }
+        }
+    }
     #expect(last.wait(timeout: .now() + 5) == .success)
     queue.sync {}
     #expect(landed == [3])

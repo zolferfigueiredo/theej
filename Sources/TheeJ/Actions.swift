@@ -102,163 +102,170 @@ func actionKind(_ action: String) -> String {
 }
 
 #if canImport(AppKit)
-import AppKit
+    import AppKit
 
-// Main thread. A profile action switches the board the button is on.
-func perform(_ action: String, on id: String) {
-    if let bundle = appToOpen(action) {
-        // Brings it forward when it is open already.
-        if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundle) {
-            NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
+    // Main thread. A profile action switches the board the button is on.
+    func perform(_ action: String, on id: String) {
+        if let bundle = appToOpen(action) {
+            // Brings it forward when it is open already.
+            if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundle) {
+                NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
+            }
+        } else if let bundle = appToClose(action) {
+            NSRunningApplication.runningApplications(withBundleIdentifier: bundle).forEach { $0.terminate() }
+        } else if let url = website(action) {
+            NSWorkspace.shared.open(url)
+        } else if let keys = pressedKeys(action) {
+            postKeys(keys)
+        } else if let keys = claudeKeys(action) {
+            pressClaude(action, keys)
+        } else if let profile = profileTarget(action) {
+            menuBar?.setProfiles([HotKeyTarget(board: id, profile: profile)])
         }
-    } else if let bundle = appToClose(action) {
-        NSRunningApplication.runningApplications(withBundleIdentifier: bundle).forEach { $0.terminate() }
-    } else if let url = website(action) {
-        NSWorkspace.shared.open(url)
-    } else if let keys = pressedKeys(action) {
-        postKeys(keys)
-    } else if let keys = claudeKeys(action) {
-        pressClaude(action, keys)
-    } else if let profile = profileTarget(action) {
-        menuBar?.setProfiles([HotKeyTarget(board: id, profile: profile)])
+        switch action {
+        // A Mac has one key for play and pause, and none for stop.
+        case "media.playpause", "media.play", "media.pause": postMediaKey(16)
+        case "media.next": postMediaKey(17)
+        case "media.previous": postMediaKey(18)
+        case "volume.up": stepVolume(1)
+        case "volume.down": stepVolume(-1)
+        case "mute.all":
+            if let muted = toggleMute() { showOSD(osdVolumeImage, on: CGMainDisplayID(), muted ? 0 : volume() ?? 0) }
+        case "mute.mic":
+            if let muted = toggleMute(input: true) { showHUD(muted ? "mic.slash.fill" : hudMicrophone, on: CGMainDisplayID(), muted ? 0 : volume(input: true) ?? 0) }
+        case "nightlight":
+            if let on = toggleNightShift() { showHUD(hudNightShift, on: CGMainDisplayID(), on ? 1 : 0) }
+        case "screens.off": runTool("/usr/bin/pmset", "displaysleepnow")
+        case "pc.lock": lockScreen()
+        case "pc.sleep": runTool("/usr/bin/pmset", "sleepnow")
+        case "profile.next": menuBar?.setProfiles([HotKeyTarget(board: id, step: 1)])
+        case "profile.previous": menuBar?.setProfiles([HotKeyTarget(board: id, step: -1)])
+        case "settings": menuBar?.openSettings()
+        case "lights.next": menuBar?.changeLights(id, nextLightPattern)
+        case "lights.previous": menuBar?.changeLights(id, previousLightPattern)
+        case "lights.on": menuBar?.changeLights(id) { _ in "on" }
+        case "lights.off": menuBar?.changeLights(id) { _ in "" }
+        default: break
+        }
     }
-    switch action {
-    // A Mac has one key for play and pause, and none for stop.
-    case "media.playpause", "media.play", "media.pause": postMediaKey(16)
-    case "media.next": postMediaKey(17)
-    case "media.previous": postMediaKey(18)
-    case "volume.up": stepVolume(1)
-    case "volume.down": stepVolume(-1)
-    case "mute.all":
-        if let muted = toggleMute() { showOSD(osdVolumeImage, on: CGMainDisplayID(), muted ? 0 : volume() ?? 0) }
-    case "mute.mic":
-        if let muted = toggleMute(input: true) { showHUD(muted ? "mic.slash.fill" : hudMicrophone, on: CGMainDisplayID(), muted ? 0 : volume(input: true) ?? 0) }
-    case "nightlight":
-        if let on = toggleNightShift() { showHUD(hudNightShift, on: CGMainDisplayID(), on ? 1 : 0) }
-    case "screens.off": runTool("/usr/bin/pmset", "displaysleepnow")
-    case "pc.lock": lockScreen()
-    case "pc.sleep": runTool("/usr/bin/pmset", "sleepnow")
-    case "profile.next": menuBar?.setProfiles([HotKeyTarget(board: id, step: 1)])
-    case "profile.previous": menuBar?.setProfiles([HotKeyTarget(board: id, step: -1)])
-    case "settings": menuBar?.openSettings()
-    case "lights.next": menuBar?.changeLights(id, nextLightPattern)
-    case "lights.previous": menuBar?.changeLights(id, previousLightPattern)
-    case "lights.on": menuBar?.changeLights(id) { _ in "on" }
-    case "lights.off": menuBar?.changeLights(id) { _ in "" }
-    default: break
+
+    // The keys a key action and the media keys post are what macOS asks Accessibility for.
+    func postsKeys(_ action: String) -> Bool {
+        action.hasPrefix("media.") || pressedKeys(action) != nil || claudeKeys(action) != nil
     }
-}
 
-// The keys a key action and the media keys post are what macOS asks Accessibility for.
-func postsKeys(_ action: String) -> Bool {
-    action.hasPrefix("media.") || pressedKeys(action) != nil || claudeKeys(action) != nil
-}
-
-// Allow, Deny and Stop press in whichever window is in front. The others' keys mean something else in other
-// apps, such as ⌘N.
-func pressClaude(_ action: String, _ keys: Shortcut) {
-    if ["claude.allow", "claude.deny", "claude.stop"].contains(action) {
-        postKeys(keys)
-    } else if NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.anthropic.claudefordesktop" {
-        postKeys(onKeyboard(keys, typing: keyCode(typing:)))
+    // Allow, Deny and Stop press in whichever window is in front. The others' keys mean something else in other
+    // apps, such as ⌘N.
+    func pressClaude(_ action: String, _ keys: Shortcut) {
+        if ["claude.allow", "claude.deny", "claude.stop"].contains(action) {
+            postKeys(keys)
+        } else if NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.anthropic.claudefordesktop" {
+            postKeys(onKeyboard(keys, typing: keyCode(typing:)))
+        }
     }
-}
 
-// The key that types a character with no modifiers, nil when this layout has none.
-func keyCode(typing character: String) -> UInt16? {
-    (0..<128 as Range<UInt16>).first { code in
-        CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: true).flatMap { NSEvent(cgEvent: $0) }?
-            .characters(byApplyingModifiers: []) == character
+    // The key that types a character with no modifiers, nil when this layout has none.
+    func keyCode(typing character: String) -> UInt16? {
+        (0..<128 as Range<UInt16>).first { code in
+            CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: true).flatMap { NSEvent(cgEvent: $0) }?
+                .characters(byApplyingModifiers: []) == character
+        }
     }
-}
 
-func postKeys(_ shortcut: Shortcut) {
-    let pairs: [(NSEvent.ModifierFlags, CGEventFlags)] = [(.command, .maskCommand), (.shift, .maskShift),
-                                                          (.option, .maskAlternate), (.control, .maskControl)]
-    let flags = pairs.reduce(CGEventFlags()) { shortcut.flags.contains($1.0) ? $0.union($1.1) : $0 }
-    for down in [true, false] {
-        let event = CGEvent(keyboardEventSource: nil, virtualKey: shortcut.keyCode, keyDown: down)
-        event?.flags = flags
-        event?.post(tap: .cghidEventTap)
+    func postKeys(_ shortcut: Shortcut) {
+        let pairs: [(NSEvent.ModifierFlags, CGEventFlags)] = [
+            (.command, .maskCommand), (.shift, .maskShift),
+            (.option, .maskAlternate), (.control, .maskControl),
+        ]
+        let flags = pairs.reduce(CGEventFlags()) { shortcut.flags.contains($1.0) ? $0.union($1.1) : $0 }
+        for down in [true, false] {
+            let event = CGEvent(keyboardEventSource: nil, virtualKey: shortcut.keyCode, keyDown: down)
+            event?.flags = flags
+            event?.post(tap: .cghidEventTap)
+        }
     }
-}
 
-// key is NX_KEYTYPE_PLAY 16, NEXT 17 or PREVIOUS 18, sent as the keyboard's media keys are: a system
-// defined event, subtype 8, down then up.
-func postMediaKey(_ key: Int) {
-    for down in [true, false] {
-        NSEvent.otherEvent(with: .systemDefined, location: .zero, modifierFlags: NSEvent.ModifierFlags(rawValue: down ? 0xA00 : 0xB00),
-                           timestamp: 0, windowNumber: 0, context: nil, subtype: 8,
-                           data1: key << 16 | (down ? 0xA : 0xB) << 8, data2: -1)?.cgEvent?.post(tap: .cghidEventTap)
+    // key is NX_KEYTYPE_PLAY 16, NEXT 17 or PREVIOUS 18, sent as the keyboard's media keys are: a system
+    // defined event, subtype 8, down then up.
+    func postMediaKey(_ key: Int) {
+        for down in [true, false] {
+            NSEvent.otherEvent(
+                with: .systemDefined, location: .zero, modifierFlags: NSEvent.ModifierFlags(rawValue: down ? 0xA00 : 0xB00),
+                timestamp: 0, windowNumber: 0, context: nil, subtype: 8,
+                data1: key << 16 | (down ? 0xA : 0xB) << 8, data2: -1)?.cgEvent?.post(tap: .cghidEventTap)
+        }
     }
-}
 
-// The volume keys' sixteenths, unmuting as they do.
-func stepVolume(_ by: Int) {
-    let level = min(max(((volume() ?? 0) * 16).rounded() + Float32(by), 0), 16) / 16
-    setMuted(false)
-    setVolume(level)
-    showOSD(osdVolumeImage, on: CGMainDisplayID(), level)
-}
-
-private func runTool(_ path: String, _ arguments: String...) {
-    let process = Process()
-    process.executableURL = URL(fileURLWithPath: path)
-    process.arguments = arguments
-    try? process.run()
-}
-
-private let login = dlopen("/System/Library/PrivateFrameworks/login.framework/Versions/Current/login", RTLD_LAZY)
-
-// The lock that Control Center's Lock Screen uses. Private, so it may be missing, and then nothing happens.
-func lockScreen() {
-    typealias Lock = @convention(c) () -> Int32
-    guard let symbol = login.flatMap({ dlsym($0, "SACLockScreenImmediate") }) else { return }
-    _ = unsafeBitCast(symbol, to: Lock.self)()
-}
-
-// An action's name in the menus and lists. A mute names its control, and a profile its name.
-func actionTitle(_ action: String, on board: Board) -> String {
-    if let key = functionKeys.first(where: { $0.action == action }) { return key.title }
-    if let control = mutedControl(action) { return tr("action.mute", ["name": board.controlName(control)]) }
-    if let profile = profileTarget(action) {
-        return tr("action.go_profile", ["name": board.profiles.indices.contains(profile) ? board.profiles[profile].name : "\(profile + 1)"])
+    // The volume keys' sixteenths, unmuting as they do.
+    func stepVolume(_ by: Int) {
+        let level = min(max(((volume() ?? 0) * 16).rounded() + Float32(by), 0), 16) / 16
+        setMuted(false)
+        setVolume(level)
+        showOSD(osdVolumeImage, on: CGMainDisplayID(), level)
     }
-    let keys = ["media.playpause": "action.play_pause", "media.play": "action.play", "media.pause": "action.pause",
-                "media.previous": "action.previous_track", "media.next": "action.next_track", "volume.up": "action.volume_up",
-                "volume.down": "action.volume_down", "mute.all": "action.mute_all", "open:": "action.open_app",
-                "close:": "action.close_app", "url:": "action.open_url", "mute.mic": "action.mute_mic", "keys:": "action.keys",
-                "nightlight": "action.night_light", "screens.off": "action.screens_off", "pc.lock": "action.lock",
-                "pc.sleep": "action.sleep", "profile.previous": "previous_profile", "profile.next": "next_profile",
-                "settings": "action.open_settings", "lights.next": "action.next_lights", "lights.previous": "action.previous_lights",
-                "lights.on": "action.lights_on", "lights.off": "action.lights_off", "claude.allow": "action.claude_allow",
-                "claude.always": "action.claude_always", "claude.deny": "action.claude_deny", "claude.stop": "action.claude_stop",
-                "claude.dictate": "action.claude_dictate", "claude.new": "action.claude_new",
-                "claude.previous": "action.claude_previous", "claude.next": "action.claude_next",
-                "claude.changes": "action.claude_changes", "claude.files": "action.claude_files",
-                "claude.terminal": "action.claude_terminal", "claude.browser": "action.claude_browser",
-                "claude.simulator": "action.claude_simulator", "claude.sidechat": "action.claude_sidechat", "claude.mode": "action.claude_mode",
-                "claude.model": "action.claude_model"]
-    return keys[actionKind(action)].map { tr($0) } ?? action
-}
 
-// As jobIcon: a label passes its colour as tint.
-func actionIcon(_ action: String, tint: NSColor? = nil) -> NSImage? {
-    let symbols = ["media.playpause": "playpause.fill", "media.play": "play.fill", "media.pause": "pause.fill",
-                   "media.previous": "backward.end.fill", "media.next": "forward.end.fill", "volume.up": "speaker.plus.fill",
-                   "volume.down": "speaker.minus.fill", "mute.all": "speaker.slash.fill", "open:": "macwindow",
-                   "close:": "xmark.square", "url:": "globe", "mute.mic": "mic.slash.fill", "keys:": "keyboard",
-                   "nightlight": "moon.fill", "screens.off": "display", "pc.lock": "lock.fill", "pc.sleep": "powersleep",
-                   "profile.previous": "arrow.left", "profile.next": "arrow.right", "settings": "gearshape",
-                   "lights.next": "lightbulb", "lights.previous": "lightbulb", "lights.on": "lightbulb.fill",
-                   "lights.off": "lightbulb.slash", "claude.allow": "checkmark", "claude.deny": "xmark",
-                   "claude.stop": "stop.fill", "claude.always": "checkmark.circle", "claude.dictate": "mic.fill",
-                   "claude.new": "plus", "claude.previous": "arrow.left", "claude.next": "arrow.right",
-                   "claude.changes": "plus.forwardslash.minus", "claude.files": "folder", "claude.terminal": "terminal",
-                   "claude.browser": "globe", "claude.simulator": "iphone", "claude.sidechat": "bubble.left", "claude.mode": "list.bullet",
-                   "claude.model": "list.bullet"]
-    let kind = actionKind(action)
-    let name = mutedControl(action) != nil ? "speaker.slash" : profileTarget(action) != nil ? "list.bullet" : symbols[kind]
-    return name.flatMap { NSImage(systemSymbolName: $0, accessibilityDescription: nil) }.map { squareIcon($0, tint: tint) }
-}
+    private func runTool(_ path: String, _ arguments: String...) {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: path)
+        process.arguments = arguments
+        try? process.run()
+    }
+
+    private let login = dlopen("/System/Library/PrivateFrameworks/login.framework/Versions/Current/login", RTLD_LAZY)
+
+    // The lock that Control Center's Lock Screen uses. Private, so it may be missing, and then nothing happens.
+    func lockScreen() {
+        typealias Lock = @convention(c) () -> Int32
+        guard let symbol = login.flatMap({ dlsym($0, "SACLockScreenImmediate") }) else { return }
+        _ = unsafeBitCast(symbol, to: Lock.self)()
+    }
+
+    // An action's name in the menus and lists. A mute names its control, and a profile its name.
+    func actionTitle(_ action: String, on board: Board) -> String {
+        if let key = functionKeys.first(where: { $0.action == action }) { return key.title }
+        if let control = mutedControl(action) { return tr("action.mute", ["name": board.controlName(control)]) }
+        if let profile = profileTarget(action) {
+            return tr("action.go_profile", ["name": board.profiles.indices.contains(profile) ? board.profiles[profile].name : "\(profile + 1)"])
+        }
+        let keys = [
+            "media.playpause": "action.play_pause", "media.play": "action.play", "media.pause": "action.pause",
+            "media.previous": "action.previous_track", "media.next": "action.next_track", "volume.up": "action.volume_up",
+            "volume.down": "action.volume_down", "mute.all": "action.mute_all", "open:": "action.open_app",
+            "close:": "action.close_app", "url:": "action.open_url", "mute.mic": "action.mute_mic", "keys:": "action.keys",
+            "nightlight": "action.night_light", "screens.off": "action.screens_off", "pc.lock": "action.lock",
+            "pc.sleep": "action.sleep", "profile.previous": "previous_profile", "profile.next": "next_profile",
+            "settings": "action.open_settings", "lights.next": "action.next_lights", "lights.previous": "action.previous_lights",
+            "lights.on": "action.lights_on", "lights.off": "action.lights_off", "claude.allow": "action.claude_allow",
+            "claude.always": "action.claude_always", "claude.deny": "action.claude_deny", "claude.stop": "action.claude_stop",
+            "claude.dictate": "action.claude_dictate", "claude.new": "action.claude_new",
+            "claude.previous": "action.claude_previous", "claude.next": "action.claude_next",
+            "claude.changes": "action.claude_changes", "claude.files": "action.claude_files",
+            "claude.terminal": "action.claude_terminal", "claude.browser": "action.claude_browser",
+            "claude.simulator": "action.claude_simulator", "claude.sidechat": "action.claude_sidechat", "claude.mode": "action.claude_mode",
+            "claude.model": "action.claude_model",
+        ]
+        return keys[actionKind(action)].map { tr($0) } ?? action
+    }
+
+    // As jobIcon: a label passes its colour as tint.
+    func actionIcon(_ action: String, tint: NSColor? = nil) -> NSImage? {
+        let symbols = [
+            "media.playpause": "playpause.fill", "media.play": "play.fill", "media.pause": "pause.fill",
+            "media.previous": "backward.end.fill", "media.next": "forward.end.fill", "volume.up": "speaker.plus.fill",
+            "volume.down": "speaker.minus.fill", "mute.all": "speaker.slash.fill", "open:": "macwindow",
+            "close:": "xmark.square", "url:": "globe", "mute.mic": "mic.slash.fill", "keys:": "keyboard",
+            "nightlight": "moon.fill", "screens.off": "display", "pc.lock": "lock.fill", "pc.sleep": "powersleep",
+            "profile.previous": "arrow.left", "profile.next": "arrow.right", "settings": "gearshape",
+            "lights.next": "lightbulb", "lights.previous": "lightbulb", "lights.on": "lightbulb.fill",
+            "lights.off": "lightbulb.slash", "claude.allow": "checkmark", "claude.deny": "xmark",
+            "claude.stop": "stop.fill", "claude.always": "checkmark.circle", "claude.dictate": "mic.fill",
+            "claude.new": "plus", "claude.previous": "arrow.left", "claude.next": "arrow.right",
+            "claude.changes": "plus.forwardslash.minus", "claude.files": "folder", "claude.terminal": "terminal",
+            "claude.browser": "globe", "claude.simulator": "iphone", "claude.sidechat": "bubble.left", "claude.mode": "list.bullet",
+            "claude.model": "list.bullet",
+        ]
+        let kind = actionKind(action)
+        let name = mutedControl(action) != nil ? "speaker.slash" : profileTarget(action) != nil ? "list.bullet" : symbols[kind]
+        return name.flatMap { NSImage(systemSymbolName: $0, accessibilityDescription: nil) }.map { squareIcon($0, tint: tint) }
+    }
 #endif

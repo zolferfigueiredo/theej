@@ -2,9 +2,11 @@ import Foundation
 
 // What an SMC-Mixer's button lights can show, by the names saved, as weej's lights.go. The EQ ones follow
 // the Mac's sound and "clock" the time; lightFrame draws the rest.
-let lightPatterns = ["off", "on", "random", "eq", "eq2", "eqgame", "fire", "chase", "bounce", "wave", "sparkle", "blink",
-                     "rain", "matrix", "snake", "fill", "explode", "checker", "rise", "zigzag", "orbit", "heartbeat",
-                     "stars", "bars", "ball", "comet", "helix", "breathe", "clock"]
+let lightPatterns = [
+    "off", "on", "random", "eq", "eq2", "eqgame", "fire", "chase", "bounce", "wave", "sparkle", "blink",
+    "rain", "matrix", "snake", "fill", "explode", "checker", "rise", "zigzag", "orbit", "heartbeat",
+    "stars", "bars", "ball", "comet", "helix", "breathe", "clock",
+]
 
 // A known pattern, and anything else, "off" included, as "".
 func parseLightPattern(_ name: String) -> String {
@@ -75,7 +77,8 @@ private let serpentine = (0..<gridRows).flatMap { row in
 }
 
 // The grid's edge, clockwise from the top left.
-private let border = Array(0..<gridColumns) + (1..<gridRows).map { $0 * gridColumns + gridColumns - 1 }
+private let border =
+    Array(0..<gridColumns) + (1..<gridRows).map { $0 * gridColumns + gridColumns - 1 }
     + stride(from: gridColumns - 2, through: 0, by: -1).map { (gridRows - 1) * gridColumns + $0 }
     + stride(from: gridRows - 2, to: 0, by: -1).map { $0 * gridColumns }
 
@@ -340,8 +343,10 @@ final class Analyzer {
         self.edges = edges
         self.side = side
         let bands = edges.count - 1
-        (average, spread, seen, level) = (Array(repeating: 0, count: bands), Array(repeating: 0, count: bands),
-                                          Array(repeating: false, count: bands), Array(repeating: 0, count: bands))
+        (average, spread, seen, level) = (
+            Array(repeating: 0, count: bands), Array(repeating: 0, count: bands),
+            Array(repeating: false, count: bands), Array(repeating: 0, count: bands)
+        )
     }
 
     // Each band from 0 to 1 at now, in seconds. Below -75 dB a band is silence and leaves its average be; a

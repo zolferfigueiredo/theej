@@ -7,34 +7,34 @@ private let english: Void = UserDefaults.standard.set("en", forKey: "language")
 
 // weej's deejimport_test.go fixture.
 private let deejFixture = """
-slider_mapping:
-  0: master
-  3: monitor 1 (brightness)
-  2: monitor 2 (brightness)
-  4:
-    - cs2.exe
-    - rocketleague.exe
-    - RocketLeague.exe
-    - roblox.exe
-    - steam.exe
-    - steamwebhelper.exe
-    - steamservice.exe
-    - vlc.exe
-    - deej.unmapped
-  1:
-    - chrome.exe
-    - brave.exe
-    - firefox.exe
-    - opera.exe
-    - edge.exe
-    - msedge.exe
-    - spotify.exe
-  6: FxSound.exe
-invert_sliders: true
-com_port: COM6
-baud_rate: 9600
-noise_reduction: default
-"""
+    slider_mapping:
+      0: master
+      3: monitor 1 (brightness)
+      2: monitor 2 (brightness)
+      4:
+        - cs2.exe
+        - rocketleague.exe
+        - RocketLeague.exe
+        - roblox.exe
+        - steam.exe
+        - steamwebhelper.exe
+        - steamservice.exe
+        - vlc.exe
+        - deej.unmapped
+      1:
+        - chrome.exe
+        - brave.exe
+        - firefox.exe
+        - opera.exe
+        - edge.exe
+        - msedge.exe
+        - spotify.exe
+      6: FxSound.exe
+    invert_sliders: true
+    com_port: COM6
+    baud_rate: 9600
+    noise_reduction: default
+    """
 
 @Test func deejSlidersGoToTheKnobOnTheirInput() throws {
     var desk = Board.make(id: "d1", name: "Desk", type: .diy, knobs: 7, profileName: "Default")
@@ -43,13 +43,17 @@ noise_reduction: default
     #expect(profile.name == "deej" && profile.jobs.count == 7)
     #expect(profile.jobs[6] == [.master] && profile.jobs[3] == [.brightness(0)] && profile.jobs[4] == [.brightness(1)])
     #expect(profile.jobs[2] == [.otherApps] && profile.jobs.joined().count == 4)
-    #expect(skipped == ["cs2.exe", "rocketleague.exe", "roblox.exe", "steam.exe", "steamwebhelper.exe", "steamservice.exe",
-                        "vlc.exe", "chrome.exe", "brave.exe", "firefox.exe", "opera.exe", "edge.exe",
-                        "msedge.exe", "spotify.exe", "FxSound.exe"])
+    #expect(
+        skipped == [
+            "cs2.exe", "rocketleague.exe", "roblox.exe", "steam.exe", "steamwebhelper.exe", "steamservice.exe",
+            "vlc.exe", "chrome.exe", "brave.exe", "firefox.exe", "opera.exe", "edge.exe",
+            "msedge.exe", "spotify.exe", "FxSound.exe",
+        ])
 }
 
 @Test func deejSlidersGoByPlaceOnAMixer() throws {
-    let yaml = "\u{FEFF}# my mixer\r\nslider_mapping:\r\n  0:\r\n    - master   # main\r\n    - Headset Microphone (Realtek)\r\n    -\r\n"
+    let yaml =
+        "\u{FEFF}# my mixer\r\nslider_mapping:\r\n  0:\r\n    - master   # main\r\n    - Headset Microphone (Realtek)\r\n    -\r\n"
         + "  \"1\": [mic, 'monitor 2 (brightness)', Mic]\r\n  2: [System, deej.current]\r\n  20: master\r\n  x: master\r\ninvert_sliders: false\r\n"
     let smc = Board.make(id: "d1", name: "SMC", type: .smc, profileName: "Default")
     let (profile, skipped) = try #require(importedProfile(Data(yaml.utf8), for: smc))
@@ -68,8 +72,10 @@ noise_reduction: default
 
 @Test func anExportedProfileComesBackTheSame() throws {
     var desk = Board.make(id: "d1", name: "Desk", type: .diy, knobs: 3, buttons: 1, profileName: "Music")
-    desk.profile.jobs = [[.master, .app("com.spotify.client")], [.builtinContrast, .brightness(1)],
-                         [.builtinKeyboard, .systemSounds, .focusedApp, .otherApps], []]
+    desk.profile.jobs = [
+        [.master, .app("com.spotify.client")], [.builtinContrast, .brightness(1)],
+        [.builtinKeyboard, .systemSounds, .focusedApp, .otherApps], [],
+    ]
     desk.profile.buttons = [3: ["media.playpause", keysAction(Shortcut(keyCode: 0, modifiers: 1 << 20, key: "a")), "open:com.apple.Safari"]]
     desk.profile.shortcut = Shortcut(keyCode: 18, modifiers: 1 << 20, key: "1")
     let data = try #require(profileFile(desk.profile, of: desk))
@@ -106,8 +112,11 @@ func aWindowsProfileLeavesItsAppsAndKeysBehind(platform: String) throws {
     #expect(profile.jobs[0] == [.master, .systemSounds] && profile.jobs[1] == [.nightShift] && profile.jobs[2] == [.brightness(0)])
     #expect(profile.jobs[3].isEmpty)
     #expect(profile.buttons == [noteButton(16): ["mute:0"], noteButton(46): ["media.playpause"]])
-    #expect(skipped == ["spotify.exe", "brightness", "M1: Open an app", "Previous bank: Press a shortcut",
-                        "Previous bank: Stop"])
+    #expect(
+        skipped == [
+            "spotify.exe", "brightness", "M1: Open an app", "Previous bank: Press a shortcut",
+            "Previous bank: Stop",
+        ])
 
     // From another type of board only the jobs come, by control.
     let desk = Board.make(id: "d2", name: "Desk", type: .diy, knobs: 2, buttons: 1, profileName: "Default")
@@ -136,7 +145,8 @@ func aWindowsProfileLeavesItsAppsAndKeysBehind(platform: String) throws {
 }
 
 @Test func onlyADrawnBoardKeepsItsLayout() throws {
-    let saved = #"[{"id":"d1","name":"Desk","type":"diy","controls":[{"kind":"knob"},{"kind":"fader"}],"layout":[[1,0]]},"#
+    let saved =
+        #"[{"id":"d1","name":"Desk","type":"diy","controls":[{"kind":"knob"},{"kind":"fader"}],"layout":[[1,0]]},"#
         + #"{"id":"d2","name":"SMC","type":"smc","layout":[[1,0]]},{"id":"d3","name":"Pads","type":"midi","layout":"x"}]"#
     let boards = try JSONDecoder().decode([Board].self, from: Data(saved.utf8))
     #expect(boards.map(\.layout) == [[[1, 0]], nil, nil] && boards[0].rows == [[1, 0]])

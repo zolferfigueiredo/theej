@@ -106,8 +106,12 @@ func profileFile(_ profile: Profile, of board: Board) -> Data? {
     let buttons = Dictionary(uniqueKeysWithValues: profile.buttons.filter { !$0.value.isEmpty }.map { (String($0.key), $0.value) })
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-    return try? encoder.encode(ExportFile(type: board.type, profile: .init(name: profile.name, jobs: jobs.map { $0.compactMap(fileJob) },
-                                                                         buttons: buttons), theej: .init(jobs: jobs)))
+    return try? encoder.encode(
+        ExportFile(
+            type: board.type,
+            profile: .init(
+                name: profile.name, jobs: jobs.map { $0.compactMap(fileJob) },
+                buttons: buttons), theej: .init(jobs: jobs)))
 }
 
 // A file Export wrote, or deej's config.yaml, as a new profile of board, and what it holds that has no place
@@ -208,7 +212,8 @@ private func deejJob(_ entry: String) -> Target? {
     let middle = name.dropFirst(7).dropLast(12)
     let number = middle.trimmingCharacters(in: .whitespaces)
     guard middle.first?.isWhitespace == true, !number.isEmpty, number.allSatisfy({ $0.isASCII && $0.isNumber }),
-          let index = Int(number).flatMap({ screen($0 - 1) }) else { return nil }
+        let index = Int(number).flatMap({ screen($0 - 1) })
+    else { return nil }
     return .brightness(index)
 }
 
@@ -232,7 +237,8 @@ func deejSliders(_ yaml: String) -> [(slider: String, entries: [String])]? {
             if !entry.isEmpty, !sliders.isEmpty { sliders[sliders.count - 1].entries.append(entry) }
         } else if let colon = text.firstIndex(of: ":") {
             let value = text[text.index(after: colon)...].trimmingCharacters(in: .whitespaces)
-            let entries = value.hasPrefix("[") && value.hasSuffix("]")
+            let entries =
+                value.hasPrefix("[") && value.hasSuffix("]")
                 ? value.dropFirst().dropLast().split(separator: ",").map(unquoted) : [unquoted(value)]
             sliders.append((unquoted(text[..<colon]), entries.filter { !$0.isEmpty }))
         }
