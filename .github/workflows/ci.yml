@@ -24,7 +24,7 @@ jobs:
           command -v shellcheck >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install shellcheck
           shellcheck build.sh install.sh release.sh run.sh dmg/layout.sh .githooks/pre-commit
       # .swift-format has the style: layout only, and long lines stay as they are.
-      - name: Swift format
+      - name: Code format
         run: |
           xcrun swift-format lint --strict -r -p . || { echo "::error::Put it right with: xcrun swift-format format -i -r -p ."; exit 1; }
       # Any compiler warning fails the run.
