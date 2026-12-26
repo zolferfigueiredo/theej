@@ -44,16 +44,19 @@ private func defaults(_ name: String) -> UserDefaults {
 @Test func controlsAreNamedAsThePanelNamesThem() {
     _ = english
     let smc = Board.make(id: "d1", name: "SMC", type: .smc, profileName: "Default")
-    #expect([0, 8, noteButton(16), noteButton(8), noteButton(0), noteButton(24), noteButton(94), noteButton(47)].map(smc.controlName)
-        == ["Fader 1", "Knob 1", "M1", "S1", "R1", "Square 1", "Play", "Next bank"])
+    #expect(
+        [0, 8, noteButton(16), noteButton(8), noteButton(0), noteButton(24), noteButton(94), noteButton(47)].map(smc.controlName)
+            == ["Fader 1", "Knob 1", "M1", "S1", "R1", "Square 1", "Play", "Next bank"])
     let desk = Board.make(id: "d2", name: "Desk", type: .diy, knobs: 1, faders: 1, buttons: 1, profileName: "Default")
     #expect((0..<3).map(desk.controlName) == ["Knob A", "Fader B", "Button C"])
 }
 
 @Test func normalizeScalesEachControlToItsTravel() {
     var board = Board(id: "d1", name: "Desk", type: .diy)
-    board.controls = [Control(kind: .knob, input: 2, min: 100, max: 900), Control(kind: .fader, input: 0, reverse: true),
-                      Control(kind: .button, input: 1), Control(kind: .knob), Control(kind: .knob, input: 3)]
+    board.controls = [
+        Control(kind: .knob, input: 2, min: 100, max: 900), Control(kind: .fader, input: 0, reverse: true),
+        Control(kind: .button, input: 1), Control(kind: .knob), Control(kind: .knob, input: 3),
+    ]
     let values = board.normalize([200, 1023, 500, -1])
     #expect(values[0] == 511 && values[2] == -1 && values[3] == -1 && values[4] == -1)
     #expect(values[1] == 1023 - (200 - 20) * 1023 / (1003 - 20))
@@ -88,7 +91,8 @@ private func defaults(_ name: String) -> UserDefaults {
 // this version doesn't know goes.
 @Test func aBadValueDropsOnlyItself() throws {
     _ = english
-    let saved = #"[{"id":"d1","name":"Desk","type":"diy","controls":[{"kind":"slider","input":0,"min":-5,"max":2000}],"#
+    let saved =
+        #"[{"id":"d1","name":"Desk","type":"diy","controls":[{"kind":"slider","input":0,"min":-5,"max":2000}],"#
         + #""profiles":[{"name":"A","jobs":[[{"master":{}},{"discoBall":{}}]],"#
         + #""buttons":{"7":["media.next","pc.reboot","media.next"],"x":["media.next"],"300":["settings"],"8":"settings"}}],"#
         + #""profile":4,"speed":"warp","baudRate":-1},{"id":"d2","type":"stage-lights"},{"id":"d3","name":"Twin","type":"smc"}]"#
@@ -106,9 +110,10 @@ private func defaults(_ name: String) -> UserDefaults {
     _ = english
     let old = defaults("migration")
     old.set(#"[0,3,null]"#, forKey: "columns")
-    old.set(#"[{"name":"Music","targets":[{"master":{}},null]},"#
-        + #"{"name":"Calls","targets":[null,{"microphone":{}}],"shortcut":{"keyCode":18,"modifiers":262144,"key":"1"}}]"#,
-            forKey: "profiles")
+    old.set(
+        #"[{"name":"Music","targets":[{"master":{}},null]},"#
+            + #"{"name":"Calls","targets":[null,{"microphone":{}}],"shortcut":{"keyCode":18,"modifiers":262144,"key":"1"}}]"#,
+        forKey: "profiles")
     old.set(1, forKey: "profile")
     old.set(true, forKey: "invertKnobs")
     old.set("fast", forKey: "speed")
@@ -144,8 +149,10 @@ private func defaults(_ name: String) -> UserDefaults {
     both.set(#"[5]"#, forKey: "columns")
     both.set(old, forKey: "profiles")
     var setup = Setup()
-    setup.boards = [Board.make(id: "d4", name: "SMC", type: .smc, profileName: "New"),
-                    Board.make(id: "d4", name: "Twin", type: .smc, profileName: "New")]
+    setup.boards = [
+        Board.make(id: "d4", name: "SMC", type: .smc, profileName: "New"),
+        Board.make(id: "d4", name: "Twin", type: .smc, profileName: "New"),
+    ]
     setup.save(to: both)
     let loaded = Setup.load(from: both)
     // A second board on the same id gets the next one, and ids past it are never given out again.
@@ -163,9 +170,10 @@ private func defaults(_ name: String) -> UserDefaults {
     smc.profiles[0].shortcut = Shortcut(keyCode: 122, modifiers: 1 << 20, key: "x")  // the same keys on another layout
     var spare = Board.make(id: "d3", name: "Spare", type: .diy, knobs: 1, profileName: "One")
     (spare.enabled, spare.next) = (false, f1)
-    #expect(hotKeyBindings([desk, smc, spare]) == [
-        HotKeyBinding(shortcut: desk.next!, targets: [HotKeyTarget(board: "d1", step: 1)]),
-        HotKeyBinding(shortcut: f1, targets: [HotKeyTarget(board: "d1", profile: 1), HotKeyTarget(board: "d2", profile: 0)]),
-    ])
+    #expect(
+        hotKeyBindings([desk, smc, spare]) == [
+            HotKeyBinding(shortcut: desk.next!, targets: [HotKeyTarget(board: "d1", step: 1)]),
+            HotKeyBinding(shortcut: f1, targets: [HotKeyTarget(board: "d1", profile: 1), HotKeyTarget(board: "d2", profile: 0)]),
+        ])
     #expect(alsoUsedBy(f1, besides: "d1", in: [desk, smc, spare]) == ["SMC"])
 }

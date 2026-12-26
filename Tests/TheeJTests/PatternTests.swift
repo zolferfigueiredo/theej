@@ -40,8 +40,12 @@ import Testing
 
 @Test func eqFrameFillsEachColumnToItsBand() {
     let frame = eqFrame([0, 1, 0.5, 0, 0, 0, 0, 0.05])
-    #expect(Set(frame) == Set([noteButton(16 + 1), noteButton(8 + 1), noteButton(0 + 1), noteButton(0 + 2),
-                               noteButton(24 + 1), noteButton(24 + 2)]))
+    #expect(
+        Set(frame)
+            == Set([
+                noteButton(16 + 1), noteButton(8 + 1), noteButton(0 + 1), noteButton(0 + 2),
+                noteButton(24 + 1), noteButton(24 + 2),
+            ]))
 }
 
 // 12:34:56: the hours' 1 lights the bottom of column 1, the 2 the row above in column 2, and so on.
@@ -118,7 +122,8 @@ private func tone(_ hz: Double, _ amplitude: Double) -> [Float32] {
 }
 
 @Test func onlyAnSMCMixerKeepsALightPattern() throws {
-    let saved = #"[{"id":"d1","name":"SMC","type":"smc","lights":"wave"},{"id":"d2","name":"Desk","type":"diy","lights":"wave"},"#
+    let saved =
+        #"[{"id":"d1","name":"SMC","type":"smc","lights":"wave"},{"id":"d2","name":"Desk","type":"diy","lights":"wave"},"#
         + #"{"id":"d3","name":"Twin","type":"smc","lights":"disco"}]"#
     let boards = try JSONDecoder().decode([Board].self, from: Data(saved.utf8))
     #expect(boards.map(\.lights) == ["wave", "", ""])

@@ -29,8 +29,10 @@ private func fader(_ value: Int) -> UInt32 { 0xE0 | UInt32(value) << 16 }
 }
 
 @Test func smcModeFollowsTheMixer() {
-    let steps: [(UInt32, Bool?)] = [(0xE3 | 64 << 16, true), (cc(40, 64), false), (note(16, 127), true), (cc(20, 127), false),
-                                    (cc(20, 65), true), (cc(52, 0), false), (0x80 | 16 << 8, true), (0xF8, nil)]
+    let steps: [(UInt32, Bool?)] = [
+        (0xE3 | 64 << 16, true), (cc(40, 64), false), (note(16, 127), true), (cc(20, 127), false),
+        (cc(20, 65), true), (cc(52, 0), false), (0x80 | 16 << 8, true), (0xF8, nil),
+    ]
     for (message, daw) in steps { #expect(smcMode(message) == daw, "\(message)") }
 }
 
@@ -52,8 +54,10 @@ private func fader(_ value: Int) -> UInt32 { 0xE0 | UInt32(value) << 16 }
 @Test func mixerValuesScaleToColumns() {
     var mixer = MixerState()
     #expect(mixer.values.allSatisfy { $0 == -1 })
-    for (message, column, value) in [(cc(40, 0), 40, 0), (cc(40, 127), 40, 1023), (cc(47, 64), 47, 516), (cc(30, 127), 30, 1023),
-                                     (cc(37, 1), 37, 8), (cc(9, 100), 9, 806)] {
+    for (message, column, value) in [
+        (cc(40, 0), 40, 0), (cc(40, 127), 40, 1023), (cc(47, 64), 47, 516), (cc(30, 127), 30, 1023),
+        (cc(37, 1), 37, 8), (cc(9, 100), 9, 806),
+    ] {
         let (changed, pressed) = mixer.feed(message)
         #expect(changed && pressed == nil && mixer.values[column] == value)
     }
@@ -146,13 +150,17 @@ private func fader(_ value: Int) -> UInt32 { 0xE0 | UInt32(value) << 16 }
 }
 
 @Test func buttonActionsValidate() {
-    for action in ["media.playpause", "media.stop", "profile.next", "settings", "mute:0", "mute:15", "open:com.spotify.client",
-                   "close:com.spotify.client", "url:https://theej.zolfer.com", "url:HTTP://example.com", "keys:1048576:46:m",
-                   "keys:0:41::", "profile:2", "nightlight", "pc.lock", "lights.next", "claude.allow", "claude.deny", "claude.stop"] {
+    for action in [
+        "media.playpause", "media.stop", "profile.next", "settings", "mute:0", "mute:15", "open:com.spotify.client",
+        "close:com.spotify.client", "url:https://theej.zolfer.com", "url:HTTP://example.com", "keys:1048576:46:m",
+        "keys:0:41::", "profile:2", "nightlight", "pc.lock", "lights.next", "claude.allow", "claude.deny", "claude.stop",
+    ] {
         #expect(validAction(action), "\(action)")
     }
-    for action in ["bogus", "mute:", "mute:-1", "mute:x", "mute:01", "open:", "url:file:///etc", "url:", "keys:", "keys:x:1:a",
-                   "profile:-1", "pc.reboot", "claude.other"] {
+    for action in [
+        "bogus", "mute:", "mute:-1", "mute:x", "mute:01", "open:", "url:file:///etc", "url:", "keys:", "keys:x:1:a",
+        "profile:-1", "pc.reboot", "claude.other",
+    ] {
         #expect(!validAction(action), "\(action)")
     }
     let colon = Shortcut(keyCode: 41, modifiers: 131072, key: ":")

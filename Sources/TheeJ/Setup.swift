@@ -1,6 +1,6 @@
 import Foundation
 #if canImport(AppKit)
-import AppKit
+    import AppKit
 #endif
 
 // The case names are the JSON keys of saved profiles, so renaming one loses that knob's job.
@@ -113,31 +113,32 @@ struct Shortcut: Codable, Equatable {
 }
 
 #if canImport(AppKit)
-extension Shortcut {
-    var flags: NSEvent.ModifierFlags { NSEvent.ModifierFlags(rawValue: modifiers) }
+    extension Shortcut {
+        var flags: NSEvent.ModifierFlags { NSEvent.ModifierFlags(rawValue: modifiers) }
 
-    var label: String {
-        let symbols = [(NSEvent.ModifierFlags.control, "⌃"), (.option, "⌥"), (.shift, "⇧"), (.command, "⌘")]
-        let scalar = key.unicodeScalars.first?.value ?? 0
-        // AppKit types the keys with no character as private use scalars from 0xF700.
-        let name = switch scalar {
-        case 0xF704...0xF726: "F\(scalar - 0xF703)"
-        case 0xF700: "↑"
-        case 0xF701: "↓"
-        case 0xF702: "←"
-        case 0xF703: "→"
-        case 0x20: tr("space")
-        case 0x0D: "↩"
-        case 0x09: "⇥"
-        case 0x7F: "⌫"
-        default: key.uppercased()
+        var label: String {
+            let symbols = [(NSEvent.ModifierFlags.control, "⌃"), (.option, "⌥"), (.shift, "⇧"), (.command, "⌘")]
+            let scalar = key.unicodeScalars.first?.value ?? 0
+            // AppKit types the keys with no character as private use scalars from 0xF700.
+            let name =
+                switch scalar {
+                case 0xF704...0xF726: "F\(scalar - 0xF703)"
+                case 0xF700: "↑"
+                case 0xF701: "↓"
+                case 0xF702: "←"
+                case 0xF703: "→"
+                case 0x20: tr("space")
+                case 0x0D: "↩"
+                case 0x09: "⇥"
+                case 0x7F: "⌫"
+                default: key.uppercased()
+                }
+            return symbols.filter { flags.contains($0.0) }.map(\.1).joined() + name
         }
-        return symbols.filter { flags.contains($0.0) }.map(\.1).joined() + name
     }
-}
 #else
-// Linux, where only the tests run, has no apps to name.
-func appName(_ id: String) -> String { id }
+    // Linux, where only the tests run, has no apps to name.
+    func appName(_ id: String) -> String { id }
 #endif
 
 // How soon a knob's job applies, picked in Settings. The raw values are saved, so renaming one resets it.
@@ -185,7 +186,8 @@ struct Setup: Equatable {
     static func load(from defaults: UserDefaults = prefs) -> Setup {
         var setup = Setup()
         if let json = defaults.string(forKey: "boards"),
-           let boards = try? JSONDecoder().decode([Lossy<Board>].self, from: Data(json.utf8)) {
+            let boards = try? JSONDecoder().decode([Lossy<Board>].self, from: Data(json.utf8))
+        {
             setup.boards = boards.compactMap(\.value)
             setup.added = defaults.integer(forKey: "boardsAdded")
             for board in setup.boards where board.id.hasPrefix("d") {

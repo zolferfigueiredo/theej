@@ -23,20 +23,23 @@ func radial(_ ctx: CGContext, _ color: CGColor, rx: CGFloat, ry: CGFloat, x: CGF
     ctx.saveGState()
     ctx.translateBy(x: x * width, y: y * height)
     ctx.scaleBy(x: rx * width, y: ry * height)
-    ctx.drawRadialGradient(gradient([(color, 0), (color.copy(alpha: 0)!, stop)]),
-                           startCenter: .zero, startRadius: 0, endCenter: .zero, endRadius: 1, options: [])
+    ctx.drawRadialGradient(
+        gradient([(color, 0), (color.copy(alpha: 0)!, stop)]),
+        startCenter: .zero, startRadius: 0, endCenter: .zero, endRadius: 1, options: [])
     ctx.restoreGState()
 }
 
 func draw(scale: CGFloat) -> CGImage {
-    let ctx = CGContext(data: nil, width: Int(width * scale), height: Int(height * scale), bitsPerComponent: 8,
-                        bytesPerRow: 0, space: srgb, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    let ctx = CGContext(
+        data: nil, width: Int(width * scale), height: Int(height * scale), bitsPerComponent: 8,
+        bytesPerRow: 0, space: srgb, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
     // Flip to y-down, like Finder's icon positions.
     ctx.translateBy(x: 0, y: height * scale)
     ctx.scaleBy(x: scale, y: -scale)
 
-    ctx.drawLinearGradient(gradient([(rgb(112, 105, 94), 0), (rgb(74, 69, 61), 0.45), (rgb(32, 30, 26), 1)]),
-                           start: CGPoint(x: 0, y: 0), end: CGPoint(x: width * 0.3, y: height), options: [.drawsAfterEndLocation])
+    ctx.drawLinearGradient(
+        gradient([(rgb(112, 105, 94), 0), (rgb(74, 69, 61), 0.45), (rgb(32, 30, 26), 1)]),
+        start: CGPoint(x: 0, y: 0), end: CGPoint(x: width * 0.3, y: height), options: [.drawsAfterEndLocation])
     radial(ctx, rgb(0, 0, 0, 0.5), rx: 0.7, ry: 0.6, x: 0.96, y: 1, stop: 0.7)
     radial(ctx, rgb(255, 90, 31, 0.32), rx: 0.5, ry: 0.6, x: 0.25, y: 0.45, stop: 0.7)
 
@@ -44,16 +47,19 @@ func draw(scale: CGFloat) -> CGImage {
     // Finder puts a 13 pt name from 268 to 280 pt, centred under its icon. Both boxes take the longer name's width.
     let font = CTFontCreateUIFontForLanguage(.system, 13, nil)!
     let widest = ["TheeJ.app", "Applications"].map { name in
-        CTLineGetTypographicBounds(CTLineCreateWithAttributedString(
-            NSAttributedString(string: name, attributes: [NSAttributedString.Key(kCTFontAttributeName as String): font])), nil, nil, nil)
+        CTLineGetTypographicBounds(
+            CTLineCreateWithAttributedString(
+                NSAttributedString(string: name, attributes: [NSAttributedString.Key(kCTFontAttributeName as String): font])), nil, nil, nil)
     }.max()!
     let boxWidth = max(120, widest + 28)
     ctx.saveGState()
     ctx.setShadow(offset: CGSize(width: 0, height: 1), blur: 4, color: rgb(0, 0, 0, 0.35))
     ctx.setFillColor(rgb(252, 246, 236, 0.92))
     for x: CGFloat in [160, 480] {
-        ctx.addPath(CGPath(roundedRect: CGRect(x: x - boxWidth / 2, y: 262, width: boxWidth, height: 24),
-                           cornerWidth: 7, cornerHeight: 7, transform: nil))
+        ctx.addPath(
+            CGPath(
+                roundedRect: CGRect(x: x - boxWidth / 2, y: 262, width: boxWidth, height: 24),
+                cornerWidth: 7, cornerHeight: 7, transform: nil))
     }
     ctx.fillPath()
     ctx.restoreGState()
@@ -81,10 +87,12 @@ func draw(scale: CGFloat) -> CGImage {
 let folder = URL(fileURLWithPath: CommandLine.arguments[1])
 try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
 for (scale, name) in [(1, "background.png"), (2, "background@2x.png")] as [(CGFloat, String)] {
-    let dest = CGImageDestinationCreateWithURL(folder.appendingPathComponent(name) as CFURL,
-                                               UTType.png.identifier as CFString, 1, nil)!
+    let dest = CGImageDestinationCreateWithURL(
+        folder.appendingPathComponent(name) as CFURL,
+        UTType.png.identifier as CFString, 1, nil)!
     let dpi = 72 * scale
-    CGImageDestinationAddImage(dest, draw(scale: scale),
-                               [kCGImagePropertyDPIWidth: dpi, kCGImagePropertyDPIHeight: dpi] as CFDictionary)
+    CGImageDestinationAddImage(
+        dest, draw(scale: scale),
+        [kCGImagePropertyDPIWidth: dpi, kCGImagePropertyDPIHeight: dpi] as CFDictionary)
     guard CGImageDestinationFinalize(dest) else { fatalError("could not write \(name)") }
 }

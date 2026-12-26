@@ -52,8 +52,10 @@ enum Language: String, CaseIterable {
 
 /// Every string the app shows, by language and then by key. Each language's table is in Strings/.
 enum Strings {
-    static let all: [Language: [String: String]] = [.de: de, .en: en, .es: es, .fr: fr, .it: it, .pl: pl,
-                                                    .pt: pt, .ru: ru, .uk: uk, .zh: zh, .ja: ja, .ko: ko]
+    static let all: [Language: [String: String]] = [
+        .de: de, .en: en, .es: es, .fr: fr, .it: it, .pl: pl,
+        .pt: pt, .ru: ru, .uk: uk, .zh: zh, .ja: ja, .ko: ko,
+    ]
 }
 
 /// The string for `key` in the current language, English if that language lacks it, with each {name} filled in.

@@ -110,10 +110,14 @@ struct Board: Codable, Equatable {
 
     // A board with one profile and its knobs, faders and buttons still to find. An SMC-Mixer's controls
     // are fixed, so it takes no counts.
-    static func make(id: String, name: String, type: BoardType, knobs: Int = 0, faders: Int = 0, buttons: Int = 0,
-                     profileName: String) -> Board {
+    static func make(
+        id: String, name: String, type: BoardType, knobs: Int = 0, faders: Int = 0, buttons: Int = 0,
+        profileName: String
+    ) -> Board {
         var board = Board(id: id, name: name, type: type)
-        board.controls = type == .smc ? smcControls
+        board.controls =
+            type == .smc
+            ? smcControls
             : [(ControlKind.knob, knobs), (.fader, faders), (.button, buttons)].flatMap { kind, count in
                 Array(repeating: Control(kind: kind), count: count)
             }
@@ -263,10 +267,11 @@ struct Board: Codable, Equatable {
 
     // Every app a control sets the volume of, in any profile.
     var apps: Set<String> {
-        Set(profiles.flatMap(\.jobs).joined().compactMap { job in
-            if case .app(let id) = job { return id }
-            return nil
-        })
+        Set(
+            profiles.flatMap(\.jobs).joined().compactMap { job in
+                if case .app(let id) = job { return id }
+                return nil
+            })
     }
 
     func controlName(_ control: Int) -> String {
@@ -345,8 +350,10 @@ func smcControlName(_ control: Int) -> String {
             default: return tr("smc.square", ["n": strip])
             }
         }
-        let names = ["action.play", "action.pause", "smc.record", "action.previous_track", "action.next_track",
-                     "smc.bank_left", "smc.bank_right", "smc.up", "smc.down", "smc.left", "smc.right"]
+        let names = [
+            "action.play", "action.pause", "smc.record", "action.previous_track", "action.next_track",
+            "smc.bank_left", "smc.bank_right", "smc.up", "smc.down", "smc.left", "smc.right",
+        ]
         return smcBottomNotes.firstIndex(of: note).map { tr(names[$0]) } ?? String(control)
     }
 }

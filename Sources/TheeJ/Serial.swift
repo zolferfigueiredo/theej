@@ -12,7 +12,8 @@ func parse(_ line: String) -> [Int]? {
     var values: [Int] = []
     for field in line.split(separator: "|", omittingEmptySubsequences: false) {
         guard let v = Int(field.trimmingCharacters(in: .whitespacesAndNewlines)),
-              (0...1023).contains(v) else { return nil }
+            (0...1023).contains(v)
+        else { return nil }
         values.append(v)
     }
     return values
