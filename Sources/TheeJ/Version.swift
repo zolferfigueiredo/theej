@@ -1,3 +1,4 @@
-// build.sh and release.sh read appVersion from this line.
+import Foundation
+
 let appName = "TheeJ"
-let appVersion = "3.1.2"
+let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
