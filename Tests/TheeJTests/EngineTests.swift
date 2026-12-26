@@ -68,4 +68,31 @@
         handle([900, 900], of: board, state, calibrating: true, apply: recorder.apply)
         #expect(recorder.applied.isEmpty && state.lastApplied[0] != nil)
     }
+
+    // The fader positions an SMC-Mixer is sent, from which its LEDs blink, once messages came and knob 1 turned.
+    private func sentToFaders(after messages: [UInt32]) async throws -> [UInt32] {
+        var sent: [UInt32] = []
+        let lights = Lights { sent.append($0) }
+        engineQueue.sync {
+            lights.connect(pattern: "")
+            for message in messages { _ = lights.pass(message) }
+            lights.knobTurned(0)
+        }
+        try await Task.sleep(for: .seconds(0.6))
+        return engineQueue.sync { sent.filter { $0 & 0xF8 == 0xE0 } }
+    }
+
+    // A wrong position starts a blink that only moving the fader stops.
+    @Test func aFaderNotHeardFromIsNeverSentAPosition() async throws {
+        #expect(try await sentToFaders(after: []).isEmpty)
+        #expect(try await sentToFaders(after: [0xE1 | 100 << 16]).isEmpty)
+        // Knob 1 in CC mode, then a button in DAW mode: the fader may have moved in between.
+        #expect(try await sentToFaders(after: [0xE0 | 100 << 16, 0xB0 | 30 << 8 | 5 << 16, 0x90 | 16 << 8 | 127 << 16]).isEmpty)
+    }
+
+    @Test func aBlinkStopsAtTheFadersLatestReading() async throws {
+        #expect(try await sentToFaders(after: [0xE0 | 100 << 16]) == [0xE0, 0xE0 | 100 << 16])
+        // The guard drops the second reading, as drift, but the mixer goes by it.
+        #expect(try await sentToFaders(after: [0xE0 | 100 << 16, 0xE0 | 97 << 16]) == [0xE0, 0xE0 | 97 << 16])
+    }
 #endif

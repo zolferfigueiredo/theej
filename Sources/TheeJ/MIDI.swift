@@ -103,8 +103,8 @@
             let pattern = board.lights
             engineQueue.async {
                 let state = BoardState()
-                state.lights = destination.map(Lights.init)
-                state.lights?.connect(faders: savedFaders(id), pattern: pattern)
+                state.lights = destination.map { destination in Lights { midiSend(destination, $0) } }
+                state.lights?.connect(pattern: pattern)
                 boardStates[id] = state
             }
             log("Connected: \(source.name)", for: board.name)
@@ -115,10 +115,7 @@
             guard let input = inputs.removeValue(forKey: id) else { return }
             MIDIPortDisconnectSource(input.port, input.source)
             MIDIPortDispose(input.port)
-            engineQueue.async {
-                if let lights = boardStates[id]?.lights { saveFaders(id, lights.faders) }
-                boardStates[id] = nil
-            }
+            engineQueue.async { boardStates[id] = nil }
             shared.setStatus(id, BoardStatus())
         }
     }
@@ -136,33 +133,17 @@
     // The sound the EQ patterns follow, which the sound tap fills while one of them runs.
     let spectrum = Spectrum()
 
-    // A fader's LED only stops when the mixer is told where the fader is, and a fader doesn't move while TheeJ
-    // is closed, so each SMC-Mixer's faders are kept between runs, by board: [lsb, msb] per strip, or
-    // [] for one that hasn't moved, since UserDefaults raises on a null.
-    func savedFaders(_ id: String, in defaults: UserDefaults = prefs) -> [Int: (lsb: Int, msb: Int)] {
-        let saved = defaults.dictionary(forKey: "mixerFaders")?[id] as? [Any] ?? []
-        var faders: [Int: (lsb: Int, msb: Int)] = [:]
-        for (strip, pair) in saved.prefix(8).enumerated() {
-            if let pair = pair as? [Int], pair.count == 2 { faders[strip] = (pair[0] & 0x7F, pair[1] & 0x7F) }
-        }
-        return faders
-    }
-
-    func saveFaders(_ id: String, _ faders: [Int: (lsb: Int, msb: Int)], in defaults: UserDefaults = prefs) {
-        var saved = defaults.dictionary(forKey: "mixerFaders") ?? [:]
-        saved[id] = (0..<8).map { faders[$0].map { [$0.lsb, $0.msb] } ?? [] }
-        defaults.set(saved, forKey: "mixerFaders")
-    }
-
     // An SMC-Mixer's button lights: its pattern, and a button lit while held or while its mute is on, all on the
     // strip buttons. At most 4 change every 10 ms, since a real mixer sent fader moves nobody made after a few
     // dozen at once. The LED over a fader blinks while its knob turns. Engine queue only.
     final class Lights {
-        let destination: MIDIEndpointRef
-        private(set) var daw = true  // the mode the mixer is in, which a light is sent in
-        var guardian = LightGuard()
-        private(set) var lastSent = -Double.infinity  // seconds of uptime
-        private(set) var faders: [Int: (lsb: Int, msb: Int)] = [:]  // each fader's last pitch bend, as it came
+        private let send: (UInt32) -> Void
+        private var daw = true  // the mode the mixer is in, which a light is sent in
+        private var guardian = LightGuard()
+        private var lastSent = -Double.infinity  // seconds of uptime
+        // Each fader's last pitch bend, as it came, from this connection only: a position from before is wrong
+        // once the fader has moved on another computer, and a wrong one starts a blink that nothing stops.
+        private var faders: [Int: (lsb: Int, msb: Int)] = [:]
         private var held: Set<Int> = []
         private var muted: Set<Int> = []
         private var want: [Int: Bool] = [:]
@@ -175,15 +156,14 @@
         private var knobUntil = Array(repeating: 0.0, count: 8)  // when each strip's LED stops blinking for its knob
         private var blinking: [UInt32?] = Array(repeating: nil, count: 8)  // the message keeping each one blinking
 
-        init(destination: MIDIEndpointRef) { self.destination = destination }
+        init(send: @escaping (UInt32) -> Void) { self.send = send }
 
         deinit { ticker?.cancel() }
 
         private var now: Double { ProcessInfo.processInfo.systemUptime }
 
-        // Whatever a run before this one left lit goes off, and the faders are where they were left.
-        func connect(faders: [Int: (lsb: Int, msb: Int)], pattern: String) {
-            self.faders = faders
+        // Whatever a run before this one left lit goes off.
+        func connect(pattern: String) {
             for id in smcStripButtons { want[id] = false }
             setPattern(pattern)
         }
@@ -211,11 +191,16 @@
             update()
         }
 
-        // A fader moving puts the LED over it out on the mixer itself.
-        func faderMoved(_ strip: Int, lsb: Int, msb: Int) {
-            guard (0..<8).contains(strip) else { return }
-            faders[strip] = (lsb, msb)
-            blinking[strip] = nil
+        // Whether a message should be read. The mixer checks its LED against its latest reading, so a fader's
+        // position is taken even from a move the guard drops. A fader moving puts the LED over it out on the
+        // mixer itself.
+        func pass(_ message: UInt32) -> Bool {
+            if let daw = smcMode(message), daw != self.daw { setMode(daw: daw) }
+            let strip = (0xE0..<0xE8).contains(message & 0xFF) ? Int(message & 0x07) : nil
+            if let strip { faders[strip] = (Int(message >> 8 & 0x7F), Int(message >> 16 & 0x7F)) }
+            guard guardian.pass(message, now: now, lightChanged: lastSent) else { return false }
+            if let strip { blinking[strip] = nil }
+            return true
         }
 
         // ponytail: 0.3 s past the knob's last step, so the LED doesn't flicker between steps, as weej's knobTail.
@@ -225,13 +210,13 @@
             update()
         }
 
-        // A light is sent differently in each mode, so all of them go again, and any LED still blinking from
-        // before is settled on the fader's place.
-        func setMode(daw: Bool) {
+        // A light is sent differently in each mode, so all of them go again. A fader moving in CC mode sends no
+        // pitch bend, so the positions from before no longer count.
+        private func setMode(daw: Bool) {
             self.daw = daw
             sent = [:]
+            faders = [:]
             blinking = Array(repeating: nil, count: 8)
-            if daw { for (strip, fader) in faders { midiSend(destination, smcStripRestore(strip, lsb: fader.lsb, msb: fader.msb)) } }
             update()
         }
 
@@ -271,12 +256,12 @@
             if on {
                 let message = smcStripBlink(strip, faderMSB: fader.msb)
                 if blinking[strip] != message {
-                    midiSend(destination, message)
+                    send(message)
                     blinking[strip] = message
                 }
                 lastSent = now
             } else if blinking[strip] != nil {
-                midiSend(destination, smcStripRestore(strip, lsb: fader.lsb, msb: fader.msb))
+                send(smcStripRestore(strip, lsb: fader.lsb, msb: fader.msb))
                 blinking[strip] = nil
                 lastSent = now
             }
@@ -298,7 +283,7 @@
                 budget -= 1
                 sent[id] = on
                 if let message = smcLight(id, on: on, daw: daw) {
-                    midiSend(destination, message)
+                    send(message)
                     lastSent = now
                 }
             }
@@ -311,7 +296,7 @@
             knobUntil = Array(repeating: 0, count: 8)
             for strip in 0..<8 { blink(strip, false) }
             for (index, id) in sent.filter(\.value).keys.sorted().enumerated() {
-                if let message = smcLight(id, on: false, daw: daw) { midiSend(destination, message) }
+                if let message = smcLight(id, on: false, daw: daw) { send(message) }
                 if index % 4 == 3 { Thread.sleep(forTimeInterval: 0.01) }
             }
             sent = [:]

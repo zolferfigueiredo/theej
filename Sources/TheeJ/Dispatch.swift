@@ -249,16 +249,9 @@ let interactive = isatty(1) != 0
         let config = shared.config()
         guard let board = config.setup.board(id) else { return }
         let state = state(id)
-        let now = ProcessInfo.processInfo.systemUptime
         var changed = false
         for message in messages {
-            if let lights = state.lights {
-                if let daw = smcMode(message), daw != lights.daw { lights.setMode(daw: daw) }
-                guard lights.guardian.pass(message, now: now, lightChanged: lights.lastSent) else { continue }
-                if (0xE0..<0xE8).contains(message & 0xFF) {
-                    lights.faderMoved(Int(message & 0x0F), lsb: Int(message >> 8 & 0x7F), msb: Int(message >> 16 & 0x7F))
-                }
-            }
+            if let lights = state.lights, !lights.pass(message) { continue }
             let (moved, pressed) = state.mixer.feed(message) { seed(board, state, $0) }
             if let column = state.mixer.lastChanged, (30..<38).contains(column) { state.lights?.knobTurned(column - 30) }
             changed = changed || moved
