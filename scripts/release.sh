@@ -1,20 +1,20 @@
 #!/bin/bash
-# Set appVersion in Sources/TheeJ/Version.swift and write release-notes/<version>.json first. Builds dist/TheeJ-<version>.dmg, signs and notarizes it with Developer ID,
+# Set both versions in Info.plist and write release-notes/<version>.json first. Builds dist/TheeJ-<version>.dmg, signs and notarizes it with Developer ID,
 # then publishes it as a GitHub release of the current commit, which must be pushed.
 # .github/workflows/release.yml runs it in two halves on every push to main:
-#   ./release.sh build  the tests and the unsigned dist/dmg/TheeJ.app, in a virtual Mac on z's Mac
-#   ./release.sh sign   Developer ID, the DMG, notarization and the release, on the self-hosted runner on z's Mac
+#   ./scripts/release.sh build  the tests and the unsigned dist/dmg/TheeJ.app, in a virtual Mac on z's Mac
+#   ./scripts/release.sh sign   Developer ID, the DMG, notarization and the release, on the self-hosted runner on z's Mac
 # With neither it does both, by hand. Both stop early when this version is already released.
 # One-time setup, shared with ClaudioStat:
 # xcrun notarytool store-credentials beehan --key <AuthKey.p8> --key-id <id> --issuer <issuer-id>
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 MODE=all
 case "${1:-}" in build | sign) MODE=$1; shift ;; esac
 
 NAME=TheeJ
 export SIGN_ID="Developer ID Application: Zolfer Figueiredo (497V6MCDS8)"
-VERSION=$(sed -n 's/^let appVersion = "\(.*\)"$/\1/p' Sources/TheeJ/Version.swift)
+VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Info.plist)
 DMG="dist/$NAME-$VERSION.dmg"
 if gh release view "v$VERSION" -R zolferfigueiredo/theej >/dev/null 2>&1; then
   echo "v$VERSION is already released."
@@ -32,9 +32,9 @@ NOTES="release-notes/$VERSION.json"
 [ -f "$NOTES" ] || { echo "$NOTES is missing: what changed in $VERSION, in every language."; exit 1; }
 
 case $MODE in
-  build) exec ./build.sh app ;;
-  sign) ./build.sh dmg ;;
-  *) ./build.sh ;;
+  build) exec ./scripts/build.sh app ;;
+  sign) ./scripts/build.sh dmg ;;
+  *) ./scripts/build.sh ;;
 esac
 codesign --timestamp --sign "$SIGN_ID" "$DMG"
 xcrun notarytool submit "$DMG" --keychain-profile beehan --wait

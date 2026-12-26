@@ -1,14 +1,14 @@
 #!/bin/bash
 # Runs the tests, builds TheeJ.app and writes dist/TheeJ-<version>.dmg.
-# `./build.sh app` stops at the unsigned dist/dmg/TheeJ.app, and `./build.sh dmg` signs that app and makes the DMG.
-# `./build.sh --fast`, for run.sh, is a debug build for this Mac only, without the tests, in .cache/run/TheeJ.app.
+# `./scripts/build.sh app` stops at the unsigned dist/dmg/TheeJ.app, and `./scripts/build.sh dmg` signs that app and makes the DMG.
+# `./scripts/build.sh --fast`, for run.sh, is a debug build for this Mac only, without the tests, in .cache/run/TheeJ.app.
 # Every intermediate (SwiftPM build, caches, module cache, TMPDIR) lives under .cache/: a .cache/build.* dir deleted on
 # exit, or .cache/run, which stays so the next debug build is quick.
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 MODE=${1:-all}
 
-VERSION=$(sed -n 's/^let appVersion = "\(.*\)"$/\1/p' Sources/TheeJ/Version.swift)
+VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Info.plist)
 DMG="dist/TheeJ-$VERSION.dmg"
 # A real .app, so macOS has an icon to show in System Settings, Activity Monitor and Finder.
 APP=dist/dmg/TheeJ.app
@@ -54,24 +54,7 @@ rm -rf "$WORK/AppIcon.iconset"
 "$APP/Contents/MacOS/TheeJ" --iconset "$WORK/AppIcon.iconset"
 iconutil -c icns -o "$APP/Contents/Resources/AppIcon.icns" "$WORK/AppIcon.iconset"
 
-cat > "$APP/Contents/Info.plist" <<EOF
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>CFBundleName</key><string>TheeJ</string>
-    <key>CFBundleIdentifier</key><string>com.zolfer.theej</string>
-    <key>CFBundleExecutable</key><string>TheeJ</string>
-    <key>CFBundleIconFile</key><string>AppIcon</string>
-    <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>$VERSION</string>
-    <key>CFBundleVersion</key><string>$VERSION</string>
-    <key>LSMinimumSystemVersion</key><string>14.0</string>
-    <key>LSUIElement</key><true/>
-    <key>NSAudioCaptureUsageDescription</key><string>TheeJ sets the volume of the apps you give a knob. macOS counts that as recording their audio.</string>
-</dict>
-</plist>
-EOF
+cp Info.plist "$APP/Contents/"
 
 if [ "$MODE" != --fast ]; then
     # The DMG window's background lives inside the app, before codesign so the signature covers it, and the DMG shows
@@ -92,7 +75,7 @@ if [ "$MODE" = --fast ]; then
     exit 0
 fi
 [ "$MODE" != app ] || exit 0
-[ -d "$APP" ] || { echo "$APP is missing: run ./build.sh app first." >&2; exit 1; }
+[ -d "$APP" ] || { echo "$APP is missing: run ./scripts/build.sh app first." >&2; exit 1; }
 
 # Notarization requires the hardened runtime and a secure timestamp. Without SIGN_ID the app is signed ad hoc.
 codesign --force --options runtime ${SIGN_ID:+--timestamp} --sign "${SIGN_ID:--}" "$APP"
@@ -100,7 +83,7 @@ codesign --verify --strict "$APP"
 ln -sfn /Applications dist/dmg/Applications
 
 # The window's layout (background, icon spots) as Finder saved it, so no Finder window opens while a release builds.
-# dmg/layout.sh makes it again when the background or the icon spots change.
+# scripts/dmg-layout.sh makes it again when the background or the icon spots change.
 cp dmg/layout.DS_Store dist/dmg/.DS_Store
 hdiutil create -quiet -volname TheeJ -srcfolder dist/dmg -format UDZO -ov "$DMG"
 echo "Built $(pwd)/$DMG"

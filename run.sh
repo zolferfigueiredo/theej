@@ -8,7 +8,7 @@ if [[ -d .git && -d .githooks && "$(git config --get core.hooksPath || true)" !=
     git config core.hooksPath .githooks
     echo "Enabled the repository git hooks."
 fi
-./build.sh --fast
+./scripts/build.sh --fast
 # Only now, so a failed build leaves the running copy alone.
 # Quit, not pkill: a killed copy counts as a crash, so the LaunchAgent would start it again.
 # -U: another user's copy is theirs, and can't be quit from here.

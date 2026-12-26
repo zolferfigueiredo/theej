@@ -1,5 +1,5 @@
 // DMG window background: a warm grey from the plate's cream and the faders' graphite, with the LED's orange glowing
-// behind the app and a white arrow from the app (left) to the Applications link (right). Positions must match dmg/layout.sh. release.sh runs this:
+// behind the app and a white arrow from the app (left) to the Applications link (right). Positions must match scripts/dmg-layout.sh. release.sh runs this:
 // swift Icon/make-dmg-background.swift <output folder>
 import CoreGraphics
 import CoreText

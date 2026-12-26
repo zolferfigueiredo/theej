@@ -7,7 +7,7 @@ on:
     branches: [main, '*-beta']
   workflow_dispatch:
   pull_request:  # builds only, so a change to the release can be tried before it merges
-    paths: [release.sh, build.sh, Icon/make-dmg-background.swift, dmg/layout.DS_Store, .github/workflows/release.yml]
+    paths: [scripts/release.sh, scripts/build.sh, Icon/make-dmg-background.swift, dmg/layout.DS_Store, .github/workflows/release.yml]
 permissions:
   contents: write
 concurrency:
@@ -26,8 +26,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(sed -n 's/^let appVersion = "\(.*\)"$/\1/p' Sources/TheeJ/Version.swift)
-          [ -n "$version" ] || { echo "::error file=Sources/TheeJ/Version.swift::No version found."; exit 1; }
+          version=$(sed -n '/CFBundleShortVersionString/{n;s/.*<string>\(.*\)<\/string>.*/\1/p;}' Info.plist)
+          [ -n "$version" ] || { echo "::error file=Info.plist::No version found."; exit 1; }
           if gh release view "v$version" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "v$version is already released."
           else
@@ -46,7 +46,7 @@ jobs:
       built: ${{ steps.app.outputs.built }}
     steps:
       - uses: actions/checkout@v7
-      - run: ./release.sh build
+      - run: ./scripts/release.sh build
         env:
           GH_TOKEN: ${{ github.token }}
       # A tarball, because an artifact loses the binary's execute bit.
@@ -77,4 +77,4 @@ jobs:
           rm -rf dist
           mkdir dist
           tar -xzf app.tgz -C dist
-          ./release.sh sign
+          ./scripts/release.sh sign

@@ -29,7 +29,7 @@ jobs:
       - name: Shellcheck the scripts
         run: |
           command -v shellcheck >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install shellcheck
-          shellcheck build.sh install.sh release.sh run.sh dmg/layout.sh .githooks/pre-commit
+          shellcheck run.sh scripts/*.sh .githooks/pre-commit
       # .swift-format has the style: layout only, and long lines stay as they are.
       - name: Code format
         run: |
@@ -41,24 +41,27 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           base=origin/${{ github.base_ref }}
-          if git diff --quiet "$base"...HEAD -- Sources Package.swift Icon; then echo "The app is unchanged."; exit 0; fi
-          # Nor does the layout alone: main's files, formatted, are then this branch's.
-          main=$(mktemp -d); git archive "$base" Sources Package.swift Icon | tar -x -C "$main"
+          # Only for the change that adds Info.plist: build.sh wrote the same one until then.
+          git cat-file -e "$base:Info.plist" 2>/dev/null || { echo "main has no Info.plist yet."; exit 0; }
+          if git diff --quiet "$base"...HEAD -- Sources Package.swift Info.plist Icon; then echo "The app is unchanged."; exit 0; fi
+          # Nor do the layout or the folders alone: main's files, formatted, then hold what this branch's do, wherever they are.
+          main=$(mktemp -d); git archive "$base" Sources Package.swift Info.plist Icon | tar -x -C "$main"
           xcrun swift-format format -i -r -p --configuration .swift-format "$main"
-          if (for f in Sources Package.swift Icon; do diff -rq "$main/$f" "$f" || exit 1; done) >/dev/null; then echo "Only the layout changed."; exit 0; fi
-          version() { git show "$1:Sources/TheeJ/Version.swift" | sed -n 's/^let appVersion = "\(.*\)"$/\1/p'; }
+          sums() { (cd "$1" && find Sources Package.swift Info.plist Icon -type f -exec shasum {} + 2>/dev/null | cut -d ' ' -f 1 | sort); }
+          if [ "$(sums "$main")" = "$(sums .)" ]; then echo "Only the layout or the folders changed."; exit 0; fi
+          version() { git show "$1:Info.plist" | sed -n '/CFBundleShortVersionString/{n;s/.*<string>\(.*\)<\/string>.*/\1/p;}'; }
           old=$(version "$base") new=$(version HEAD)
           # A beta's "-" sorts as "~", which sort -V puts before the release: 2.7.0-dac-beta.2 < 2.7.0.
           top=$(printf '%s\n%s\n' "$old" "$new" | sed 's/-/~/' | sort -V | tail -n 1 | sed 's/~/-/')
           if [ "$new" = "$old" ] || [ "$top" != "$new" ]; then
-            echo "::error file=Sources/TheeJ/Version.swift::The app changed, so appVersion has to go above $old (it is $new)."
+            echo "::error file=Info.plist::The app changed, so CFBundleShortVersionString has to go above $old (it is $new)."
             exit 1
           fi
           echo "$old -> $new"
       # A beta (a version with a "-") leaves the cask on the last release, so brew never installs a beta.
       - name: The cask installs this version
         run: |
-          app=$(sed -n 's/^let appVersion = "\(.*\)"$/\1/p' Sources/TheeJ/Version.swift)
+          app=$(sed -n '/CFBundleShortVersionString/{n;s/.*<string>\(.*\)<\/string>.*/\1/p;}' Info.plist)
           cask=$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/theej.rb)
           case $cask in *-*)
             echo "::error file=Casks/theej.rb::The cask never installs a beta, and $cask is one."
@@ -73,7 +76,7 @@ jobs:
       # 8211 and 8212 are the en and em dash.
       - name: Every version has its release notes, in every language
         run: |
-          app=$(sed -n 's/^let appVersion = "\(.*\)"$/\1/p' Sources/TheeJ/Version.swift)
+          app=$(sed -n '/CFBundleShortVersionString/{n;s/.*<string>\(.*\)<\/string>.*/\1/p;}' Info.plist)
           [ -f "release-notes/$app.json" ] || { echo "::error::release-notes/$app.json is missing: what changed in $app, in every language."; exit 1; }
           for f in release-notes/*.json; do
             jq -e --arg v "$(basename "$f" .json)" '. as $n | .version == $v and (.date // "" | test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))

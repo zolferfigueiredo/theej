@@ -1,9 +1,9 @@
 #!/bin/bash
 # Builds TheeJ with build.sh, installs it in /Applications (Launch at login needs it there) and opens it with a
-# LaunchAgent that starts it at login and again after a crash. `./install.sh <port>` puts the first DIY board's port
-# in the agent, and `./install.sh --uninstall` removes the agent.
+# LaunchAgent that starts it at login and again after a crash. `./scripts/install.sh <port>` puts the first DIY board's port
+# in the agent, and `./scripts/install.sh --uninstall` removes the agent.
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 LABEL=com.zolfer.theej
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
@@ -23,7 +23,7 @@ fi
 SIGN_ID=${SIGN_ID-$(security find-identity -v -p codesigning |
     sed -nE 's/.*"((Developer ID Application|Apple Development): .*)"$/\1/p' | sort -r | sed -n 1p)}
 [ -n "$SIGN_ID" ] || echo "No certificate found, so signed ad hoc."
-SIGN_ID="$SIGN_ID" ./build.sh
+SIGN_ID="$SIGN_ID" ./scripts/build.sh
 
 # The agent goes first: while it watches, a killed copy counts as a crash, and it would start it again.
 launchctl bootout "gui/$UID/$LABEL" 2>/dev/null || true
@@ -67,4 +67,4 @@ EOF
 launchctl bootstrap "gui/$UID" "$PLIST"
 echo "Installed and running. It will start again at every login."
 echo "Logs:      $LOG"
-echo "Uninstall: ./install.sh --uninstall"
+echo "Uninstall: ./scripts/install.sh --uninstall"

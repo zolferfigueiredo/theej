@@ -410,16 +410,16 @@ brew install m1ddc
 ./run.sh
 ```
 
-`run.sh` builds with `build.sh --fast` (a debug build for this Mac, without
+`run.sh` builds with `scripts/build.sh --fast` (a debug build for this Mac, without
 the tests, in `.cache/run/`), then quits any running TheeJ and opens the new build with its output in the terminal,
 where it prints live slider values so you can see which physical slider is which index. It is opened
 by macOS rather than run by the terminal, so macOS asks whether TheeJ may record audio, not the
 terminal. Its first run also turns on the repository's git hook, which refuses commits made directly
 on `main`.
-`build.sh` installs and quits nothing. It runs the tests (`swift test`), builds a universal app for
+`scripts/build.sh` installs and quits nothing. It runs the tests (`swift test`), builds a universal app for
 Apple silicon and Intel and writes `dist/TheeJ-<version>.dmg`, which is not notarized. It signs with
-the certificate in `SIGN_ID`, or ad hoc without one. `./build.sh app` stops at the unsigned app in
-`dist/dmg/`, and `./build.sh dmg` signs that app and makes the DMG.
+the certificate in `SIGN_ID`, or ad hoc without one. `./scripts/build.sh app` stops at the unsigned app in
+`dist/dmg/`, and `./scripts/build.sh dmg` signs that app and makes the DMG.
 
 ```bash
 ./run.sh /dev/cu.usbserial-1130     # force the first DIY board's port (list them with ls /dev/cu.*)
@@ -429,27 +429,27 @@ swift test                          # run the tests
 ```
 
 **Run at login.** The app in Applications turns this on with **Launch at login** in the menu. For a
-build of your own, `./install.sh` builds it, puts it in Applications and opens it with a LaunchAgent
+build of your own, `./scripts/install.sh` builds it, puts it in Applications and opens it with a LaunchAgent
 that starts at login and restarts on crash, logging to `/tmp/theej.log`. It signs with your Developer
 ID or Apple Development certificate when you have one, so Login Items shows TheeJ by name and icon.
-`./install.sh /dev/cu.usbserial-1130` bakes the first DIY board's port into the agent, and
-`./install.sh --uninstall` removes the agent and leaves the app. Quit from the menu really does quit: the agent uses
+`./scripts/install.sh /dev/cu.usbserial-1130` bakes the first DIY board's port into the agent, and
+`./scripts/install.sh --uninstall` removes the agent and leaves the app. Quit from the menu really does quit: the agent uses
 `KeepAlive` with `SuccessfulExit` set to false, so a clean exit is left alone while a crash is still
 restarted.
 
-**Release.** `./release.sh` builds `dist/TheeJ-<version>.dmg`, taking the version from `appVersion`
-in [Version.swift](Sources/TheeJ/Version.swift). The app and the DMG are signed with Developer ID,
+**Release.** `./scripts/release.sh` builds `dist/TheeJ-<version>.dmg`, taking the version from
+[Info.plist](Info.plist). The app and the DMG are signed with Developer ID,
 notarized and stapled, and the DMG is published as a GitHub release of the current commit, which
 must be pushed. Notarization needs a one-time `xcrun notarytool store-credentials beehan` with an App
-Store Connect API key, as the top of `release.sh` shows; ClaudioStat uses the same profile.
+Store Connect API key, as the top of `scripts/release.sh` shows; ClaudioStat uses the same profile.
 The release's text is the English notes, and its `latest.json` carries the notes of every
 version (betas only in a beta), which the app shows before it updates.
-`./release.sh --url` also makes the permanent url.zolfer.com download link.
+`./scripts/release.sh --url` also makes the permanent url.zolfer.com download link.
 
 Each version's notes are `release-notes/<version>.json`: its `version`, its `date` and, for each of
 the 12 languages, the same lines saying what changed. Write it in the pull request that raises the version.
 
-Every push to `main` whose version isn't released yet is released by `.github/workflows/release.yml`. A throwaway virtual Mac on z's Mac runs `./release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./release.sh sign`, so the key never leaves its keychain. A pull request that changes the release files runs only the build half. The runner, set up once on that Mac:
+Every push to `main` whose version isn't released yet is released by `.github/workflows/release.yml`. A throwaway virtual Mac on z's Mac runs `./scripts/release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./scripts/release.sh sign`, so the key never leaves its keychain. A pull request that changes the release files runs only the build half. The runner, set up once on that Mac:
 
 1. On GitHub, open Settings > Actions > Runners > New self-hosted runner (macOS, ARM64), and download it into `~/www/actions-runner/theej` as that page shows.
 2. From a terminal where `gh` and Homebrew are on the PATH (the runner keeps that PATH), run `./config.sh --url https://github.com/zolferfigueiredo/theej --token <the token on that page> --labels release --name theej-mac --unattended`, then `./svc.sh install`. Then run `plutil -remove SessionCreate ~/Library/LaunchAgents/actions.runner.zolferfigueiredo-theej.theej-mac.plist` and `./svc.sh stop && ./svc.sh start`: with its own session, the runner can't use the login keychain, and `codesign` fails with errSecInternalComponent. The runner then starts at login, and `~/www/actions-runner/run.sh` starts every runner in that folder.
@@ -459,7 +459,7 @@ Every push to `main` whose version isn't released yet is released by `.github/wo
 While that Mac is off or logged out, the sign job waits; Re-run failed jobs retries it with the same build.
 
 **CI** builds and tests every pull request on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, fails a pull request that changes the app without
-raising `appVersion` in `Sources/TheeJ/Version.swift`, and fails one whose version has no release notes.
+raising its version in `Info.plist`, and fails one whose version has no release notes.
 
 <details>
 <summary><b>Tuning</b></summary>

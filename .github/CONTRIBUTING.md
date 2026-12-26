@@ -13,7 +13,7 @@ For anything bigger than a small fix, open an issue first so we can agree on the
 
 1. Fork the repository and branch from `main`.
 2. Make your change. `./run.sh` builds TheeJ and runs it in the terminal, and `swift test` runs the tests. You need macOS 14 or later and the Xcode command line tools; a deej board helps, and external screens need m1ddc.
-3. If you changed the app (anything in `Sources` or `Package.swift`), raise `appVersion` in `Sources/TheeJ/Version.swift`, for example 1.2.3 to 1.2.4.
+3. If you changed the app (anything in `Sources`, `Icon`, `Package.swift` or `Info.plist`), raise both versions in `Info.plist`, for example 1.2.3 to 1.2.4.
 4. Open a pull request against `main`.
 
 CI builds and tests it on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts and checks that the version went up.
