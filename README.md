@@ -217,8 +217,9 @@ small Swift app that speaks the same serial protocol and drives macOS instead.
 - An SMC-Mixer's **Button lights**, in its settings, run a pattern on its 32 strip buttons; pressed
   buttons and mutes still light up over it. The bottom row stays dark, since lighting it makes the
   mixer report fader moves nobody made. The light over a fader blinks while its knob turns, by sending
-  the mixer a fader position other than the real one; each fader's last position is kept between runs
-  so the blink can always be stopped. The three EQ patterns follow the Mac's sound through a Core Audio
+  the mixer a fader position other than the real one, and stops by sending the real one. The mixer can't
+  be asked for it, so a strip's light only blinks once its fader has moved since the mixer was plugged
+  in. The three EQ patterns follow the Mac's sound through a Core Audio
   tap on every app, which macOS asks you to allow under Screen & System Audio Recording, and shows its
   recording indicator for while an EQ runs. Nothing is recorded or kept: the sound only lights the
   buttons.

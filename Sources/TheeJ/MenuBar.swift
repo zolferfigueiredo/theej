@@ -357,11 +357,7 @@
         func applicationWillTerminate(_ notification: Notification) {
             if zoomTracker != nil { setZoom(0) }
             engineQueue.sync {
-                for (id, state) in boardStates {
-                    guard let lights = state.lights else { continue }
-                    lights.off()
-                    saveFaders(id, lights.faders)
-                }
+                for state in boardStates.values { state.lights?.off() }
             }
         }
 
