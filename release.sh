@@ -13,7 +13,7 @@ MODE=all
 case "${1:-}" in build | sign) MODE=$1; shift ;; esac
 
 NAME=TheeJ
-ID="Developer ID Application: Zolfer Figueiredo (497V6MCDS8)"
+export SIGN_ID="Developer ID Application: Zolfer Figueiredo (497V6MCDS8)"
 VERSION=$(sed -n 's/^let appVersion = "\(.*\)"$/\1/p' Sources/TheeJ/Version.swift)
 DMG="dist/$NAME-$VERSION.dmg"
 if gh release view "v$VERSION" -R zolferfigueiredo/theej >/dev/null 2>&1; then
@@ -31,34 +31,12 @@ esac
 NOTES="release-notes/$VERSION.json"
 [ -f "$NOTES" ] || { echo "$NOTES is missing: what changed in $VERSION, in every language."; exit 1; }
 
-# The build half.
-if [ "$MODE" != sign ]; then
-./build.sh
-rm -rf dist
-mkdir -p dist/dmg
-cp -R ".build/$NAME.app" dist/dmg/
-
-# The DMG window's background lives inside the app, before codesign so the signature covers it, and the DMG shows
-# nothing but the app and Applications.
-swift Icon/make-dmg-background.swift dist/bg
-tiffutil -cathidpicheck dist/bg/background.png dist/bg/background@2x.png -out "dist/dmg/$NAME.app/Contents/Resources/dmg-background.tiff"
-rm -r dist/bg
-fi
-
-# The sign half.
-[ "$MODE" != build ] || exit 0
-[ -d "dist/dmg/$NAME.app" ] || { echo "dist/dmg/$NAME.app is missing: run ./release.sh build first." >&2; exit 1; }
-# Notarization requires the hardened runtime and a secure timestamp.
-codesign --force --options runtime --timestamp --sign "$ID" "dist/dmg/$NAME.app"
-ln -sfn /Applications dist/dmg/Applications
-
-# The window's layout (background, icon spots) as Finder saved it, so no Finder window opens while a release builds.
-# dmg/layout.sh makes it again when the background or the icon spots change.
-cp dmg/layout.DS_Store dist/dmg/.DS_Store
-hdiutil create -quiet -volname "$NAME" -srcfolder dist/dmg -format UDZO "$DMG"
-rm -r dist/dmg
-
-codesign --timestamp --sign "$ID" "$DMG"
+case $MODE in
+  build) exec ./build.sh app ;;
+  sign) ./build.sh dmg ;;
+  *) ./build.sh ;;
+esac
+codesign --timestamp --sign "$SIGN_ID" "$DMG"
 xcrun notarytool submit "$DMG" --keychain-profile beehan --wait
 xcrun stapler staple "$DMG"
 spctl --assess --type open --context context:primary-signature -vv "$DMG"

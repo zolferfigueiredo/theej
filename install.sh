@@ -1,10 +1,14 @@
 #!/bin/bash
+# Builds TheeJ with build.sh, installs it in /Applications (Launch at login needs it there) and opens it with a
+# LaunchAgent that starts it at login and again after a crash. `./install.sh <port>` puts the first DIY board's port
+# in the agent, and `./install.sh --uninstall` removes the agent.
 set -e
 cd "$(dirname "$0")"
 
 LABEL=com.zolfer.theej
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
-EXEC="$PWD/.build/TheeJ.app/Contents/MacOS/TheeJ"
+APP=/Applications/TheeJ.app
+EXEC="$APP/Contents/MacOS/TheeJ"
 LOG=/tmp/theej.log
 
 if [ "$1" = "--uninstall" ]; then
@@ -14,11 +18,24 @@ if [ "$1" = "--uninstall" ]; then
     exit 0
 fi
 
-[ -x "$EXEC" ] || ./build.sh
+# A certificate rather than ad hoc gives TheeJ a Team ID, which Login Items needs to show its name and icon instead of
+# "unidentified developer". The Developer ID comes first (it sorts last), so macOS sees the same app as the release.
+SIGN_ID=${SIGN_ID-$(security find-identity -v -p codesigning |
+    sed -nE 's/.*"((Developer ID Application|Apple Development): .*)"$/\1/p' | sort -r | sed -n 1p)}
+[ -n "$SIGN_ID" ] || echo "No certificate found, so signed ad hoc."
+SIGN_ID="$SIGN_ID" ./build.sh
+
+# The agent goes first: while it watches, a killed copy counts as a crash, and it would start it again.
+launchctl bootout "gui/$UID/$LABEL" 2>/dev/null || true
+# bootout returns before the old agent is gone, and bootstrapping over it fails with error 5.
+for _ in $(seq 50); do launchctl print "gui/$UID/$LABEL" >/dev/null 2>&1 || break; sleep 0.2; done
 
 # A manual ./run.sh would fight the agent over the volume. Match the process name, not the
-# command line: ./run.sh invokes it by relative path, and -f would also match this script.
-pkill -x TheeJ 2>/dev/null || true
+# command line, which would also match this script and run.sh.
+pkill -x -U "$(id -u)" TheeJ 2>/dev/null || true
+while pgrep -x -U "$(id -u)" TheeJ >/dev/null; do sleep 0.2; done
+rm -rf "$APP"
+ditto dist/dmg/TheeJ.app "$APP"
 
 mkdir -p "$HOME/Library/LaunchAgents"
 cat > "$PLIST" <<EOF
@@ -47,9 +64,6 @@ cat > "$PLIST" <<EOF
 </plist>
 EOF
 
-launchctl bootout "gui/$UID/$LABEL" 2>/dev/null || true
-# bootout returns before the old agent is gone, and bootstrapping over it fails with error 5.
-for _ in $(seq 50); do launchctl print "gui/$UID/$LABEL" >/dev/null 2>&1 || break; sleep 0.2; done
 launchctl bootstrap "gui/$UID" "$PLIST"
 echo "Installed and running. It will start again at every login."
 echo "Logs:      $LOG"

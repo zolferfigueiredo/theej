@@ -410,15 +410,16 @@ brew install m1ddc
 ./run.sh
 ```
 
-`run.sh` quits any running TheeJ, builds with `build.sh --fast` (a debug build for this Mac, without
-the tests) and opens the new build with its output in the terminal,
+`run.sh` builds with `build.sh --fast` (a debug build for this Mac, without
+the tests, in `.cache/run/`), then quits any running TheeJ and opens the new build with its output in the terminal,
 where it prints live slider values so you can see which physical slider is which index. It is opened
 by macOS rather than run by the terminal, so macOS asks whether TheeJ may record audio, not the
 terminal. Its first run also turns on the repository's git hook, which refuses commits made directly
 on `main`.
-`build.sh` runs the tests (`swift test`), then produces `.build/TheeJ.app`, a universal app for
-Apple silicon and Intel, signed with your Apple Development certificate when you have one, so Login
-Items shows TheeJ by name and icon. Without one it is signed ad hoc.
+`build.sh` installs and quits nothing. It runs the tests (`swift test`), builds a universal app for
+Apple silicon and Intel and writes `dist/TheeJ-<version>.dmg`, which is not notarized. It signs with
+the certificate in `SIGN_ID`, or ad hoc without one. `./build.sh app` stops at the unsigned app in
+`dist/dmg/`, and `./build.sh dmg` signs that app and makes the DMG.
 
 ```bash
 ./run.sh /dev/cu.usbserial-1130     # force the first DIY board's port (list them with ls /dev/cu.*)
@@ -428,9 +429,11 @@ swift test                          # run the tests
 ```
 
 **Run at login.** The app in Applications turns this on with **Launch at login** in the menu. For a
-build run from this folder, `./install.sh` installs a LaunchAgent that starts at login and restarts
-on crash, logging to `/tmp/theej.log`; `./install.sh /dev/cu.usbserial-1130` bakes the first DIY board's port into it,
-and `./install.sh --uninstall` removes it. Quit from the menu really does quit: the agent uses
+build of your own, `./install.sh` builds it, puts it in Applications and opens it with a LaunchAgent
+that starts at login and restarts on crash, logging to `/tmp/theej.log`. It signs with your Developer
+ID or Apple Development certificate when you have one, so Login Items shows TheeJ by name and icon.
+`./install.sh /dev/cu.usbserial-1130` bakes the first DIY board's port into the agent, and
+`./install.sh --uninstall` removes the agent and leaves the app. Quit from the menu really does quit: the agent uses
 `KeepAlive` with `SuccessfulExit` set to false, so a clean exit is left alone while a crash is still
 restarted.
 
