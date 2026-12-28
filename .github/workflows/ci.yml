@@ -1,8 +1,7 @@
 name: Checks
+# Not on main too: the pull request ran them, and a release runs the tests again.
 on:
   pull_request:
-  push:
-    branches: [main]
 concurrency:  # a newer push to the same branch replaces the run
   group: ci-${{ github.ref }}
   cancel-in-progress: true

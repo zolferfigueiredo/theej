@@ -16,7 +16,7 @@
   <a href="https://www.swift.org"><img src="https://img.shields.io/badge/Swift-6.0-orange" alt="Swift 6.0"></a>
   <img src="https://img.shields.io/badge/Platform-macOS%2014%2B-blue" alt="macOS 14 or later">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow" alt="MIT license"></a>
-  <a href="https://github.com/zolferfigueiredo/theej/actions/workflows/ci.yml"><img src="https://github.com/zolferfigueiredo/theej/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/zolferfigueiredo/theej/actions/workflows/ci.yml"><img src="https://github.com/zolferfigueiredo/theej/actions/workflows/ci.yml/badge.svg?event=pull_request" alt="CI status"></a>
 </p>
 
 <p align="center">
