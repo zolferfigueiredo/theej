@@ -120,6 +120,11 @@ struct CalWizard {
             base += Array(repeating: -1, count: raw.count - base.count)
         }
         for (index, value) in raw.enumerated() where base[index] < 0 && value >= 0 { base[index] = value }
+        // One already found is still on its way to 0%, and only a move away from there counts as turning it.
+        for k in order[..<position] where controls[k].kind != .button {
+            guard let column = controls[k].input, column < raw.count, raw[column] >= 0 else { continue }
+            base[column] = controls[k].reverse ? Swift.max(base[column], raw[column]) : Swift.min(base[column], raw[column])
+        }
         defer { last.replaceSubrange(0..<raw.count, with: raw) }
         guard let k = current, reading == nil else { return }
         if controls[k].kind == .button {

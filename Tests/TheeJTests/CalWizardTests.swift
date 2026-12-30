@@ -105,6 +105,27 @@ private func diy(_ knobs: Int, _ buttons: Int) -> Board {
     #expect(run.wizard.done && run.wizard.result[0].input == 2)
 }
 
+// A knob is known before it reaches 0%. The rest of its turn is neither the wrong control nor a press.
+@Test func wizardLetsATurnEnd() {
+    var run = Run(diy(2, 1), [0, 1, 2], [20, 1000, 0])
+    run.wizard.next()
+    run.move(0, 1020)
+    run.move(1, 10)  // wired the other way round
+    run.wizard.next()
+    run.move(0, 20)
+    #expect(run.wizard.current == 1 && run.wizard.warning == nil)
+    run.move(1, 1000)
+    #expect(run.wizard.stage == .press && run.wizard.warning == nil)
+    run.move(0, 900)
+    #expect(run.wizard.warning == .wrong(0))
+    run.move(0, 20)
+    for _ in 0..<3 {
+        run.move(2, 1023)
+        run.move(2, 0)
+    }
+    #expect(run.wizard.done && run.wizard.result.map(\.input) == [0, 1, 2])
+}
+
 @Test func wizardOnAMIDIBoard() {
     let pads = Board.make(id: "d2", name: "Pads", type: .midi, knobs: 1, buttons: 1, profileName: "Default")
     var wizard = CalWizard(pads, controls: [0, 1])
