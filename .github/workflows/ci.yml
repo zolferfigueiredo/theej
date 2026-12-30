@@ -28,7 +28,7 @@ jobs:
       - name: Shellcheck the scripts
         run: |
           command -v shellcheck >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install shellcheck
-          shellcheck run.sh scripts/*.sh .githooks/pre-commit
+          shellcheck run.sh scripts/*.sh .githooks/*
       # .swift-format has the style: layout only, and long lines stay as they are.
       - name: Code format
         run: |
