@@ -221,7 +221,6 @@
             let popover = NSPopover()
             popover.contentViewController = NSViewController()
             popover.contentViewController?.view = CardView()
-            popover.hasFullSizeContent = true  // under its arrow too
             popover.behavior = .transient
             popover.delegate = self
             profileCard = (profile, isNew, popover)
@@ -406,7 +405,7 @@
 
     func short(_ port: String) -> String { port.hasPrefix("/dev/cu.") ? String(port.dropFirst(8)) : port }
 
-    // What a popover holds: the card on its own colour, also under the arrow, with the keys a text field needs.
+    // What a popover holds: the card on its own colour, with the keys a text field needs.
     final class CardView: NSView {
         private var card: Flat?
         var size: NSSize { card?.frame.size ?? .zero }
@@ -419,10 +418,6 @@
         }
 
         override var isFlipped: Bool { true }
-        override func layout() {
-            super.layout()
-            card?.setFrameOrigin(safeAreaRect.origin)
-        }
         override func draw(_ dirty: NSRect) { fill(bounds, 0, UI.panel) }
         override func performKeyEquivalent(with event: NSEvent) -> Bool { editingKey(event) || super.performKeyEquivalent(with: event) }
     }
