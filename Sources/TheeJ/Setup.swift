@@ -324,3 +324,35 @@ func clipped(_ name: String, to limit: Int) -> String {
 func letter(_ index: Int) -> String {
     String(Character(UnicodeScalar(UInt8(65 + index % 26)))) + (index < 26 ? "" : String(index / 26 + 1))
 }
+
+// One letter for each profile. Where two share it, the first letter they differ in follows: Meeting and Movie night are
+// Me and Mo, Profile 2 and Profile 12 are P2 and P12, as a number counts as one letter.
+func initials(_ names: [String]) -> [String] {
+    let all = names.map { name in
+        name.filter { !$0.isWhitespace }.reduce(into: [String]()) { letters, c in
+            if c.isNumber, letters.last?.last?.isNumber == true { letters[letters.count - 1].append(c) } else { letters.append(String(c)) }
+        }
+    }
+    return all.map { name in
+        guard let first = name.first?.uppercased() else { return "" }
+        let same = all.filter { $0 != name && $0.first?.uppercased() == first }
+        let shared = same.map { zip($0, name).prefix { $0.0.lowercased() == $0.1.lowercased() }.count }.max()
+        guard let shared, name.indices.contains(shared) else { return first }
+        return first + name[shared]
+    }
+}
+
+extension Setup {
+    // This side of an undo step, keeping what has moved on by itself since the other side: the profile in use, and a pattern
+    // picked with the board's own buttons.
+    func keeping(_ now: Setup, since other: Setup) -> Setup {
+        var back = self
+        back.added = Swift.max(added, now.added)
+        for i in back.boards.indices {
+            guard let current = now.board(back.boards[i].id), let was = other.board(back.boards[i].id) else { continue }
+            if back.boards[i].active == was.active, back.boards[i].profiles.count == current.profiles.count { back.boards[i].active = current.active }
+            if back.boards[i].lights == was.lights { back.boards[i].lights = current.lights }
+        }
+        return back
+    }
+}

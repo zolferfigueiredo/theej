@@ -232,6 +232,40 @@ struct Board: Codable, Equatable {
         layout = rows
     }
 
+    // Before the one drawn at a place in a row, or alone in a new row above the first or under the last.
+    mutating func place(_ control: Int, row: Int, at place: Int) {
+        var rows = self.rows
+        guard let from = rows.firstIndex(where: { $0.contains(control) }), let was = rows[from].firstIndex(of: control) else { return }
+        rows[from].remove(at: was)
+        if row < 0 {
+            rows.insert([control], at: 0)
+        } else if row >= rows.count {
+            rows.append([control])
+        } else {
+            rows[row].insert(control, at: Swift.min(place, rows[row].count))
+        }
+        rows.removeAll(where: \.isEmpty)
+        if rows != self.rows { layout = rows }
+    }
+
+    mutating func setJobs(_ jobs: [Target], of control: Int) {
+        var all = profile.jobs
+        all += Array(repeating: [], count: Swift.max(0, control + 1 - all.count))
+        all[control] = jobs
+        profile.jobs = all
+    }
+
+    // What a knob or fader sets, onto another of its kind, with the ones between shifting along. Only in the profile in use, and
+    // the controls themselves stay where they are.
+    mutating func moveJobs(from: Int, to: Int) {
+        guard controls.indices.contains(from), !isButton(from) else { return }
+        let like = controls.indices.filter { controls[$0].kind == controls[from].kind }
+        guard from != to, let start = like.firstIndex(of: from), let end = like.firstIndex(of: to) else { return }
+        var jobs = like.map { profile.jobs(of: $0) }
+        jobs.insert(jobs.remove(at: start), at: end)
+        for (control, moved) in zip(like, jobs) { setJobs(moved, of: control) }
+    }
+
     // A raw frame as one value per control, 0 for 0% to 1023 for 100%. Buttons, controls not found yet and
     // inputs that haven't reported read -1. The outer 2% of a pot's travel counts as that end, so a worn
     // pot still reaches 0% and 100%.
