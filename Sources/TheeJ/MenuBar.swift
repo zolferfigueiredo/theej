@@ -2,25 +2,31 @@
     import AppKit
     import ServiceManagement
 
-    // A text field takes ⌘A, ⌘C, ⌘V and ⌘X from the Edit menu, and TheeJ has no menus in the menu bar, so
-    // its windows match those keys themselves. By the typed letter, or on a layout that types no Latin
-    // letter, by the key where A, C, V and X sit, as the menus do.
-    final class EditingWindow: NSWindow {
-        override func performKeyEquivalent(with event: NSEvent) -> Bool {
-            let byLetter: [String: Selector] = [
-                "a": #selector(NSText.selectAll(_:)), "c": #selector(NSText.copy(_:)),
-                "v": #selector(NSText.paste(_:)), "x": #selector(NSText.cut(_:)),
-            ]
-            let byKey: [UInt16: String] = [0: "a", 8: "c", 9: "v", 7: "x"]
-            let typed = event.charactersIgnoringModifiers?.lowercased() ?? ""
-            let letter = typed.allSatisfy(\.isASCII) ? typed : byKey[event.keyCode] ?? ""
-            if event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command, let action = byLetter[letter],
-                NSApp.sendAction(action, to: nil, from: self)
-            {
-                return true
-            }
-            return super.performKeyEquivalent(with: event)
+    // A text field takes ⌘A, ⌘C, ⌘V, ⌘X and ⌘Z from the Edit menu, and TheeJ has no menus in the menu bar, so its windows match those
+    // keys themselves. By the typed letter, or on a layout that types no Latin letter, by the key where they sit, as the menus do.
+    // step is what ⌘Z and ⇧⌘Z do while no text is being edited.
+    func editingKey(_ event: NSEvent, step: ((_ forth: Bool) -> Void)? = nil) -> Bool {
+        let byLetter: [String: Selector] = [
+            "a": #selector(NSText.selectAll(_:)), "c": #selector(NSText.copy(_:)),
+            "v": #selector(NSText.paste(_:)), "x": #selector(NSText.cut(_:)),
+        ]
+        let byKey: [UInt16: String] = [0: "a", 8: "c", 9: "v", 7: "x", 6: "z"]
+        let typed = event.charactersIgnoringModifiers?.lowercased() ?? ""
+        let letter = typed.allSatisfy(\.isASCII) ? typed : byKey[event.keyCode] ?? ""
+        let keys = event.modifierFlags.intersection([.command, .shift, .option, .control])
+        if letter == "z", keys == .command || keys == [.command, .shift] {
+            let forth = keys != .command
+            if NSApp.keyWindow?.firstResponder is NSText { return NSApp.sendAction(Selector((forth ? "redo:" : "undo:")), to: nil, from: nil) }
+            step?(forth)
+            return step != nil
         }
+        guard keys == .command, let action = byLetter[letter] else { return false }
+        return NSApp.sendAction(action, to: nil, from: nil)
+    }
+
+    final class EditingWindow: NSWindow {
+        var step: ((_ forth: Bool) -> Void)?
+        override func performKeyEquivalent(with event: NSEvent) -> Bool { editingKey(event, step: step) || super.performKeyEquivalent(with: event) }
     }
 
     // macOS 27 hides menu item images unless an item asks to show its own (preferredImageVisibility = .visible, 1).
@@ -33,71 +39,14 @@
         }
     }
 
-    final class MenuBar: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDelegate, NSTextFieldDelegate {
+    final class MenuBar: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         let menu = NSMenu()  // a right click's, lent to the item only while it opens
         // An update check or install is running. About's Check for updates… goes off with it, and stays off
         // while an installed update waits for Reopen.
-        var checking = false {
-            didSet { checkButton?.isEnabled = !checking && UpdateProgress.underway == nil }
-        }
-        weak var checkButton: NSButton?
-        var settingsWindow: NSWindow?
-        var tabs: [NSToolbarItem.Identifier: NSView] = [:]  // Settings' pages, kept while another is shown
-        var draft = Setup() {
-            didSet { dimApply() }
-        }
-        var applyButtons: [NSButton] = []
-        let boardRows = NSStackView()
-        let showName = NSSwitch()
-        let showIcon = NSSwitch()  // on while the icon shows: setup.hideIcon the other way round
-        let launchAtLogin = NSSwitch()
-        let showNameLabel = NSTextField(labelWithString: "")  // these three are dimmed with the icon hidden
-        let showProfiles = NSSwitch()
-        let profileListLabel = NSTextField(labelWithString: "")
-        let iconPicker = NSPopUpButton()
-        let iconLabel = NSTextField(labelWithString: "")
-        let languagePicker = NSPopUpButton()
-        let m1ddcStatus = NSTextField(labelWithString: "")
-        let m1ddcButton = NSButton(title: "", target: nil, action: nil)
-        var m1ddcSupport = NSStackView()
-        var m1ddcInstallStarted = false  // the button checks again instead of installing
-        var m1ddcBroken = false  // installed, but it fails
-        let boardsPage = NSStackView()  // the Boards tab, built again on each change
-        var shownBoard: String?  // the board the Boards tab shows
-        var picked: [String: Int] = [:]  // each board's picked control in Draw
-        var arranging: Set<String> = []  // the boards whose Draw shows the arrows that move a control
-        var importNote: (board: String, text: String)?  // what the last Import left out, or why it or Export failed
-        var boardSetup: (total: Int, done: Int)?  // while the boards counted on General are added one by one
-        weak var drawing: BoardDrawing?
-        weak var inspectorClear: NSButton?
-        var scrollers: [String: NSScrollView] = [:]  // the Boards tab's lists that scroll, kept where they were as it is built again
-        var listRows: [Int: NSView] = [:]  // List's rows by control, which light up as they move
-        var listArrows: [Int: NSButton] = [:]  // what opens each row's list of what its control can do
-        var picksPopover: NSPopover?  // that list, while it is open
-        weak var pickRows: NSStackView?  // the rows of the list shown, in Draw or in the popover
-        weak var pickField: NSSearchField?
-        var pickSearch = (of: "", query: "")  // what is typed in it, and the control it was typed for
-        var jobMenu: (jobs: [Target], apps: Bool) = ([], false)  // the shown board's job choices, as last built
-        var recorder: Any?  // the key monitor while a shortcut is being recorded
-        weak var recordingField: ShortcutField?
-        var boardsFooter: NSStackView?  // the Boards tab's Close and Apply, kept as the tab is built again
-        var liveValues: [String: [Int]] = [:]  // each board's values as last drawn
-        var recordNext: Int?  // a button whose new Press a shortcut starts recording once its row is built
-        var dialog: Dialog?  // the open sheet, kept alive while it is open
-        var sheet: NSWindow?
-        var calibrationWindow: NSWindow?
-        var wizard: (board: String, run: CalWizard)?
-        var calibrationOffered: Set<String> = []
-        let stepTitle = NSTextField(labelWithString: "")
-        let stepBody = NSTextField(wrappingLabelWithString: "")
-        let stepCount = NSTextField(labelWithString: "")
-        let stepWarning = NSTextField(wrappingLabelWithString: "")
-        let stepNote = NSTextField(wrappingLabelWithString: "")
-        let redoButton = NSButton(title: "", target: nil, action: nil)
-        let skipButton = NSButton(title: "", target: nil, action: nil)
-        let nextButton = NSButton(title: "", target: nil, action: nil)
-        let cancelButton = NSButton(title: "", target: nil, action: #selector(NSWindow.performClose(_:)))
+        var checking = false { didSet { desk?.needsRefresh() } }
+        var desk: Desk?  // the window, while it is open
+        private var calibrationOffered: Set<String> = []
 
         override init() {
             super.init()
@@ -252,61 +201,26 @@
         // A board connected or went away.
         func statusChanged(_ id: String) {
             refresh()
-            if settingsWindow?.isVisible == true { reloadDraft() }
-            if wizard?.board == id { showStep() }
+            desk?.needsRefresh()
         }
 
-        func makeWindow(_ title: String, _ content: NSView) -> NSWindow {
-            let window = EditingWindow(
-                contentRect: .zero, styleMask: [.titled, .closable],
-                backing: .buffered, defer: false)
-            window.title = title
-            window.contentView = content
-            window.isReleasedWhenClosed = false
-            fit(window)
-            window.center()
-            return window
+        @objc func openSettings() { show(nil) }
+        @objc func about() { show(.about) }
+
+        private func show(_ page: Page?) {
+            desk = desk ?? Desk()
+            desk?.open(page)
         }
 
-        // Keeps the top edge where it is: setContentSize keeps the bottom one, so the title bar would move.
-        func fit(_ window: NSWindow, animate: Bool = false) {
-            guard let size = window.contentView?.fittingSize else { return }
-            var frame = window.frameRect(forContentRect: NSRect(origin: .zero, size: size))
-            frame.origin = NSPoint(x: window.frame.minX, y: window.frame.maxY - frame.height)
-            window.setFrame(frame, display: true, animate: animate)
-        }
-
-        // A menu bar app is never frontmost on its own, and activation can be refused once the user has
-        // moved to another app (as by the end of a calibration), hence ordering front regardless.
-        func present(_ window: NSWindow) {
-            NSApp.activate()
-            window.makeKeyAndOrderFront(nil)
-            window.orderFrontRegardless()
-        }
-
-        @objc func about() {
+        // Once per launch per board, as it connects with a control not found yet: after Add, or a board from before boards that
+        // was never calibrated. What the user is in the middle of comes first.
+        func calibrateIfNeeded(_ id: String) {
+            guard let board = shared.config().setup.board(id), board.type != .smc, !board.calibrated, desk?.run == nil, desk?.busy != true,
+                calibrationOffered.insert(id).inserted
+            else { return }
             openSettings()
-            showTab(.about)
-        }
-
-        // Only the name is a link. The tooltip holds the URL, so hovering also shows where it goes.
-        func link(_ name: String, _ url: String) -> NSButton {
-            let link = NSButton(title: name, target: self, action: #selector(openLink))
-            link.isBordered = false
-            link.contentTintColor = .linkColor
-            link.toolTip = url
-            return link
-        }
-
-        func credit(_ prefix: String, _ name: String, _ url: String) -> NSStackView {
-            let line = NSStackView(views: [NSTextField(labelWithString: prefix), link(name, url)])
-            line.spacing = 3
-            line.alignment = .firstBaseline
-            return line
-        }
-
-        @objc func openLink(_ sender: NSButton) {
-            if let url = sender.toolTip.flatMap(URL.init(string:)) { NSWorkspace.shared.open(url) }
+            desk?.show(board: id)
+            desk?.calibrate(board.controls.indices.filter { board.controls[$0].input == nil })
         }
 
         @objc func pickProfile(_ sender: NSMenuItem) {
@@ -330,12 +244,6 @@
                 }
                 setup.boards[index].active = next
                 switched.append(setup.boards[index])
-                // Apply makes the profile Settings shows active, so it has to follow or Apply would switch back.
-                if settingsWindow?.isVisible == true, let shown = draft.index(of: board.id),
-                    draft.boards[shown].profiles.indices.contains(next)
-                {
-                    draft.boards[shown].active = next
-                }
             }
             guard let first = switched.first else { return }
             shared.setSetup(setup)
@@ -343,7 +251,7 @@
             refresh()
             let name = setup.boards.count > 1 ? "\(first.name) · \(first.profile.name)" : first.profile.name
             showHUD(hudProfile, on: pointerDisplayID(), 0, text: name, place: (first.active, first.profiles.count))
-            if settingsWindow?.isVisible == true { reloadDraft() }
+            desk?.needsRefresh()
         }
 
         func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -351,7 +259,10 @@
             return false
         }
 
-        func applicationDidChangeScreenParameters(_ notification: Notification) { placeShades() }
+        func applicationDidChangeScreenParameters(_ notification: Notification) {
+            placeShades()
+            desk?.look()
+        }
 
         // Only TheeJ's own zoom, so quitting leaves one from Accessibility Zoom alone. A mixer's lights go off.
         func applicationWillTerminate(_ notification: Notification) {
@@ -371,11 +282,11 @@
                 let pattern = parseLightPattern(change(setup.boards[index].lights))
                 setup.boards[index].lights = pattern
                 changed.append(setup.boards[index])
-                if let shown = draft.index(of: setup.boards[index].id) { draft.boards[shown].lights = pattern }
             }
             guard let first = changed.first else { return }
             shared.setSetup(setup)
             applyLights(setup)
+            desk?.needsRefresh()
             let style = tr("lights.\(first.lights.isEmpty ? "off" : first.lights)")
             let mixers = setup.boards.filter { $0.type == .smc }.count
             showHUD(
@@ -409,33 +320,6 @@
 
         @objc func pickUpdateEvery(_ sender: NSMenuItem) {
             prefs.set(sender.tag, forKey: "updateEvery")
-        }
-
-        // From the popup in Settings.
-        @objc func pickLanguage(_ sender: NSPopUpButton) {
-            let index = sender.indexOfSelectedItem
-            // Once the click is over: Settings is built again, and the popup that sent this with it.
-            DispatchQueue.main.async { [self] in setLanguage(Language.allCases[index]) }
-        }
-
-        // The menu is rebuilt as it opens and the calibration window at each step. Settings is built once,
-        // so it is built again, on the same tab, in the same place and with its unsaved edits.
-        func setLanguage(_ language: Language) {
-            prefs.set(language.rawValue, forKey: "language")
-            refresh()
-            if wizard != nil { showStep() }
-            guard let old = settingsWindow else { return }
-            let tab = old.toolbar?.selectedItemIdentifier ?? .general
-            let corner = NSPoint(x: old.frame.minX, y: old.frame.maxY)
-            let visible = old.isVisible
-            stopRecording()
-            closeSheet()
-            settingsWindow = nil
-            old.orderOut(nil)  // not close(), which would take the app out of the Dock and ⌘Tab for a moment
-            guard visible else { return }
-            showSettings()
-            showTab(tab)
-            settingsWindow?.setFrameTopLeftPoint(corner)
         }
     }
 #endif

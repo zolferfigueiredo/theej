@@ -17,19 +17,13 @@ private let english: Void = UserDefaults.standard.set("en", forKey: "language")
     #expect(percent(0.004) == 0)
 }
 
-// The rank bands must stay distinct as target kinds are added.
 private let every: [Target] =
     [.master, .microphone, .systemSounds, .builtinBrightness, .builtinContrast, .nightShift]
     + (0..<16).flatMap { [.brightness($0), .contrast($0)] }
     + [.builtinKeyboard, .externalKeyboard, .zoom, .focusedApp, .otherApps, .app("com.apple.Music")]
 
-@Test func everyTargetHasItsOwnRank() {
-    #expect(Set(every.map(rank)).count == every.count)
-}
-
-// Two jobs in one section must not read the same, and every rank band needs a header.
-@Test func shortTitlesAreDistinctWithinASection() {
-    #expect(Set(every.map { section($0) + shortTitle($0) }).count == every.count)
+@Test func noTwoJobsReadTheSame() {
+    #expect(Set(every.map { title($0) }).count == every.count)
 }
 
 @Test func targetsSurviveSaving() throws {
@@ -167,7 +161,7 @@ func profilesAreToldApartByTheirLetters(names: [String], letters: [String]) {
     #expect([0, 25, 26, 51, 52].map(letter) == ["A", "Z", "A2", "Z2", "A3"])
 }
 
-// A control past the end of a profile's jobs has none, so padding the jobs leaves Apply off.
+// A control past the end of a profile's jobs has none, so padding the jobs leaves nothing to undo.
 @Test func emptyJobsAtTheEndChangeNothing() {
     #expect(Profile(name: "a", jobs: [[.master], []]) == Profile(name: "a", jobs: [[.master]]))
     #expect(Profile(name: "a", jobs: [[], [.master]]) != Profile(name: "a", jobs: [[.master]]))

@@ -73,7 +73,7 @@ private func fileJob(_ job: Target) -> FileJob? {
     }
 }
 
-// activeDisplays() lists 16 screens at most, and rank() needs a screen below 99 to stay in its section.
+// activeDisplays() lists 16 screens at most.
 private func screen(_ index: Int?) -> Int? { index.flatMap { (0..<16).contains($0) ? $0 : nil } }
 
 private func target(_ job: FileJob) -> Target? {

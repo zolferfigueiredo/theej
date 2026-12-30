@@ -68,6 +68,16 @@ func defaults(_ name: String) -> UserDefaults {
     }
 }
 
+@Test func aBoardSaysHowItIsDoing() {
+    var board = Board.make(id: "d1", name: "Desk", type: .diy, knobs: 1, profileName: "Default")
+    #expect(BoardStatus(connected: true, port: "p").link(board, set: true) == .connected)
+    #expect(BoardStatus(busy: true, port: "p").link(board, set: true) == .busy)
+    #expect(BoardStatus(port: "p").link(board, set: false) == .failed)
+    #expect(BoardStatus().link(board, set: true) == .unplugged && BoardStatus().link(board, set: false) == .searching)
+    board.enabled = false
+    #expect(BoardStatus(connected: true, port: "p").link(board, set: true) == .off)
+}
+
 @Test func normalizeScalesEachControlToItsTravel() {
     var board = Board(id: "d1", name: "Desk", type: .diy)
     board.controls = [

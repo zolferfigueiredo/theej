@@ -30,15 +30,19 @@ private func placeholders(_ text: String) -> Set<String> {
     }
 }
 
-// A knob's popup lists its jobs under section headers by their short names, which must still tell them apart.
+// A control's jobs are told apart by their names alone.
 @Test func jobNamesStayApartInEveryLanguage() {
     for language in Language.allCases {
-        let short = ["short.builtin_display", "short.screen", "short.warmth", "short.builtin", "short.external"]
-        let names =
-            short.map { tr($0, ["n": 1], in: language) }
-            + ["job.master", "job.microphone", "job.system_sounds"].map { tr($0, in: language) }
+        let names = Strings.en.keys.filter { $0.hasPrefix("job.") && !["job.empty", "job.nothing"].contains($0) }.map { tr($0, ["n": 1], in: language) }
         #expect(Set(names).count == names.count, "\(language.rawValue): \(names)")
     }
+}
+
+@Test func aNumberTakesItsLanguagesForm() {
+    let words = { (n: Int, language: Language) in plural("notice.calibrate", n, in: language) }
+    #expect(words(1, .en) != words(2, .en).replacingOccurrences(of: "2", with: "1"))
+    #expect(words(2, .pl) != words(5, .pl).replacingOccurrences(of: "5", with: "2") && words(22, .pl) == words(2, .pl).replacingOccurrences(of: "2", with: "22"))
+    #expect(words(21, .ru) == words(1, .ru).replacingOccurrences(of: "1", with: "21") && words(11, .uk) == words(5, .uk).replacingOccurrences(of: "5", with: "11"))
 }
 
 @Test func everyLanguageHasANameAndAFlag() {

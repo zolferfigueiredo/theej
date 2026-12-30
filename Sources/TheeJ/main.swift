@@ -48,10 +48,9 @@
         exit(0)
     }
 
-    app.setActivationPolicy(.accessory)  // menu bar only; a regular app only while Settings is open
+    app.setActivationPolicy(.accessory)  // menu bar only; a regular app only while its window is open
     // Before anything else opens and before the setup loads, which names a new install's first profile.
-    // Its buttons hold it weakly, so it is kept alive until Continue.
-    if prefs.string(forKey: "language") == nil { withExtendedLifetime(LanguagePrompt()) { $0.run() } }
+    if prefs.string(forKey: "language") == nil { askLanguage() }
 
     let saved = shared.config().setup
     for board in saved.boards {

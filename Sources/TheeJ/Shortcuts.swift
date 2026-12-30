@@ -25,6 +25,7 @@
 
     // nil while a shortcut is being recorded, so pressing one records it instead of switching.
     func registerHotKeys(_ setup: Setup?) {
+        guard !pretending else { return }
         hotKeys.forEach { UnregisterEventHotKey($0) }
         let bindings = setup.map { hotKeyBindings($0.boards) } ?? []
         hotKeyTargets = bindings.map(\.targets)

@@ -3,6 +3,8 @@ import Foundation
 let args = Array(CommandLine.arguments.dropFirst())
 // A port given at launch, as install.sh can put in the login item, is the first DIY board's.
 let portOverride = args.first { $0.hasPrefix("/dev/") }
+// Drawing pictures of made-up boards: no port, mixer, shortcut or sound is touched and nothing is saved.
+let pretending = args.contains("--screenshots")
 
 let baudRates = [9600, 19200, 38400, 57600, 115200]
 
