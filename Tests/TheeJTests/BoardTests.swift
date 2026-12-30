@@ -6,7 +6,7 @@ import Testing
 private let english: Void = UserDefaults.standard.set("en", forKey: "language")
 
 // A defaults domain of its own, empty, so a test never reads or writes this Mac's TheeJ settings.
-private func defaults(_ name: String) -> UserDefaults {
+func defaults(_ name: String) -> UserDefaults {
     let suite = "com.zolfer.theej.tests.\(name)"
     UserDefaults().removePersistentDomain(forName: suite)
     return UserDefaults(suiteName: suite)!
@@ -39,6 +39,43 @@ private func defaults(_ name: String) -> UserDefaults {
             == ["Fader 1", "Knob 1", "M1", "S1", "R1", "Square 1", "Play", "Next bank"])
     let desk = Board.make(id: "d2", name: "Desk", type: .diy, knobs: 1, faders: 1, buttons: 1, profileName: "Default")
     #expect((0..<3).map(desk.controlName) == ["Knob A", "Fader B", "Button C"])
+}
+
+@Test func jobsMoveAlongTheControlsOfTheirKind() {
+    var board = Board.make(id: "d1", name: "Desk", type: .diy, knobs: 3, faders: 2, buttons: 1, profileName: "Default")
+    board.profiles.append(board.newProfile("Other"))
+    board.profiles[0].jobs = [[.master], [.microphone, .zoom], [], [.nightShift], [.otherApps]]
+    let before = board
+    board.moveJobs(from: 0, to: 2)
+    #expect((0..<5).map(board.profile.jobs) == [[.microphone, .zoom], [], [.master], [.nightShift], [.otherApps]])
+    #expect(board.controls == before.controls && board.profiles[1] == before.profiles[1])
+    board.moveJobs(from: 2, to: 0)
+    #expect(board == before)
+    board.moveJobs(from: 0, to: 3)  // a fader
+    board.moveJobs(from: 5, to: 0)  // a button
+    #expect(board == before)
+}
+
+@Test func aControlIsDrawnWhereItIsDropped() {
+    var board = Board.make(id: "d1", name: "Desk", type: .diy, knobs: 3, buttons: 2, profileName: "Default")
+    #expect(board.rows == [[0, 1, 2], [3, 4]])
+    let drops: [(control: Int, row: Int, place: Int, rows: [[Int]])] = [
+        (0, 0, 2, [[1, 2, 0], [3, 4]]), (1, 1, 1, [[2, 0], [3, 1, 4]]), (4, -1, 0, [[4], [2, 0], [3, 1]]), (4, 3, 0, [[2, 0], [3, 1], [4]]),
+    ]
+    for drop in drops {
+        board.place(drop.control, row: drop.row, at: drop.place)
+        #expect(board.rows == drop.rows)
+    }
+}
+
+@Test func aBoardSaysHowItIsDoing() {
+    var board = Board.make(id: "d1", name: "Desk", type: .diy, knobs: 1, profileName: "Default")
+    #expect(BoardStatus(connected: true, port: "p").link(board, set: true) == .connected)
+    #expect(BoardStatus(busy: true, port: "p").link(board, set: true) == .busy)
+    #expect(BoardStatus(port: "p").link(board, set: false) == .failed)
+    #expect(BoardStatus().link(board, set: true) == .unplugged && BoardStatus().link(board, set: false) == .searching)
+    board.enabled = false
+    #expect(BoardStatus(connected: true, port: "p").link(board, set: true) == .off)
 }
 
 @Test func normalizeScalesEachControlToItsTravel() {
@@ -75,6 +112,21 @@ private func defaults(_ name: String) -> UserDefaults {
     let back = try JSONDecoder().decode([Board].self, from: once)
     #expect(back == [desk, smc])
     #expect(try encoder.encode(back) == once)
+}
+
+// As 3.1.3 saved it. Whoever goes back from a later version finds the boards as they are.
+@Test func boardsKeepTheFormOlderVersionsRead() {
+    let saved =
+        #"[{"baudRate":115200,"controls":[{"input":3,"kind":"knob","max":1000,"min":12,"reverse":true},{"kind":"fader","max":1023,"min":0,"#
+        + #""reverse":false},{"input":5,"kind":"button","max":1023,"min":0,"reverse":false}],"enabled":false,"id":"d2","layout":[[1,0],[2]],"#
+        + #""name":"Desk","nextProfile":{"key":"n","keyCode":124,"modifiers":786432},"port":"\/dev\/cu.usbserial-10","profile":1,"#
+        + #""profiles":[{"buttons":{"2":["media.playpause","settings"]},"jobs":[[{"master":{}},{"app":{"_0":"com.apple.Music"}}],"#
+        + #"[{"brightness":{"_0":0}}],[]],"name":"Default","shortcut":{"key":"1","keyCode":18,"modifiers":786432}},{"buttons":{},"jobs":[[],"#
+        + #"[],[]],"name":"Meeting"}],"speed":"fast","type":"diy","view":"list"}]"#
+    let mac = defaults("format")
+    mac.set(saved, forKey: "boards")
+    Setup.load(from: mac).save(to: mac)
+    #expect(mac.string(forKey: "boards") == saved)
 }
 
 // One bad value is dropped on its own, never the board or the profile it is in. Only a board of a type

@@ -20,13 +20,15 @@ if gh release view "v$VERSION" -R zolferfigueiredo/theej >/dev/null 2>&1; then
   echo "v$VERSION is already released."
   exit 0
 fi
-# A version with a "-", 2.7.0-dac-beta.1, is a beta: a pre-release, which GitHub never calls latest, so neither the
-# apps' update check nor the website or the cask offer it. A beta branch publishes betas only.
+# A version with a "-", 4.0.0-beta.1, is a beta: a pre-release, which GitHub never calls latest, so neither the
+# website nor the cask offer it, and the app's update check only does once a beta has run on that Mac. dev
+# publishes betas only.
 PRERELEASE=()
 case $VERSION in *-*) PRERELEASE=(--prerelease) ;; esac
-case "${GITHUB_REF_NAME:-}" in *-beta)
-  [ ${#PRERELEASE[@]} -gt 0 ] || { echo "$GITHUB_REF_NAME publishes betas only, and $VERSION isn't one."; exit 0; } ;;
-esac
+if [ "${GITHUB_REF_NAME:-}" = dev ] && [ ${#PRERELEASE[@]} -eq 0 ]; then
+  echo "dev publishes betas only, and $VERSION isn't one."
+  exit 0
+fi
 # What changed, one list of lines per language: the app shows it before it updates, and the release shows the English.
 NOTES="release-notes/$VERSION.json"
 [ -f "$NOTES" ] || { echo "$NOTES is missing: what changed in $VERSION, in every language."; exit 1; }

@@ -71,14 +71,15 @@ let interactive = isatty(1) != 0
         guard let board = config.setup.board(id) else { return }
         let state = state(id)
         let calibrating = config.calibrating == id
-        if calibrating { DispatchQueue.main.async { menuBar?.feedWizard(id, raw) } }
+        if calibrating { DispatchQueue.main.async { menuBar?.desk?.feed(id, raw) } }
         let values = board.normalize(raw)
+        state.live = values
         handle(values, of: board, state, calibrating: calibrating)
-        if config.watching == id { showLive(id, values, state) }
+        showLive(id, state)
         guard !calibrating else { return }
         let moved = state.moves.moved(values)
         if config.watching == id, !moved.isEmpty {
-            DispatchQueue.main.async { for control in moved { menuBar?.touched(id, control) } }
+            DispatchQueue.main.async { for control in moved { menuBar?.desk?.touch(id, control) } }
         }
         for button in state.buttons.pressed(raw, board.buttonInputs, at: ProcessInfo.processInfo.systemUptime) {
             press(board, key: button, state)
@@ -93,7 +94,7 @@ let interactive = isatty(1) != 0
             // A pot often stops a count or two short of its rail, which would leave a light on at its
             // dimmest. Snapping also stops a knob resting by an end from flicking onto it as `extreme`.
             let scalar = raw < deadzone ? 0 : raw > 1 - deadzone ? 1 : raw
-            // Tracked, not applied: a control that gains a job (on Apply, or as a calibration ends) waits to be
+            // Tracked, not applied: a control that gains a job (in the window, or as a calibration ends) waits to be
             // moved instead of jumping there.
             guard !calibrating, let jobs = mapping[control] else {
                 state.lastApplied[control] = scalar
@@ -211,15 +212,15 @@ let interactive = isatty(1) != 0
         shared.setLines(board.id, lines)
     }
 
-    // Settings draws the board it shows as it moves, at most 20 times a second, the last values always among them.
-    func showLive(_ id: String, _ values: [Int], _ state: BoardState) {
-        state.live = values
-        guard !state.liveQueued else { return }
+    // The window draws the board it shows as it moves, at most 20 times a second, the last levels always among them. A mixer's lights
+    // change for as long as their pattern runs, so they come at half that.
+    func showLive(_ id: String, _ state: BoardState, after wait: Double = 0.05) {
+        guard shared.config().watching == id, !state.liveQueued else { return }
         state.liveQueued = true
-        engineQueue.asyncAfter(deadline: .now() + 0.05) {
+        engineQueue.asyncAfter(deadline: .now() + wait) {
             state.liveQueued = false
-            let values = state.live
-            DispatchQueue.main.async { menuBar?.showValues(id, values) }
+            let levels = Levels(values: state.live, muted: state.muted, lit: state.lights?.lit ?? [])
+            DispatchQueue.main.async { menuBar?.desk?.show(levels, of: id) }
         }
     }
 
@@ -258,7 +259,7 @@ let interactive = isatty(1) != 0
             if let pressed {
                 state.lights?.hold(pressed, true)
                 if config.calibrating == id {
-                    DispatchQueue.main.async { menuBar?.pressWizard(id, pressed) }
+                    DispatchQueue.main.async { menuBar?.desk?.press(id, pressed) }
                 } else {
                     press(board, key: pressed, state)
                 }
@@ -281,7 +282,7 @@ let interactive = isatty(1) != 0
             }
         }
         if shared.config().watching == board.id {
-            DispatchQueue.main.async { menuBar?.pressed(board.id, key) }
+            if let control = board.control(ofKey: key) { DispatchQueue.main.async { menuBar?.desk?.touch(board.id, control) } }
         }
     }
 
@@ -301,6 +302,7 @@ let interactive = isatty(1) != 0
             state.lights?.mute(key, false)
         }
         publishLines(board, state)
+        showLive(board.id, state)
     }
 
     // Before a board's profile changes: the next profile gives its muted controls other jobs, so they could no
@@ -315,6 +317,7 @@ let interactive = isatty(1) != 0
         }
         state.muted = []
         state.lights?.clearMutes()
+        showLive(board.id, state)
     }
 
     // A DIY board's reader: a thread of its own, since a read blocks. A port or speed change starts a new one.
@@ -367,12 +370,13 @@ let interactive = isatty(1) != 0
                 }
                 // O_NONBLOCK to skip the DTR carrier wait, then back to blocking for the read loop.
                 let fd = open(path, O_RDWR | O_NOCTTY | O_NONBLOCK)
-                let busy = fd < 0 && errno == EBUSY
+                let why = fd < 0 ? errno : 0
                 guard fd >= 0, configureSerial(fd, baud: baud), fcntl(fd, F_SETFL, 0) == 0 else {
                     if fd >= 0 { close(fd) }
                     shared.release(path, for: id)
                     log("Could not open \(path)", for: name)
-                    status(BoardStatus(busy: busy, port: path))
+                    // A set port that is not there is a board that is not plugged in.
+                    status(why == ENOENT ? BoardStatus() : BoardStatus(busy: why == EBUSY, port: path))
                     pause(2)
                     continue
                 }
@@ -436,6 +440,7 @@ let interactive = isatty(1) != 0
     // After anything that changes the boards: every DIY board that is on has a reader, started again when its
     // port or speed changed, MIDI boards follow, the shortcuts are registered again, and the apps' taps follow.
     func startBoards() {
+        guard !pretending else { return }
         let setup = shared.config().setup
         var keep: Set<String> = []
         for (index, board) in setup.boards.enumerated() where board.type == .diy {

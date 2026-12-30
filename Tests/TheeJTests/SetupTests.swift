@@ -17,19 +17,13 @@ private let english: Void = UserDefaults.standard.set("en", forKey: "language")
     #expect(percent(0.004) == 0)
 }
 
-// The rank bands must stay distinct as target kinds are added.
 private let every: [Target] =
     [.master, .microphone, .systemSounds, .builtinBrightness, .builtinContrast, .nightShift]
     + (0..<16).flatMap { [.brightness($0), .contrast($0)] }
     + [.builtinKeyboard, .externalKeyboard, .zoom, .focusedApp, .otherApps, .app("com.apple.Music")]
 
-@Test func everyTargetHasItsOwnRank() {
-    #expect(Set(every.map(rank)).count == every.count)
-}
-
-// Two jobs in one section must not read the same, and every rank band needs a header.
-@Test func shortTitlesAreDistinctWithinASection() {
-    #expect(Set(every.map { section($0) + shortTitle($0) }).count == every.count)
+@Test func noTwoJobsReadTheSame() {
+    #expect(Set(every.map { title($0) }).count == every.count)
 }
 
 @Test func targetsSurviveSaving() throws {
@@ -98,6 +92,45 @@ private let every: [Target] =
     #expect(clipped(String(repeating: "a", count: 30), to: 20).count == 20)
 }
 
+@Test(arguments: [
+    (["Default", "Recording", "Streaming"], ["D", "R", "S"]),
+    (["Default", "Meeting", "Movie night"], ["D", "Me", "Mo"]),
+    (["Profile 1", "Profile 2", "Profile 12"], ["P1", "P2", "P12"]),
+    (["Live", "Live set", "live"], ["L", "Ls", "L"]),
+    (["デフォルト", "録音"], ["デ", "録"]),
+    (["Same", "Same", ""], ["S", "S", ""]),
+])
+func profilesAreToldApartByTheirLetters(names: [String], letters: [String]) {
+    #expect(initials(names) == letters)
+}
+
+// A step back takes back what the step changed, and nothing that has moved on by itself since.
+@Test func undoKeepsWhatMovedOnByItself() {
+    var before = Setup()
+    before.boards = [
+        Board.make(id: "d1", name: "Desk", type: .diy, knobs: 1, profileName: "A"), Board.make(id: "d2", name: "Mixer", type: .smc, profileName: "A"),
+    ]
+    before.boards[0].profiles.append(before.boards[0].newProfile("B"))
+    var after = before
+    after.boards[0].name = "Studio"
+    var now = after
+    (now.boards[0].active, now.boards[1].lights) = (1, "wave")  // with the boards' own buttons
+    let back = before.keeping(now, since: after)
+    #expect(back.boards[0].name == "Desk" && back.boards[0].active == 1 && back.boards[1].lights == "wave")
+
+    var changed = before
+    (changed.boards[0].active, changed.boards[1].lights) = (1, "eq")
+    #expect(before.keeping(changed, since: changed) == before)
+
+    // An id is never given out again, and a board taken away comes back as it was.
+    var added = before
+    added.added = 3
+    #expect(before.keeping(added, since: added).added == 3)
+    var removed = before
+    removed.boards.removeFirst()
+    #expect(before.keeping(removed, since: removed) == before)
+}
+
 // Next from the last profile is the first, and previous from the first is the last.
 @Test func steppingThroughProfilesWrapsRound() {
     var board = Board.make(id: "d1", name: "Desk", type: .diy, knobs: 1, profileName: "A")
@@ -128,7 +161,7 @@ private let every: [Target] =
     #expect([0, 25, 26, 51, 52].map(letter) == ["A", "Z", "A2", "Z2", "A3"])
 }
 
-// A control past the end of a profile's jobs has none, so padding the jobs leaves Apply off.
+// A control past the end of a profile's jobs has none, so padding the jobs leaves nothing to undo.
 @Test func emptyJobsAtTheEndChangeNothing() {
     #expect(Profile(name: "a", jobs: [[.master], []]) == Profile(name: "a", jobs: [[.master]]))
     #expect(Profile(name: "a", jobs: [[], [.master]]) != Profile(name: "a", jobs: [[.master]]))

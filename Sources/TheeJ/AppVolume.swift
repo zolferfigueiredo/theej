@@ -46,7 +46,7 @@
         return AudioObjectGetPropertyData(object, &address, 0, nil, &size, &value) == noErr ? value : nil
     }
 
-    private func readString(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector) -> String? {
+    func readString(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector) -> String? {
         let value: Unmanaged<CFString>? = read(object, selector, nil) ?? nil
         return value?.takeRetainedValue() as String?
     }
@@ -422,7 +422,7 @@
     // waits for appQueue, which can be busy making a tap.
     func appLevel(_ app: String) -> Float32 { appLevels[app] ?? 1 }
 
-    // At launch, on Apply and on a profile switch: an app no profile gives a knob any more goes back to its own
+    // At launch, after a change and on a profile switch: an app no profile gives a knob any more goes back to its own
     // volume, as do the other apps once no profile has Other apps, and the apps Focused app turned once no
     // profile has Focused app. An app the profile in use gives a knob is tapped from now, before its knob moves.
     func keepAppVolumes(for setup: Setup) {

@@ -4,12 +4,6 @@
     // Shared between the boards' readers and the menu bar on the main thread.
     var menuBar: MenuBar?
 
-    struct BoardStatus: Equatable {
-        var connected = false
-        var busy = false  // its port is open in another app
-        var port: String?
-    }
-
     final class Shared {
         private let lock = NSLock()
         private var statuses: [String: BoardStatus] = [:]
@@ -18,7 +12,7 @@
         private var reconnects: Set<String> = []
         private var setup = Setup.load()
         private var calibrating: String?
-        private var watching: String?  // the board Settings shows, which is sent its values as they change
+        private var watching: String?  // the board the window shows, which is sent its levels as they change
         private var claimed: [String: String] = [:]  // a serial port's path, to the board reading it
         private var generations: [String: Int] = [:]  // the reader each board's status comes from
 
@@ -37,10 +31,9 @@
             return lines[id] ?? []
         }
 
-        // save false keeps it in memory only, as the screenshots need.
-        func setSetup(_ value: Setup, save: Bool = true) {
+        func setSetup(_ value: Setup) {
             lock.lock(); setup = value; lock.unlock()
-            if save { value.save() }
+            if !pretending { value.save() }
         }
 
         func setCalibrating(_ id: String?) {

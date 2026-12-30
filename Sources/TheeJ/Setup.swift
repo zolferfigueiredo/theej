@@ -38,8 +38,8 @@ struct Profile: Codable, Equatable {
 
     func jobs(of control: Int) -> [Target] { control < jobs.count ? jobs[control] : [] }
 
-    // Controls past the end have no jobs, so a profile padded with empty ones is the same profile. Apply
-    // in Settings stays off after a job is ticked and unticked.
+    // Controls past the end have no jobs, so a profile padded with empty ones is the same profile, and
+    // a job ticked and unticked leaves nothing to undo.
     static func == (a: Profile, b: Profile) -> Bool {
         a.name == b.name && a.shortcut == b.shortcut && a.buttons == b.buttons
             && (0..<max(a.jobs.count, b.jobs.count)).allSatisfy { a.jobs(of: $0) == b.jobs(of: $0) }
@@ -248,29 +248,17 @@ func legacyBoard(_ defaults: UserDefaults) -> Board? {
     return board
 }
 
-// The order of the jobs in a knob's list in Settings. Each hundred is a section there, under the
-// header section() gives it. Screens count left to right within theirs, and activeDisplays() stops
-// at 16, so they cannot reach the next section.
-func rank(_ target: Target) -> Int {
-    switch target {
-    case .master: return 0
-    case .microphone: return 1
-    case .systemSounds: return 2
-    case .builtinBrightness: return 100
-    case .brightness(let ordinal): return 101 + ordinal
-    case .builtinContrast: return 200
-    case .contrast(let ordinal): return 201 + ordinal
-    case .nightShift: return 300
-    case .builtinKeyboard: return 400
-    case .externalKeyboard: return 401
-    case .zoom: return 500
-    case .focusedApp: return 600
-    case .otherApps: return 601
-    case .app: return 602  // all the same: Settings lists them by name
+extension Target {
+    // Set by capturing an app's sound, which macOS has to allow.
+    var capturesSound: Bool {
+        switch self {
+        case .app, .focusedApp, .otherApps: true
+        default: false
+        }
     }
 }
 
-// A knob's jobs on one line, for Settings and the startup log.
+// A knob's jobs on one line, for the startup log.
 func title(_ jobs: [Target]) -> String {
     jobs.isEmpty ? title(nil) : jobs.map { title($0) }.joined(separator: ", ")
 }
@@ -295,26 +283,6 @@ func title(_ target: Target?) -> String {
     }
 }
 
-// The key of its section's name, which is also what the section is folded by.
-func sectionID(_ target: Target) -> String {
-    "section." + ["volume", "brightness", "contrast", "night_shift", "keyboard", "zoom", "apps"][rank(target) / 100]
-}
-
-func section(_ target: Target) -> String { tr(sectionID(target)) }
-
-// A job's name under its section's header, which says the rest of title().
-func shortTitle(_ target: Target) -> String {
-    switch target {
-    case .master, .microphone, .systemSounds, .zoom, .focusedApp, .otherApps: return title(target)
-    case .builtinBrightness, .builtinContrast: return tr("short.builtin_display")
-    case .brightness(let ordinal), .contrast(let ordinal): return tr("short.screen", ["n": ordinal + 1])
-    case .nightShift: return tr("short.warmth")
-    case .builtinKeyboard: return tr("short.builtin")
-    case .externalKeyboard: return tr("short.external")
-    case .app: return title(target)
-    }
-}
-
 // A profile name cut to fit where a long one would push other things out: the menu bar, a menu, a popup.
 func clipped(_ name: String, to limit: Int) -> String {
     name.count > limit ? name.prefix(limit - 1).trimmingCharacters(in: .whitespaces) + "…" : name
@@ -323,4 +291,36 @@ func clipped(_ name: String, to limit: Int) -> String {
 // A to Z, then A2 to Z2, A3 and on.
 func letter(_ index: Int) -> String {
     String(Character(UnicodeScalar(UInt8(65 + index % 26)))) + (index < 26 ? "" : String(index / 26 + 1))
+}
+
+// One letter for each profile. Where two share it, the first letter they differ in follows: Meeting and Movie night are
+// Me and Mo, Profile 2 and Profile 12 are P2 and P12, as a number counts as one letter.
+func initials(_ names: [String]) -> [String] {
+    let all = names.map { name in
+        name.filter { !$0.isWhitespace }.reduce(into: [String]()) { letters, c in
+            if c.isNumber, letters.last?.last?.isNumber == true { letters[letters.count - 1].append(c) } else { letters.append(String(c)) }
+        }
+    }
+    return all.map { name in
+        guard let first = name.first?.uppercased() else { return "" }
+        let same = all.filter { $0 != name && $0.first?.uppercased() == first }
+        let shared = same.map { zip($0, name).prefix { $0.0.lowercased() == $0.1.lowercased() }.count }.max()
+        guard let shared, name.indices.contains(shared) else { return first }
+        return first + name[shared]
+    }
+}
+
+extension Setup {
+    // This side of an undo step, keeping what has moved on by itself since the other side: the profile in use, and a pattern
+    // picked with the board's own buttons.
+    func keeping(_ now: Setup, since other: Setup) -> Setup {
+        var back = self
+        back.added = Swift.max(added, now.added)
+        for i in back.boards.indices {
+            guard let current = now.board(back.boards[i].id), let was = other.board(back.boards[i].id) else { continue }
+            if back.boards[i].active == was.active, back.boards[i].profiles.count == current.profiles.count { back.boards[i].active = current.active }
+            if back.boards[i].lights == was.lights { back.boards[i].lights = current.lights }
+        }
+        return back
+    }
 }

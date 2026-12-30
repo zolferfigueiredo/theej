@@ -64,3 +64,19 @@ func tr(_ key: String, _ values: [String: Any] = [:], in language: Language = .c
     for (name, value) in values { text = text.replacingOccurrences(of: "{\(name)}", with: "\(value)") }
     return text
 }
+
+/// tr for a string that says how many: its form for {n} in that language, .one, .few, .many or .other.
+func plural(_ key: String, _ n: Int, in language: Language = .current) -> String {
+    let one = n % 10 == 1 && n % 100 != 11
+    let few = (2...4).contains(n % 10) && !(12...14).contains(n % 100)
+    let form =
+        switch language {
+        case .zh, .ja, .ko: "other"
+        case .fr: n < 2 ? "one" : "other"
+        case .pl: n == 1 ? "one" : few ? "few" : "many"
+        case .ru, .uk: one ? "one" : few ? "few" : "many"
+        default: n == 1 ? "one" : "other"
+        }
+    let table = Strings.all[language] ?? Strings.en
+    return tr(table["\(key).\(form)"] == nil ? "\(key).other" : "\(key).\(form)", ["n": n], in: language)
+}

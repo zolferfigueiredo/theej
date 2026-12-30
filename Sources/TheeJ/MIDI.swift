@@ -96,6 +96,7 @@
             }
             guard status == noErr, MIDIPortConnectSource(port, source.ref, nil) == noErr else {
                 log("Could not open \(source.name)", for: board.name)
+                shared.setStatus(id, BoardStatus(port: source.name))
                 return
             }
             inputs[id] = (port, source.ref)
@@ -104,6 +105,7 @@
             engineQueue.async {
                 let state = BoardState()
                 state.lights = destination.map { destination in Lights { midiSend(destination, $0) } }
+                state.lights?.changed = { [weak state] in if let state { showLive(id, state, after: 0.1) } }
                 state.lights?.connect(pattern: pattern)
                 boardStates[id] = state
             }
@@ -138,6 +140,8 @@
     // dozen at once. The LED over a fader blinks while its knob turns. Engine queue only.
     final class Lights {
         private let send: (UInt32) -> Void
+        var changed: () -> Void = {}
+        var lit: Set<Int> { Set(sent.filter(\.value).keys) }
         private var daw = true  // the mode the mixer is in, which a light is sent in
         private var guardian = LightGuard()
         private var lastSent = -Double.infinity  // seconds of uptime
@@ -269,6 +273,7 @@
 
         private func flush() {
             var budget = 4
+            defer { if budget < 4 { changed() } }
             for (id, on) in want.sorted(by: { $0.key < $1.key }) where sent[id] != on {
                 guard budget > 0 else {
                     if !flushQueued {

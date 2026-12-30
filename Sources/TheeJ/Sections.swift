@@ -1,10 +1,7 @@
 import Foundation
 
-let foldedSections = "foldedSections"  // the ids of the folded ones, in the defaults
-
-// A section of the list of what a control can do. id is what a folded one is saved by.
+// A section of the library of what a control can do.
 struct PickSection<Item> {
-    let id: String
     let title: String
     var items: [(title: String, item: Item)]
 }
@@ -22,6 +19,6 @@ func found<Item>(_ sections: [PickSection<Item>], _ query: String) -> [PickSecti
             let text = plain("\(section.title) \(item.title)")
             return words.allSatisfy { text.contains($0) }
         }
-        return items.isEmpty ? nil : PickSection(id: section.id, title: section.title, items: items)
+        return items.isEmpty ? nil : PickSection(title: section.title, items: items)
     }
 }
