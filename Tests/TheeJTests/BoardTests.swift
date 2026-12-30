@@ -6,7 +6,7 @@ import Testing
 private let english: Void = UserDefaults.standard.set("en", forKey: "language")
 
 // A defaults domain of its own, empty, so a test never reads or writes this Mac's TheeJ settings.
-private func defaults(_ name: String) -> UserDefaults {
+func defaults(_ name: String) -> UserDefaults {
     let suite = "com.zolfer.theej.tests.\(name)"
     UserDefaults().removePersistentDomain(forName: suite)
     return UserDefaults(suiteName: suite)!

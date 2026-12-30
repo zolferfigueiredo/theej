@@ -361,13 +361,14 @@
             footer.widthAnchor.constraint(equalToConstant: formWidth).isActive = true
             let betas = NSSwitch()
             betas.controlSize = .mini
-            betas.state = prefs.object(forKey: "checkBetas") as? Bool ?? true ? .on : .off
+            betas.state = checksBetas(prefs) ? .on : .off
             betas.target = self
             betas.action = #selector(toggleBetas)
             let betasRow = NSStackView(views: [NSTextField(labelWithString: tr("check_betas")), betas])
             betasRow.spacing = 8
             var shownViews = [icon, name, madeBy, version]
-            if isBeta(shown) { shownViews.append(betasRow) }  // a release has no betas to look for
+            let ranBeta = prefs.object(forKey: "checkBetas") != nil  // who never ran one is not offered any
+            if ranBeta { shownViews.append(betasRow) }
             let page = NSStackView(
                 views: shownViews + [
                     check, lines[0], website, liked, coffee, lines[1],
@@ -378,8 +379,8 @@
             page.spacing = 4
             page.setCustomSpacing(12, after: icon)
             for view in [name, madeBy] { page.setCustomSpacing(10, after: view) }
-            if isBeta(shown) { page.setCustomSpacing(10, after: version) }
-            page.setCustomSpacing(16, after: isBeta(shown) ? betasRow : version)
+            if ranBeta { page.setCustomSpacing(10, after: version) }
+            page.setCustomSpacing(16, after: ranBeta ? betasRow : version)
             for view in [check, lines[0], coffee, lines[1]] { page.setCustomSpacing(16, after: view) }
             page.setCustomSpacing(10, after: website)
             page.setCustomSpacing(8, after: liked)

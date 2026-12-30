@@ -50,7 +50,7 @@ jobs:
           if [ "$(sums "$main")" = "$(sums .)" ]; then echo "Only the layout or the folders changed."; exit 0; fi
           version() { git show "$1:Info.plist" | sed -n '/CFBundleShortVersionString/{n;s/.*<string>\(.*\)<\/string>.*/\1/p;}'; }
           old=$(version "$base") new=$(version HEAD)
-          # A beta's "-" sorts as "~", which sort -V puts before the release: 2.7.0-dac-beta.2 < 2.7.0.
+          # A beta's "-" sorts as "~", which sort -V puts before the release: 4.0.0-beta.2 < 4.0.0.
           top=$(printf '%s\n%s\n' "$old" "$new" | sed 's/-/~/' | sort -V | tail -n 1 | sed 's/~/-/')
           if [ "$new" = "$old" ] || [ "$top" != "$new" ]; then
             echo "::error file=Info.plist::The app changed, so CFBundleShortVersionString has to go above $old (it is $new)."

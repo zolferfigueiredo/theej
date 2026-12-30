@@ -34,6 +34,23 @@ func newerVersion(remote: String, local: String, expected: Bool) {
     #expect(newestVersion(inReleases: Data(#"{"message": "API rate limit exceeded"}"#.utf8)) == nil)
 }
 
+@Test func betaSwitchStaysInTheRelease() {
+    let mac = defaults("beta")
+    rememberBeta("4.0.0-beta.1", in: mac)
+    #expect(checksBetas(mac))
+    rememberBeta("4.0.0", in: mac)
+    #expect(checksBetas(mac))
+    mac.set(false, forKey: "checkBetas")
+    rememberBeta("4.1.0-beta.1", in: mac)
+    #expect(!checksBetas(mac) && mac.object(forKey: "checkBetas") != nil)  // off, and still there to turn on
+}
+
+@Test func whoNeverRanABetaIsNotOfferedOne() {
+    let mac = defaults("release")
+    rememberBeta("4.0.0", in: mac)
+    #expect(!checksBetas(mac) && mac.object(forKey: "checkBetas") == nil)  // so there is no switch either
+}
+
 @Test func releaseNotesOfTheVersionsAfterThisOne() {
     let json = Data(
         #"""

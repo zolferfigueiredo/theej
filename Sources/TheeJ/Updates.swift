@@ -1,6 +1,7 @@
 import Foundation
 
-/// Past a "-" is a beta of the version before it: 2.7.0-dac-beta.1, then 2.7.0-dac-beta.2, then 2.7.0.
+/// Past a "-" is a beta of the version before it: 4.0.0-beta.1, then 4.0.0-beta.2, then 4.0.0. What follows the "-" is compared
+/// too, so all betas of one version share a name.
 func isNewer(_ remote: String, than local: String) -> Bool {
     let r = remote.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
     let l = local.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
@@ -13,7 +14,7 @@ func isNewer(_ remote: String, than local: String) -> Bool {
     }
 }
 
-/// A version with a "-" is a beta of the version before it: 2.7.0-dac-beta.1, then 2.7.0-dac-beta.2, then 2.7.0.
+/// A version with a "-" is a beta of the version before it.
 func isBeta(_ version: String) -> Bool { version.contains("-") }
 
 /// "1.7.0" gives "1.7.1": the version the test notification offers, so it reads like a real one.
@@ -23,11 +24,20 @@ func nextPatch(_ version: String) -> String {
     return parts.map(String.init).joined(separator: ".")
 }
 
-/// The newest version in GitHub's list of releases, its betas among them: tag v2.7.0-dac-beta.3 is 2.7.0-dac-beta.3.
+/// The newest version in GitHub's list of releases, its betas among them: tag v4.0.0-beta.3 is 4.0.0-beta.3.
 func newestVersion(inReleases data: Data) -> String? {
     guard let list = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return nil }
     return list.compactMap { ($0["tag_name"] as? String).map { String($0.dropFirst()) } }.max { isNewer($1, than: $0) }
 }
+
+/// A beta turns About's "Check for beta releases" on, unless it is already set. Nothing removes the setting, so every version after it,
+/// final ones included, keeps the switch and what it was set to.
+func rememberBeta(_ version: String, in defaults: UserDefaults) {
+    if isBeta(version) && defaults.object(forKey: "checkBetas") == nil { defaults.set(true, forKey: "checkBetas") }
+}
+
+/// Without the setting, so for who never ran a beta, no.
+func checksBetas(_ defaults: UserDefaults) -> Bool { defaults.bool(forKey: "checkBetas") }
 
 /// `every` 0 means never.
 func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
@@ -49,16 +59,11 @@ func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
             ?? releases.appending(path: "download/v\(version)/TheeJ-\(version).dmg")
     }
 
-    /// A beta looks for newer betas too, unless About's "Check for beta releases" is off. A release never does.
-    var checksBetas: Bool {
-        isBeta(appVersion) && (prefs.object(forKey: "checkBetas") as? Bool ?? true)
-    }
-
     /// The version in the newest release's latest.json, and that file for its notes, or nil when it can't be reached. Drafts and
-    /// pre-releases never count as latest, so a beta that looks for betas reads the list of releases instead, to find the next beta
+    /// pre-releases never count as latest, so a TheeJ that looks for betas reads the list of releases instead, to find the next beta
     /// as well as the release after them, then that release's own latest.json, whose notes include the betas'.
     func latestRelease() async -> (version: String, json: Data?)? {
-        if checksBetas && testSite == nil {
+        if checksBetas(prefs) && testSite == nil {
             guard let list = await fetch(URL(string: "https://api.github.com/repos/zolferfigueiredo/theej/releases")!),
                 let version = newestVersion(inReleases: list)
             else { return nil }
