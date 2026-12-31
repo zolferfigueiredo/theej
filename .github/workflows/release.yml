@@ -1,48 +1,24 @@
 name: Release
-# Every push to main whose version isn't released yet becomes a release, and every push to dev whose
-# version is a beta a pre-release. A virtual Mac builds the unsigned app, and the runner on z's own Mac signs,
-# notarizes and publishes it, since the Developer ID key stays in its keychain.
+# Raising the version is the release: a push to main that changes Info.plist becomes one, and on dev a beta becomes a
+# pre-release. No other merge starts this. A virtual Mac builds the unsigned app, and the runner on z's own Mac signs,
+# notarizes and publishes it, since the Developer ID key stays in its keychain. When a release failed, merge the fix and
+# start this by hand on that branch (Run workflow).
 on:
   push:
     branches: [main, dev]
-    # Text, docs, git hooks and helper scripts release nothing. What comes last here is what a release uses.
-    paths: ['**', '!**/*.md', '!docs/**', '!.githooks/**', '!.github/**', '!run.*', '!scripts/**/*.sh', '!scripts/**/*.bat', '!scripts/**/*.ps1', '.github/workflows/release.yml', 'scripts/build.sh', 'scripts/release.sh']
+    paths: [Info.plist]
   workflow_dispatch:
-  pull_request:  # builds only, so a change to the release can be tried before it merges
-    paths: [scripts/release.sh, scripts/build.sh, Icon/make-dmg-background.swift, dmg/layout.DS_Store, .github/workflows/release.yml]
 permissions:
   contents: write
 concurrency:
   group: release-${{ github.ref }}
 jobs:
-  # On Linux, so a merge that releases nothing doesn't wait for one of GitHub's Macs, or fail without one.
-  check:
-    name: Anything to release?
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      release: ${{ steps.version.outputs.release }}
-    steps:
-      - uses: actions/checkout@v7
-      - id: version
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          version=$(sed -n '/CFBundleShortVersionString/{n;s/.*<string>\(.*\)<\/string>.*/\1/p;}' Info.plist)
-          [ -n "$version" ] || { echo "::error file=Info.plist::No version found."; exit 1; }
-          if gh release view "v$version" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "v$version is already released."
-          else
-            echo "release=true" >> "$GITHUB_OUTPUT"
-          fi
   build:
     name: Build the unsigned app
-    needs: check
-    if: needs.check.outputs.release
     # In a throwaway virtual Mac on z's Mac (Deploydz), as in ci.yml: GitHub's Macs can take too long to start. Never
     # the release label here: only the sign job may reach z's keychain. The app label keeps this build off a runner that
     # was started for a check, which goes first.
-    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted", "macOS", "app"]') || 'macos-26' }}
+    runs-on: [self-hosted, macOS, app]
     timeout-minutes: 30
     outputs:
       built: ${{ steps.app.outputs.built }}
@@ -66,7 +42,7 @@ jobs:
   sign:
     name: Sign, notarize and publish
     needs: build
-    if: needs.build.outputs.built && github.event_name != 'pull_request'
+    if: needs.build.outputs.built
     runs-on: [self-hosted, macOS, release]
     timeout-minutes: 60
     steps:
