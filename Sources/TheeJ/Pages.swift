@@ -192,7 +192,7 @@
                 let list = popup(Curve.allCases.map(\.title), Curve.allCases.firstIndex(of: board[keyPath: field]) ?? 0, 176) { [weak self] i in
                     self?.edit { $0[keyPath: field] = Curve.allCases[i] }
                 }
-                curves.append(Row(title: title, note: curves.isEmpty ? tr("curve_note") : "", control: list))
+                curves.append(Row(title: title, control: list))
             }
             curve(.fader, tr("list.faders"), \.faderCurve)
             curve(.knob, tr("knobs"), \.knobCurve)
@@ -215,7 +215,7 @@
                         ]),
                     Group(tr("connection"), link),
                 ],
-                [Group(tr("board.controls"), controls)] + (curves.isEmpty ? [] : [Group(tr("curve"), curves)]) + [
+                [Group(tr("board.controls"), controls)] + (curves.isEmpty ? [] : [Group(tr("curve"), note: tr("curve_note"), curves)]) + [
                     Group(
                         tr("board.switching"),
                         [keys(tr("next_profile"), "next", board.next) { $0.next = $1 }, keys(tr("previous_profile"), "previous", board.previous) { $0.previous = $1 }]),

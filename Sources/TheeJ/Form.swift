@@ -11,14 +11,17 @@
     }
 
     final class Group: Flat {
-        private let title: NSTextField
+        private let title: NSTextField, about: NSTextField
         private let card = Box(UI.panel, radius: UI.r2, border: UI.line)
         private var parts: [(name: NSTextField, note: NSTextField, control: NSView?, below: NSView?)] = []
 
-        init(_ title: String, _ rows: [Row]) {
+        // The note is about every row. One about a single row goes in it.
+        init(_ title: String, note: String = "", _ rows: [Row]) {
             self.title = text(title, UI.title, .semibold)
+            about = text(note, UI.small, .regular, UI.ink2, lines: 4)
             super.init(frame: .zero)
             addSubview(self.title)
+            addSubview(about)
             addSubview(card)
             for row in rows {
                 let name = text(row.title, UI.body, .medium, UI.ink, lines: 2)
@@ -41,7 +44,7 @@
 
         override func take(_ new: Flat) -> Bool {
             guard let new = new as? Group, parts.count == new.parts.count else { return false }
-            return patch(title, with: new.title)
+            return patch(title, with: new.title) && patch(about, with: new.about)
                 && zip(parts, new.parts).allSatisfy { old, new in
                     func same(_ old: NSView?, _ new: NSView?) -> Bool {
                         guard let old, let new else { return old == nil && new == nil }
@@ -55,6 +58,9 @@
         @discardableResult
         func layout(width: CGFloat) -> CGFloat {
             title.set(2, 0, width - 4, 20)
+            let aboutH = about.stringValue.isEmpty ? 0 : about.height(at: width - 4)
+            about.set(2, 23, width - 4, aboutH)
+            let head = aboutH > 0 ? 23 + aboutH + 10 : 30
             var y: CGFloat = 0
             var lines: [CGFloat] = []
             for (i, (name, note, control, below)) in parts.enumerated() {
@@ -75,8 +81,8 @@
                 }
             }
             card.paint = { r in for line in lines { fill(NSRect(x: 16, y: line, width: r.width - 32, height: 1), 0, UI.line) } }
-            card.set(0, 30, width, y)
-            return y + 30
+            card.set(0, head, width, y)
+            return y + head
         }
     }
 
