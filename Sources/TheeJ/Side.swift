@@ -2,14 +2,14 @@
     import AppKit
 
     // The sidebar: the open board's profiles, then the app's own pages. It is wide or thin, never gone, and everything in it
-    // keeps its height at both widths.
+    // keeps its height at both widths. It starts under the window's three buttons, which are wider than it is when thin.
     final class Side: Flat {
         struct Does {
             var profile: (Int) -> Void = { _ in }, edit: (Int) -> Void = { _ in }
             var add = {}, general = {}, about = {}
         }
 
-        static let wide: CGFloat = 232, thin: CGFloat = 68  // thin, it is narrower than the window's three buttons, so it starts under them
+        static let wide: CGFloat = 232, thin: CGFloat = 68
         private let head: NSTextField, list: ProfileList, general: SideRow, about: SideRow
         private var thin: Bool
 
@@ -49,8 +49,8 @@
         override func setFrameSize(_ size: NSSize) {
             super.setFrameSize(size)
             let x: CGFloat = 18, w = size.width - 28
-            head.set(x + 10, 64, w - 20, 15)
-            let top = thin ? Head.height + 10 : 88
+            head.set(x + 10, Head.height + 14, w - 20, 15)
+            let top = Head.height + (thin ? 10 : 38)
             list.set(x, top, w, size.height - 92 - 12 - top)
             general.set(x, size.height - 92, w, 36)
             about.set(x, size.height - 54, w, 36)
@@ -58,8 +58,7 @@
 
         // A panel inset from the window's edge, as macOS 26 and later float a sidebar.
         override func draw(_ dirty: NSRect) {
-            let top = thin ? Head.height : 8
-            let panel = NSRect(x: 8, y: top, width: bounds.width - 8, height: bounds.height - top - 8)
+            let panel = NSRect(x: 8, y: Head.height, width: bounds.width - 8, height: bounds.height - Head.height - 8)
             fill(panel, 18, UI.side)
             edge(panel, 18, UI.line)
         }
