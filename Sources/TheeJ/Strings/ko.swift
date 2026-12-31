@@ -336,6 +336,8 @@ extension Strings {
         "update_now": "지금 업데이트",
         "update_question": "현재 {version}입니다. 지금 업데이트할까요?",
         "updating_to": "TheeJ을(를) {version}(으)로 업데이트 중",
+        "usage_data": "사용 데이터 보내기",
+        "usage_data_note": "무작위 ID, 앱 버전, macOS 버전, 칩 종류로 사용 중인 앱의 수를 셉니다.",
         "version": "버전 {version}",
         "website": "웹사이트",
         "weekly": "매주",

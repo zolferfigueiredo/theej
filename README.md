@@ -235,6 +235,10 @@ small Swift app that speaks the same serial protocol and drives macOS instead.
 - The **built-in display**, **Night Shift**, the **MacBook keyboard** and **screen zoom** go through
   private macOS frameworks, so a future macOS update could break them. A **VIA keyboard's backlight** goes over USB.
 - The HUD is macOS's own, asked for over XPC to `com.apple.OSDUIHelper`.
+- It counts the copies in use: a random ID made for this copy, that it was installed, updated or used that week, TheeJ's version, the macOS version
+  and the chip type go to `stats.zolfer.com`: when it's first opened, when it's updated and otherwise once a week. No name, board, profile or app is
+  sent, your IP address isn't stored with it, and the data is deleted after 2 years. **Send usage data** in General turns it off, which also deletes
+  the ID.
 - **Check for updates…** asks GitHub for the newest release and sends nothing about you, and an update downloads from that release.
   An update installs only if it's signed by the same developer, and only into the copy in
   Applications. While it installs, a window shows each step under a loading bar; **Reopen** then
@@ -294,7 +298,7 @@ Next then calibrates it. The gear holds the board's name, its status with Reconn
 for a DIY board, its baud rate and **Speed**, for an SMC-Mixer its **Button lights**, then the board's
 **Next profile** and **Previous profile** shortcuts, with Remove board and Calibrate. Its Save applies at once. Under the boards,
 **App** holds **Language**, **Launch at login** (the same login item as the menu's, for the copy in
-Applications) and, on Apple silicon, whether m1ddc is installed and working, with a button that installs it, or reinstalls one that fails. **Menu bar** holds **Show icon**, **Show profile name**, **Profile list**, which puts the
+Applications), **Send usage data** (on) and, on Apple silicon, whether m1ddc is installed and working, with a button that installs it, or reinstalls one that fails. **Menu bar** holds **Show icon**, **Show profile name**, **Profile list**, which puts the
 profiles in the menu, and **Icon** (Mixer, Dial or App icon).
 
 **Boards** shows one board at a time, connected or not, with its status beside it when it is not. Its toolbar picks the board and the profile you are
