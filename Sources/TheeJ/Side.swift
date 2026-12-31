@@ -2,24 +2,24 @@
     import AppKit
 
     // The sidebar: the open board's profiles, then the app's own pages. It is wide or thin, never gone, and everything in it
-    // keeps its place and height at both widths.
+    // keeps its height at both widths.
     final class Side: Flat {
         struct Does {
             var profile: (Int) -> Void = { _ in }, edit: (Int) -> Void = { _ in }
             var add = {}, general = {}, about = {}
         }
 
-        static let wide: CGFloat = 232, thin: CGFloat = 90  // thin, the window's three buttons sit in the middle of it
+        static let wide: CGFloat = 232, thin: CGFloat = 68  // thin, it is narrower than the window's three buttons, so it starts under them
         private let head: NSTextField, list: ProfileList, general: SideRow, about: SideRow
         private var thin: Bool
 
         // Without a board there are no profiles.
         init(_ board: Board?, several: Bool, page: Page, thin: Bool, update: Bool, quiet: Bool, _ does: Does = Does()) {
             // They change with the board, so with several boards the list says whose they are.
-            let words = thin || !several ? tr("profiles") : tr("profiles.of", ["name": board?.name ?? ""])
-            head = text(words, UI.small, .semibold, UI.ink2, align: thin ? .center : .left)
+            let words = !several ? tr("profiles") : tr("profiles.of", ["name": board?.name ?? ""])
+            head = text(words, UI.small, .semibold, UI.ink2)
             list = ProfileList(board, thin: thin, open: ![.general, .about].contains(page), does)
-            (head.isHidden, list.isHidden) = (board == nil, board == nil)
+            (head.isHidden, list.isHidden) = (board == nil || thin, board == nil)
             general = SideRow("gearshape", tr("tab.general"), on: page == .general, thin: thin, does.general)
             about = SideRow("info.circle", tr("tab.about"), on: page == .about, thin: thin, badge: update, does.about)
             self.thin = thin
@@ -37,7 +37,6 @@
         override func take(_ new: Flat) -> Bool {
             guard let new = new as? Side else { return false }
             thin = new.thin
-            head.alignment = new.head.alignment
             for (old, new) in [(head, new.head), (list, new.list), (general, new.general), (about, new.about)] as [(NSView, NSView)] {
                 old.alphaValue = new.alphaValue
                 _ = patch(old, with: new)
@@ -50,15 +49,17 @@
         override func setFrameSize(_ size: NSSize) {
             super.setFrameSize(size)
             let x: CGFloat = 18, w = size.width - 28
-            thin ? head.set(8, 64, size.width - 8, 15) : head.set(x + 10, 64, w - 20, 15)
-            list.set(x, 88, w, size.height - 92 - 12 - 88)
+            head.set(x + 10, 64, w - 20, 15)
+            let top = thin ? Head.height + 10 : 88
+            list.set(x, top, w, size.height - 92 - 12 - top)
             general.set(x, size.height - 92, w, 36)
             about.set(x, size.height - 54, w, 36)
         }
 
         // A panel inset from the window's edge, as macOS 26 and later float a sidebar.
         override func draw(_ dirty: NSRect) {
-            let panel = NSRect(x: 8, y: 8, width: bounds.width - 8, height: bounds.height - 16)
+            let top = thin ? Head.height : 8
+            let panel = NSRect(x: 8, y: top, width: bounds.width - 8, height: bounds.height - top - 8)
             fill(panel, 18, UI.side)
             edge(panel, 18, UI.line)
         }
@@ -126,6 +127,7 @@
             self.thin = thin
             super.init(frame: .zero)
             stack.setAccessibilityRole(.radioGroup)
+            stack.setAccessibilityLabel(tr("profiles"))
             rows.forEach(stack.addSubview)
             scroll.drawsBackground = false
             scroll.documentView = stack
@@ -182,7 +184,7 @@
             fill(r, UI.r2, lit ? UI.ink : UI.ink.withAlphaComponent(over ? 0.12 : 0.06))
             if on, !open { edge(r, UI.r2, UI.ink2, 2) }
             guard letters.isEmpty else {
-                put(letters, UI.font(UI.large, .semibold), ink, r, .center, middle: true)
+                put(letters, UI.font(UI.title, .semibold), ink, r, .center, middle: true)
                 return
             }
             let two = !keys.isEmpty
