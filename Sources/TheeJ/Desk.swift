@@ -286,6 +286,7 @@
             put(&lower, nil)
             put(&body, nil)
             menuBar?.refresh()
+            NSApp.mainMenu = mainMenu(menuBar)
             needsRefresh()
         }
 

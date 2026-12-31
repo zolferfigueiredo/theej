@@ -113,6 +113,26 @@ struct CalWizard {
 
     mutating func redo() { restart() }
 
+    // Offered until the first reading or press. A MIDI board's inputs follow no order to go by.
+    var canSkipAll: Bool {
+        !midi && position == 0 && count == 0 && reading != .full && full.isEmpty && original.contains { $0.input == nil }
+    }
+
+    // Every control as it was, and each one never found on the next free column over its whole travel: a
+    // deej sketch sends its controls in order.
+    mutating func skipAll() {
+        controls = original
+        let taken = Set(original.compactMap(\.input))
+        var column = 0
+        for k in controls.indices where controls[k].input == nil {
+            while taken.contains(column) { column += 1 }
+            controls[k].input = column
+            column += 1
+        }
+        (reading, position) = (nil, order.count)
+        begin()
+    }
+
     // A raw frame: a DIY board's line, or a MIDI board's MixerState values.
     mutating func feed(_ raw: [Int]) {
         if last.count < raw.count {

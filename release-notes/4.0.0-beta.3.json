@@ -1,0 +1,64 @@
+{
+  "version": "4.0.0-beta.3",
+  "date": "2026-12-31",
+  "de": [
+    "Du kannst die Kalibrierung eines DIY-Boards überspringen. TheeJ übernimmt die Bedienelemente dann in der Reihenfolge, in der das Board sie sendet, und kalibrieren kannst du jederzeit später in den Board-Einstellungen.",
+    "Solange das Fenster offen ist, hat TheeJ jetzt eine normale Menüleiste: TheeJ, Ablage, Bearbeiten, Fenster und Hilfe.",
+    "Die verkleinerte Seitenleiste ist schmaler, so bleibt mehr Platz für das Board."
+  ],
+  "en": [
+    "You can skip calibrating a DIY board. TheeJ then takes its controls in the order the board sends them, and you can still calibrate later in the board’s settings.",
+    "While its window is open, TheeJ now has a normal menu bar: TheeJ, File, Edit, Window and Help.",
+    "The minimized sidebar is thinner, which leaves more room for the board."
+  ],
+  "es": [
+    "Puedes omitir la calibración de una placa DIY. TheeJ toma entonces los controles en el orden en que la placa los envía, y puedes calibrar más tarde en los ajustes de la placa.",
+    "Con su ventana abierta, TheeJ tiene ahora una barra de menús normal: TheeJ, Archivo, Edición, Ventana y Ayuda.",
+    "La barra lateral minimizada es más estrecha y deja más espacio para la placa."
+  ],
+  "fr": [
+    "Vous pouvez ignorer le calibrage d’un boîtier DIY. TheeJ prend alors ses commandes dans l’ordre où il les envoie, et vous pourrez calibrer plus tard dans les réglages du boîtier.",
+    "Quand sa fenêtre est ouverte, TheeJ a maintenant une barre des menus normale : TheeJ, Fichier, Édition, Fenêtre et Aide.",
+    "La barre latérale réduite est plus étroite et laisse plus de place au boîtier."
+  ],
+  "it": [
+    "Puoi saltare la calibrazione di una scheda DIY. TheeJ prende allora i comandi nell’ordine in cui la scheda li invia, e puoi calibrare più tardi nelle impostazioni della scheda.",
+    "Con la finestra aperta, TheeJ ha ora una normale barra dei menu: TheeJ, File, Modifica, Finestra e Aiuto.",
+    "La barra laterale ridotta è più stretta e lascia più spazio alla scheda."
+  ],
+  "ja": [
+    "DIY ボードのキャリブレーションをスキップできるようになりました。TheeJ はボードが送る順番どおりに操作部を割り当てます。キャリブレーションはあとからボードの設定で行えます。",
+    "ウインドウを開いている間、TheeJ に通常のメニューバーが表示されるようになりました：TheeJ、ファイル、編集、ウインドウ、ヘルプ。",
+    "縮小したサイドバーが細くなり、ボードを広く表示できるようになりました。"
+  ],
+  "ko": [
+    "DIY 보드의 보정을 건너뛸 수 있습니다. 그러면 TheeJ가 보드가 보내는 순서대로 조작부를 지정하며, 나중에 보드 설정에서 보정할 수 있습니다.",
+    "윈도우가 열려 있는 동안 TheeJ에 일반 메뉴 막대가 표시됩니다: TheeJ, 파일, 편집, 윈도우, 도움말.",
+    "최소화한 사이드바가 더 좁아져 보드를 위한 공간이 넓어졌습니다."
+  ],
+  "pl": [
+    "Możesz pominąć kalibrację płytki DIY. TheeJ przyjmuje wtedy elementy w kolejności, w jakiej wysyła je płytka, a skalibrować możesz później w ustawieniach płytki.",
+    "Gdy okno jest otwarte, TheeJ ma teraz zwykły pasek menu: TheeJ, Plik, Edycja, Okno i Pomoc.",
+    "Zwinięty pasek boczny jest węższy, więc zostaje więcej miejsca na płytkę."
+  ],
+  "pt": [
+    "Você pode pular a calibração de uma placa DIY. O TheeJ usa então os controles na ordem em que a placa os envia, e você pode calibrar depois nas configurações da placa.",
+    "Com a janela aberta, o TheeJ agora tem uma barra de menus normal: TheeJ, Arquivo, Editar, Janela e Ajuda.",
+    "A barra lateral minimizada está mais estreita e deixa mais espaço para a placa."
+  ],
+  "ru": [
+    "Калибровку платы DIY можно пропустить. Тогда TheeJ берёт элементы в том порядке, в каком их отправляет плата, а откалибровать можно позже в настройках платы.",
+    "Пока окно открыто, у TheeJ теперь обычная строка меню: TheeJ, Файл, Правка, Окно и Справка.",
+    "Свёрнутая боковая панель стала уже, и плате достаётся больше места."
+  ],
+  "uk": [
+    "Калібрування плати DIY можна пропустити. Тоді TheeJ бере елементи в тому порядку, у якому їх надсилає плата, а відкалібрувати можна пізніше в налаштуваннях плати.",
+    "Поки вікно відкрите, TheeJ тепер має звичайний рядок меню: TheeJ, Файл, Редагувати, Вікно й Довідка.",
+    "Згорнута бічна панель стала вужчою, тож для плати більше місця."
+  ],
+  "zh": [
+    "现在可以跳过 DIY 设备板的校准。TheeJ 会按设备板发送的顺序使用控件，之后仍可在设备板设置中校准。",
+    "窗口打开时，TheeJ 现在有了普通的菜单栏：TheeJ、文件、编辑、窗口和帮助。",
+    "最小化后的边栏更窄，为设备板留出更多空间。"
+  ]
+}
