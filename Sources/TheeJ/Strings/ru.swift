@@ -274,7 +274,6 @@ extension Strings {
         "profile_list.note": "Профили в меню значка: смена без открытия TheeJ.",
         "profile_n": "Профиль {n}",
         "profiles": "Профили",
-        "profiles.of": "Профили для {name}",
         "quit": "Завершить TheeJ",
         "reconnect": "Переподключить",
         "record_shortcut": "Записать сочетание",

@@ -272,7 +272,6 @@ extension Strings {
         "profile_list.note": "アイコンのメニューにプロファイルを表示し、TheeJ を開かずに切り替えます。",
         "profile_n": "プロファイル {n}",
         "profiles": "プロファイル",
-        "profiles.of": "{name} のプロファイル",
         "quit": "TheeJ を終了",
         "reconnect": "再接続",
         "record_shortcut": "ショートカットを記録",

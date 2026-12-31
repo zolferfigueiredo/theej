@@ -272,7 +272,6 @@ extension Strings {
         "profile_list.note": "在图标菜单中列出配置方案，无需打开 TheeJ 即可切换。",
         "profile_n": "配置方案 {n}",
         "profiles": "配置方案",
-        "profiles.of": "{name} 的配置方案",
         "quit": "退出 TheeJ",
         "reconnect": "重新连接",
         "record_shortcut": "录制快捷键",

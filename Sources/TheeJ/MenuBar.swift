@@ -26,6 +26,26 @@
     final class EditingWindow: NSWindow {
         var step: ((_ forth: Bool) -> Void)?
         override func performKeyEquivalent(with event: NSEvent) -> Bool { editingKey(event, step: step) || super.performKeyEquivalent(with: event) }
+
+        // After every event, and Desk after every resize: macOS puts the close, minimize and zoom buttons back when it lays the title
+        // bar out, and makes new ones as the window opens and after full screen.
+        override func update() {
+            super.update()
+            placeButtons()
+        }
+
+        // Halfway down the head, and centered over the thin sidebar's profiles, at both of its widths. In full screen they are the
+        // system's.
+        func placeButtons() {
+            guard !styleMask.contains(.fullScreen) else { return }
+            for (i, kind) in [ButtonType.closeButton, .miniaturizeButton, .zoomButton].enumerated() {
+                guard let button = standardWindowButton(kind), let bar = button.superview else { continue }
+                let size = button.frame.size
+                let middle = (Side.gap + Side.thin) / 2 + 20 * CGFloat(i - 1)
+                let place = NSPoint(x: middle - size.width / 2, y: bar.bounds.height - (Head.height + size.height) / 2)
+                if button.frame.origin != place { button.setFrameOrigin(place) }
+            }
+        }
     }
 
     // macOS 27 hides menu item images unless an item asks to show its own (preferredImageVisibility = .visible, 1).

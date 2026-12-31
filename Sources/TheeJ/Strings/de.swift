@@ -273,7 +273,6 @@ extension Strings {
         "profile_list.note": "Profile im Menü des Symbols, zum Wechseln ohne TheeJ zu öffnen.",
         "profile_n": "Profil {n}",
         "profiles": "Profile",
-        "profiles.of": "Profile für {name}",
         "quit": "TheeJ beenden",
         "reconnect": "Neu verbinden",
         "record_shortcut": "Kurzbefehl setzen",

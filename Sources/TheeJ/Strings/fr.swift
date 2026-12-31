@@ -273,7 +273,6 @@ extension Strings {
         "profile_list.note": "Les profils dans le menu de l’icône, pour en changer sans ouvrir TheeJ.",
         "profile_n": "Profil {n}",
         "profiles": "Profils",
-        "profiles.of": "Profils de {name}",
         "quit": "Quitter TheeJ",
         "reconnect": "Reconnecter",
         "record_shortcut": "Définir un raccourci",

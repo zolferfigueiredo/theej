@@ -274,7 +274,6 @@ extension Strings {
         "profile_list.note": "Profile w menu ikony, do przełączania bez otwierania TheeJ.",
         "profile_n": "Profil {n}",
         "profiles": "Profile",
-        "profiles.of": "Profile dla {name}",
         "quit": "Zakończ TheeJ",
         "reconnect": "Połącz ponownie",
         "record_shortcut": "Nagraj skrót",
