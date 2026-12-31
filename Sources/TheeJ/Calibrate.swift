@@ -108,6 +108,11 @@
                 self?.run?.skip()
                 self?.needsRefresh()
             }
+            let skipAll = push(tr("wizard.skip_all")) { [weak self] in
+                self?.run?.skipAll()
+                self?.finish()
+            }
+            skipAll.toolTip = tr("wizard.skip_all_tip")
             let next = push(tr("add.next"), .lead) { [weak self] in
                 self?.run?.next()
                 self?.needsRefresh()
@@ -116,10 +121,10 @@
             (cancel.keyEquivalent, next.keyEquivalent, finish.keyEquivalent) = ("\u{1b}", "\r", "\r")
             let (title, note, leading, trailing): (String, String, [Push], [Push]) =
                 switch run.stage {
-                case .zero: (tr("wizard.zero"), tr("wizard.zero_note"), [cancel], [next])
+                case .zero: (tr("wizard.zero"), tr("wizard.zero_note"), run.canSkipAll ? [cancel, skipAll] : [cancel], [next])
                 case .full: (tr("wizard.full"), tr("calibrate.note"), [cancel, again], [next])
                 case .find: (tr("wizard.find", ["name": name]), tr("wizard.step", ["i": run.position + 1, "n": total]), [cancel, again], [skip])
-                case .press: (tr("wizard.press", ["name": name]), tr("wizard.count", ["n": run.count, "of": 3]), [cancel, again], [skip])
+                case .press: (tr("wizard.press", ["name": name]), tr("wizard.count", ["n": run.count, "of": 3]), [cancel, run.canSkipAll ? skipAll : again], [skip])
                 case .done: (tr("wizard.done"), tr("wizard.done_note"), [cancel], [finish])
                 }
             let warning: String? =

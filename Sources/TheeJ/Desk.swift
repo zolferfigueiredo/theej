@@ -18,6 +18,7 @@
         var picked: Int? { didSet { if let shown { Desk.picks[shown] = picked } } }
         var arranging = false
         var levels = Levels()  // of the board shown
+        private var asking: Timer?  // for them, every second
         var touched: Int?
         var reach = Reach()
         var news: String?  // what the last import left out, or why it or an export failed
@@ -71,13 +72,17 @@
 
         func windowDidChangeOcclusionState(_ notification: Notification) { watch() }
 
-        func windowDidResize(_ notification: Notification) { if wide == isThin { refresh() } }
+        func windowDidResize(_ notification: Notification) {
+            window.placeButtons()
+            if wide == isThin { refresh() }
+        }
 
         func windowWillClose(_ notification: Notification) {
             leave()
             Desk.toSetUp = nil
             endRun()
             shared.setWatching(nil)
+            asking?.invalidate()
             NSApp.setActivationPolicy(.accessory)
             if menuBar?.desk === self { menuBar?.desk = nil }
         }
@@ -180,8 +185,12 @@
             let id = window.occlusionState.contains(.visible) && (run != nil || [.controls, .lights].contains(page)) ? shown : nil
             guard id != shared.config().watching else { return }
             shared.setWatching(id)
+            asking?.invalidate()
             guard let id else { return }
-            engineQueue.async { if let state = boardStates[id] { showLive(id, state) } }
+            let ask = { engineQueue.async { if let state = boardStates[id] { showLive(id, state) } } }
+            ask()
+            // A MIDI board's knobs not turned yet show their jobs' levels, which change without them.
+            if board?.type.isMIDI == true { asking = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in ask() } }
         }
 
         // MARK: Drawing it
@@ -232,7 +241,7 @@
                 first
                     ? nil
                     : Side(
-                        board, several: setup.boards.count > 1, page: page, thin: !wide, update: availableUpdate() != nil, quiet: run != nil,
+                        board, page: page, thin: !wide, update: availableUpdate() != nil, quiet: run != nil,
                         Side.Does(
                             profile: { [weak self] in self?.use($0) }, edit: { [weak self] in self?.openProfile($0) }, add: { [weak self] in self?.addProfile() },
                             general: { [weak self] in self?.go(.general) }, about: { [weak self] in self?.go(.about) })))
@@ -286,6 +295,7 @@
             put(&lower, nil)
             put(&body, nil)
             menuBar?.refresh()
+            NSApp.mainMenu = mainMenu(menuBar)
             needsRefresh()
         }
 
@@ -313,7 +323,10 @@
             // The count of the first run stands alone, under the window's buttons.
             let top = head == nil ? 52 : Head.height
             body?.set(x, top, w, size.height - top)
-            guard let stage, let lower else { return }
+            guard let stage, let lower else {
+                side?.shelf = 0
+                return
+            }
             var above = Head.height
             if let notice {
                 notice.set(x + 20, above, w - 40, 48)
@@ -323,6 +336,7 @@
             let plate = Stage.needed(stage.board, stage.live, width: w - 40)
             let tall = lower is ArrangeBar ? 184 : max(min(size.height * 0.332, size.height - above - 16 - plate), 196)
             lower.set(x, size.height - tall, w, tall)
+            side?.shelf = tall
             stage.set(x + 20, above, w - 40, size.height - tall - above - 16)
         }
 
@@ -437,6 +451,7 @@
         window.contentMinSize = NSSize(width: 960, height: 660)  // after the toolbar, which else adds its own height
         window.titlebarSeparatorStyle = .none
         window.titlebarAppearsTransparent = true
+        window.placeButtons()
         return window
     }
 

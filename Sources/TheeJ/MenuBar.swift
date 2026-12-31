@@ -2,8 +2,7 @@
     import AppKit
     import ServiceManagement
 
-    // A text field takes ⌘A, ⌘C, ⌘V, ⌘X and ⌘Z from the Edit menu, and TheeJ has no menus in the menu bar, so its windows match those
-    // keys themselves. By the typed letter, or on a layout that types no Latin letter, by the key where they sit, as the menus do.
+    // TheeJ's windows match the Edit menu's ⌘A, ⌘C, ⌘V, ⌘X and ⌘Z before the menu does. By the typed letter, or on a layout that types no Latin letter, by the key where they sit, as the menus do.
     // step is what ⌘Z and ⇧⌘Z do while no text is being edited.
     func editingKey(_ event: NSEvent, step: ((_ forth: Bool) -> Void)? = nil) -> Bool {
         let byLetter: [String: Selector] = [
@@ -27,6 +26,26 @@
     final class EditingWindow: NSWindow {
         var step: ((_ forth: Bool) -> Void)?
         override func performKeyEquivalent(with event: NSEvent) -> Bool { editingKey(event, step: step) || super.performKeyEquivalent(with: event) }
+
+        // After every event, and Desk after every resize: macOS puts the close, minimize and zoom buttons back when it lays the title
+        // bar out, and makes new ones as the window opens and after full screen.
+        override func update() {
+            super.update()
+            placeButtons()
+        }
+
+        // Halfway down the head, and centered over the thin sidebar's profiles, at both of its widths. In full screen they are the
+        // system's.
+        func placeButtons() {
+            guard !styleMask.contains(.fullScreen) else { return }
+            for (i, kind) in [ButtonType.closeButton, .miniaturizeButton, .zoomButton].enumerated() {
+                guard let button = standardWindowButton(kind), let bar = button.superview else { continue }
+                let size = button.frame.size
+                let middle = (Side.gap + Side.thin) / 2 + 20 * CGFloat(i - 1)
+                let place = NSPoint(x: middle - size.width / 2, y: bar.bounds.height - (Head.height + size.height) / 2)
+                if button.frame.origin != place { button.setFrameOrigin(place) }
+            }
+        }
     }
 
     // macOS 27 hides menu item images unless an item asks to show its own (preferredImageVisibility = .visible, 1).
@@ -39,7 +58,55 @@
         }
     }
 
-    final class MenuBar: NSObject, NSApplicationDelegate, NSMenuDelegate {
+    // The menu bar while the window is open, as Deploydz's.
+    func mainMenu(_ target: MenuBar?) -> NSMenu {
+        let bar = NSMenu()
+        func add(_ title: String, _ items: [NSMenuItem]) -> NSMenu {
+            let menu = NSMenu(title: title)
+            menu.items = items
+            bar.addItem(withTitle: title, action: nil, keyEquivalent: "").submenu = menu
+            return menu
+        }
+        // Goes to whatever has the focus.
+        func item(_ key: String, _ action: Selector, _ shortcut: String = "", _ modifiers: NSEvent.ModifierFlags = .command) -> NSMenuItem {
+            let item = NSMenuItem(title: tr(key), action: action, keyEquivalent: shortcut)
+            item.keyEquivalentModifierMask = modifiers
+            return item
+        }
+        func own(_ key: String, _ action: Selector, _ shortcut: String = "", _ modifiers: NSEvent.ModifierFlags = .command) -> NSMenuItem {
+            let item = item(key, action, shortcut, modifiers)
+            item.target = target
+            return item
+        }
+        _ = add(
+            appName,
+            [
+                own("about", #selector(MenuBar.about)), own("check", #selector(MenuBar.checkNow)), .separator(),
+                own("settings", #selector(MenuBar.openSettings), ","), .separator(),
+                item("hide_app", #selector(NSApplication.hide), "h"), item("hide_others", #selector(NSApplication.hideOtherApplications), "h", [.command, .option]),
+                item("show_all", #selector(NSApplication.unhideAllApplications)), .separator(),
+                // Cmd-Q only closes the window: quitting would stop every board.
+                item("close_window", #selector(NSWindow.performClose), "q"), own("quit", #selector(MenuBar.quit)),
+            ])
+        _ = add(tr("file"), [item("close_window", #selector(NSWindow.performClose), "w")])
+        _ = add(
+            tr("edit"),
+            [
+                own("undo", #selector(MenuBar.undo), "z"), own("redo", #selector(MenuBar.redo), "z", [.command, .shift]), .separator(),
+                item("cut", #selector(NSText.cut), "x"), item("copy", #selector(NSText.copy(_:)), "c"), item("paste", #selector(NSText.paste), "v"),
+                item("select_all", #selector(NSText.selectAll), "a"),
+            ])
+        NSApplication.shared.windowsMenu = add(
+            tr("window"),
+            [
+                item("minimize", #selector(NSWindow.performMiniaturize), "m"), item("zoom", #selector(NSWindow.performZoom)), .separator(),
+                item("bring_all_to_front", #selector(NSApplication.arrangeInFront)),
+            ])
+        NSApplication.shared.helpMenu = add(tr("help"), [own("app_help", #selector(MenuBar.showHelp))])
+        return bar
+    }
+
+    final class MenuBar: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemValidation {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         let menu = NSMenu()  // a right click's, lent to the item only while it opens
         // An update check or install is running. About's Check for updates… goes off with it, and stays off
@@ -293,6 +360,29 @@
                 first.lights.isEmpty ? "lightbulb.slash" : "lightbulb.fill", on: pointerDisplayID(), 0,
                 text: mixers > 1 && changed.count == 1 ? "\(first.name) · \(style)" : style)
         }
+
+        // The Edit menu's: of the text being edited, else of the window, as its own buttons.
+        @objc func undo() { step(forth: false) }
+        @objc func redo() { step(forth: true) }
+
+        private var typing: Bool { NSApp.keyWindow?.firstResponder is NSText }
+        private var steps: Desk? { desk?.window.isKeyWindow == true ? desk : nil }  // not under a sheet
+
+        private func step(forth: Bool) {
+            if typing { NSApp.sendAction(Selector((forth ? "redo:" : "undo:")), to: nil, from: nil) } else if forth { steps?.redo() } else { steps?.undo() }
+        }
+
+        // Only the main menu asks: the icon's own dims its items itself.
+        func validateMenuItem(_ item: NSMenuItem) -> Bool {
+            switch item.action {
+            case #selector(undo): typing || steps?.done.isEmpty == false
+            case #selector(redo): typing || steps?.undone.isEmpty == false
+            case #selector(checkNow): !checking && UpdateProgress.underway == nil
+            default: true
+            }
+        }
+
+        @objc func showHelp() { NSWorkspace.shared.open(URL(string: "https://theej.zolfer.com/")!) }
 
         @objc func quit() {
             NSApp.terminate(nil)

@@ -19,6 +19,7 @@ private struct ExportFile: Encodable {
     let platform = "macos"
     let profile: Body
     let theej: Jobs
+    let board: BoardSettings
 
     struct Body: Encodable {
         let name: String
@@ -31,6 +32,30 @@ private struct ExportFile: Encodable {
     }
 }
 
+// The settings of its board a profile travels with, spelled as in Board. The board's name, port and calibration
+// stay behind: they are about the one it was set on.
+private struct BoardSettings: Codable {
+    var speed: Speed?
+    var faderCurve: Curve?
+    var knobCurve: Curve?
+    var lights: String?
+    var nextProfile: Shortcut?
+    var previousProfile: Shortcut?
+}
+
+extension BoardSettings {
+    // One value this version doesn't know leaves the others.
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        speed = try? values.decode(Speed.self, forKey: .speed)
+        faderCurve = try? values.decode(Curve.self, forKey: .faderCurve)
+        knobCurve = try? values.decode(Curve.self, forKey: .knobCurve)
+        lights = try? values.decode(String.self, forKey: .lights)
+        nextProfile = try? values.decode(Shortcut.self, forKey: .nextProfile)
+        previousProfile = try? values.decode(Shortcut.self, forKey: .previousProfile)
+    }
+}
+
 private struct ImportFile: Decodable {
     let kind: String
     let type: String?
@@ -38,8 +63,9 @@ private struct ImportFile: Decodable {
     let profile: Profile  // its name and buttons: Profile reads only TheeJ's spelling of jobs
     let jobs: [[Lossy<FileJob>]]
     let theej: [[Lossy<Target>]]?
+    let board: BoardSettings?  // none in a file from before they came along
 
-    enum CodingKeys: String, CodingKey { case kind, type, platform, profile, theej }
+    enum CodingKeys: String, CodingKey { case kind, type, platform, profile, theej, board }
 
     private struct Jobs<T: Decodable>: Decodable {
         let jobs: T
@@ -53,6 +79,7 @@ private struct ImportFile: Decodable {
         profile = try values.decode(Profile.self, forKey: .profile)
         jobs = (try? values.decode(Jobs<[[Lossy<FileJob>]]>.self, forKey: .profile))?.jobs ?? []
         theej = (try? values.decode(Jobs<[[Lossy<Target>]]>.self, forKey: .theej))?.jobs
+        board = try? values.decode(BoardSettings.self, forKey: .board)
     }
 }
 
@@ -111,7 +138,28 @@ func profileFile(_ profile: Profile, of board: Board) -> Data? {
             type: board.type,
             profile: .init(
                 name: profile.name, jobs: jobs.map { $0.compactMap(fileJob) },
-                buttons: buttons), theej: .init(jobs: jobs)))
+                buttons: buttons), theej: .init(jobs: jobs),
+            board: BoardSettings(
+                speed: board.speed, faderCurve: board.faderCurve, knobCurve: board.knobCurve, lights: board.lights, nextProfile: board.next,
+                previousProfile: board.previous)))
+}
+
+// Gives board the settings in a file Export wrote on a board of the same type, and says which didn't fit. What the file
+// doesn't name stays, as do the board's shortcuts where one from the file is in use on it, or is another system's.
+func importSettings(_ data: Data, to board: inout Board) -> [String] {
+    guard let file = try? JSONDecoder().decode(ImportFile.self, from: data), file.kind == profileFileKind, file.type == board.type.rawValue,
+        let new = file.board
+    else { return [] }
+    board.speed = new.speed ?? board.speed
+    board.faderCurve = new.faderCurve ?? board.faderCurve
+    board.knobCurve = new.knobCurve ?? board.knobCurve
+    if board.type == .smc { board.lights = new.lights.map(parseLightPattern) ?? board.lights }
+    guard file.platform == "macos" else { return [] }
+    let (next, previous) = (new.nextProfile ?? board.next, new.previousProfile ?? board.previous)
+    let used = [next, previous].compactMap { $0 } + board.profiles.compactMap(\.shortcut)
+    guard used.indices.allSatisfy({ i in !used[..<i].contains { $0.sameKeys(used[i]) } }) else { return [tr("board.switching")] }
+    (board.next, board.previous) = (next, previous)
+    return []
 }
 
 // A file Export wrote, or deej's config.yaml, as a new profile of board, and what it holds that has no place

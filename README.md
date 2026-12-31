@@ -36,7 +36,7 @@
 
 1. [Download the DMG](https://github.com/zolferfigueiredo/theej/releases/latest), open it and drag TheeJ to Applications.
 2. Open TheeJ. It's signed and notarized by Apple, so macOS only asks you to confirm the first time. It then asks which language to use, starting from your Mac's.
-3. Settings opens on General and asks how many boards you have, then adds them one after another: pick DIY (Arduino), SMC-Mixer or Other MIDI, and plug it in. A deej board or another MIDI controller is calibrated next, an SMC-Mixer needs none, and the Boards tab then shows them to choose what each control does.
+3. Settings opens on General and asks how many boards you have, then adds them one after another: pick DIY (Arduino), SMC-Mixer or Other MIDI, and plug it in. A deej board or another MIDI controller is calibrated next (a deej board can skip it), an SMC-Mixer needs none, and the Boards tab then shows them to choose what each control does.
 
 Or install it with [Homebrew](https://brew.sh/):
 
@@ -269,6 +269,9 @@ in Dock, About TheeJ, which opens the About tab of Settings, Check for updates�
 automatically (daily, weekly by default, or never), and Quit TheeJ. Settings can leave the profiles
 out.
 
+While its window is open, TheeJ has a menu bar like any app's: TheeJ, File, Edit, Window and Help. ⌘W and
+⌘Q close the window there, and only Quit TheeJ quits.
+
 Settings can show each connected board's profile name beside the icon, or hide the icon altogether.
 **Keep in Dock** pins a shortcut to TheeJ in the Dock, as the Dock's own Keep in Dock does; clicking it
 opens Settings.
@@ -307,8 +310,10 @@ knob or fader by the six dots before its name onto another of its kind to move i
 the controls stay where they are. Draw or List sticks per board.
 
 **Export…** saves the profile shown to a file in WeeJ's format, so WeeJ reads it too. **Import…** adds
-a profile from such a file, or from deej's `config.yaml`. Jobs land on the same controls, and buttons
-only come from the same type of board. From Windows, apps and the buttons that open or close an app or
+a profile from such a file, or from deej's `config.yaml`. The board's settings travel along: speed, volume
+response, button lights, and the shortcuts for the next and previous profile. Its name, connection
+and calibration don't, as they belong to the one board. Jobs land on the same controls, and buttons
+and settings only come from the same type of board. From Windows, apps and the buttons that open or close an app or
 press keys stay behind, since they name Windows programs and keys, as does Stop, which a Mac has no key
 for. From deej, master, mic, monitor brightness, `system` as System sounds, `deej.current` as Focused
 app and `deej.unmapped` as Other apps come in, each on the knob or fader that reads its slider, or on a
@@ -356,6 +361,10 @@ control it hasn't found yet. An SMC-Mixer's controls are known, so it needs none
    direction, so pots wired the other way round need nothing.
 3. For each knob and fader in turn, turn it back to 0%.
 4. Press each button three times.
+
+**Skip calibration**, on a DIY board with a control not found yet, goes straight to the board: the controls
+take the values in the order the sketch sends them, knobs first, then faders, then buttons, each over its
+whole travel. Calibrate from the board's settings if one turns the wrong way or is mixed up.
 
 A short sound marks each control found, so you can watch the board rather than the screen. Moving a
 control it already found gets an orange reminder of which one that is, as does an input that didn't

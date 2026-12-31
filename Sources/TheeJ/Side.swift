@@ -2,33 +2,30 @@
     import AppKit
 
     // The sidebar: the open board's profiles, then the app's own pages. It is wide or thin, never gone, and everything in it
-    // keeps its place and height at both widths.
+    // keeps its place at both widths. It starts under the window's three buttons.
     final class Side: Flat {
         struct Does {
             var profile: (Int) -> Void = { _ in }, edit: (Int) -> Void = { _ in }
             var add = {}, general = {}, about = {}
         }
 
-        static let wide: CGFloat = 232, thin: CGFloat = 90  // thin, the window's three buttons sit in the middle of it
-        private let head: NSTextField, list: ProfileList, general: SideRow, about: SideRow
-        private var thin: Bool
+        static let gap: CGFloat = 20  // outside it: to the window's edge, and to the board
+        static let wide: CGFloat = gap + 224, thin: CGFloat = gap + 60
+        // How much of the bottom the board's lower panel takes. It runs on under the sidebar, so both sides of it look the same.
+        var shelf: CGFloat = 0 { didSet { if shelf != oldValue { needsDisplay = true } } }
+        private let list: ProfileList, general: SideRow, about: SideRow
 
         // Without a board there are no profiles.
-        init(_ board: Board?, several: Bool, page: Page, thin: Bool, update: Bool, quiet: Bool, _ does: Does = Does()) {
-            // They change with the board, so with several boards the list says whose they are.
-            let words = thin || !several ? tr("profiles") : tr("profiles.of", ["name": board?.name ?? ""])
-            head = text(words, UI.small, .semibold, UI.ink2, align: thin ? .center : .left)
+        init(_ board: Board?, page: Page, thin: Bool, update: Bool, quiet: Bool, _ does: Does = Does()) {
             list = ProfileList(board, thin: thin, open: ![.general, .about].contains(page), does)
-            (head.isHidden, list.isHidden) = (board == nil, board == nil)
+            list.isHidden = board == nil
             general = SideRow("gearshape", tr("tab.general"), on: page == .general, thin: thin, does.general)
             about = SideRow("info.circle", tr("tab.about"), on: page == .about, thin: thin, badge: update, does.about)
-            self.thin = thin
             super.init(frame: .zero)
-            [head, list, general, about].forEach(addSubview)
+            [list, general, about].forEach(addSubview)
             guard quiet else { return }
             // Calibration comes first, and ends with Finish or Cancel.
-            [head, general, about].forEach { $0.alphaValue = 0.35 }
-            [general, about].forEach { $0.isEnabled = false }
+            for row in [general, about] { (row.alphaValue, row.isEnabled) = (0.35, false) }
             list.isEnabled = false
         }
 
@@ -36,9 +33,7 @@
 
         override func take(_ new: Flat) -> Bool {
             guard let new = new as? Side else { return false }
-            thin = new.thin
-            head.alignment = new.head.alignment
-            for (old, new) in [(head, new.head), (list, new.list), (general, new.general), (about, new.about)] as [(NSView, NSView)] {
+            for (old, new) in [(list, new.list), (general, new.general), (about, new.about)] as [(NSView, NSView)] {
                 old.alphaValue = new.alphaValue
                 _ = patch(old, with: new)
             }
@@ -49,16 +44,20 @@
 
         override func setFrameSize(_ size: NSSize) {
             super.setFrameSize(size)
-            let x: CGFloat = 18, w = size.width - 28
-            thin ? head.set(8, 64, size.width - 8, 15) : head.set(x + 10, 64, w - 20, 15)
-            list.set(x, 88, w, size.height - 92 - 12 - 88)
-            general.set(x, size.height - 92, w, 36)
-            about.set(x, size.height - 54, w, 36)
+            let x = Side.gap + 10, w = size.width - Side.gap - 20
+            let top = Head.height + 10, bottom = size.height - Side.gap - 10
+            list.set(x, top, w, bottom - 86 - top)
+            general.set(x, bottom - 74, w, 36)
+            about.set(x, bottom - 36, w, 36)
         }
 
         // A panel inset from the window's edge, as macOS 26 and later float a sidebar.
         override func draw(_ dirty: NSRect) {
-            let panel = NSRect(x: 8, y: 8, width: bounds.width - 8, height: bounds.height - 16)
+            if shelf > 0 {
+                fill(NSRect(x: 0, y: bounds.height - shelf, width: bounds.width, height: shelf), 0, UI.panel)
+                fill(NSRect(x: 0, y: bounds.height - shelf, width: bounds.width, height: 1), 0, UI.line)
+            }
+            let panel = NSRect(x: Side.gap, y: Head.height, width: bounds.width - Side.gap, height: bounds.height - Head.height - Side.gap)
             fill(panel, 18, UI.side)
             edge(panel, 18, UI.line)
         }
@@ -98,7 +97,7 @@
     // click opens those of any, without using it.
     final class ProfileList: Flat {
         private var rows: [ProfileRow], thin: Bool
-        private let add: Push, scroll = NSScrollView(), stack = Flat(), fade = Box()
+        private let add: Push, scroll = NSScrollView(), stack = Flat(), above = Fade(-90), below = Fade(90)
         private var followed: Int?  // the profile last scrolled to
         var isEnabled = true {
             didSet {
@@ -106,7 +105,8 @@
                 scroll.alphaValue = isEnabled ? 1 : 0.35
             }
         }
-        private var all: CGFloat { CGFloat(rows.count) * 58 - 6 }
+        private static let step = ProfileRow.tall + 6
+        private var all: CGFloat { CGFloat(rows.count) * ProfileList.step - 6 }
 
         init(_ board: Board?, thin: Bool, open: Bool, _ does: Side.Does) {
             let letters = initials((board?.profiles ?? []).map(\.name))
@@ -126,12 +126,14 @@
             self.thin = thin
             super.init(frame: .zero)
             stack.setAccessibilityRole(.radioGroup)
+            stack.setAccessibilityLabel(tr("profiles"))
             rows.forEach(stack.addSubview)
             scroll.drawsBackground = false
             scroll.documentView = stack
             addSubview(scroll)
-            fade.paint = { r in NSGradient(starting: UI.side.withAlphaComponent(0), ending: UI.side)!.draw(in: r, angle: 90) }
-            addSubview(fade)
+            [above, below].forEach(addSubview)
+            scroll.contentView.postsBoundsChangedNotifications = true
+            NotificationCenter.default.addObserver(self, selector: #selector(scrolled), name: NSView.boundsDidChangeNotification, object: scroll.contentView)
             addSubview(add)
         }
 
@@ -150,24 +152,44 @@
         override func setFrameSize(_ size: NSSize) {
             super.setFrameSize(size)
             stack.frame = NSRect(x: 0, y: 0, width: size.width, height: all)
-            for (i, row) in rows.enumerated() { row.set(0, 58 * CGFloat(i), size.width, 52) }
+            let step = ProfileList.step
+            for (i, row) in rows.enumerated() { row.set(0, step * CGFloat(i), size.width, ProfileRow.tall) }
             // Where there is more of it, the list ends inside a row.
             let room = size.height - 42
-            scroll.frame = NSRect(x: 0, y: 0, width: size.width, height: all <= room ? all : ((room - 32) / 58).rounded(.down) * 58 + 32)
-            fade.isHidden = all <= room
-            fade.set(0, scroll.frame.maxY - 28, size.width, 28)
+            scroll.frame = NSRect(x: 0, y: 0, width: size.width, height: all <= room ? all : ((room - 26) / step).rounded(.down) * step + 26)
+            above.set(0, 0, size.width, 28)
+            below.set(0, scroll.frame.maxY - 28, size.width, 28)
             if let on = rows.firstIndex(where: \.on), on != followed, size.height > 0 {
-                stack.scrollToVisible(rows[on].frame)
+                stack.scrollToVisible(rows[on].frame.insetBy(dx: 0, dy: -28))  // clear of the fades
                 followed = on
             }
+            scrolled()
             let w = thin ? 36 : add.intrinsicContentSize.width
             add.set(thin ? (size.width - w) / 2 : 2, scroll.frame.maxY + 10, w, thin ? 36 : 32)
         }
+
+        // The list fades out where there is more of it.
+        @objc private func scrolled() {
+            let shown = scroll.contentView.bounds
+            (above.isHidden, below.isHidden) = (shown.minY < 1, shown.maxY > all - 1)
+        }
+    }
+
+    // Over an end of the list. Clicks and scrolling go through it.
+    private final class Fade: Flat {
+        private var angle: CGFloat = 0
+        convenience init(_ angle: CGFloat) {
+            self.init(frame: .zero)
+            self.angle = angle
+        }
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+        override func draw(_ dirty: NSRect) { NSGradient(starting: UI.side.withAlphaComponent(0), ending: UI.side)!.draw(in: bounds, angle: angle) }
     }
 
     // A profile: its name and shortcut, or its letter while the sidebar is thin. The one in use is filled, and only outlined
     // while General or About is open instead of its board.
     final class ProfileRow: Press {
+        static let tall: CGFloat = 40  // as wide as it is while the sidebar is thin
         var name = "", keys = "", letters = "", on = false, open = true
         override var ring: CGFloat { UI.r2 }
 
@@ -182,12 +204,12 @@
             fill(r, UI.r2, lit ? UI.ink : UI.ink.withAlphaComponent(over ? 0.12 : 0.06))
             if on, !open { edge(r, UI.r2, UI.ink2, 2) }
             guard letters.isEmpty else {
-                put(letters, UI.font(UI.large, .semibold), ink, r, .center, middle: true)
+                put(letters, UI.font(UI.title, .semibold), ink, r, .center, middle: true)
                 return
             }
             let two = !keys.isEmpty
-            put(name, UI.font(UI.body, .semibold), ink, NSRect(x: 14, y: two ? 9 : 0, width: r.width - (lit ? 50 : 24), height: two ? 17 : r.height), middle: !two)
-            if two { put(keys, UI.font(UI.small, .medium), lit ? UI.window.withAlphaComponent(0.66) : UI.ink2, NSRect(x: 14, y: 27, width: r.width - 24, height: 15)) }
+            put(name, UI.font(UI.body, .semibold), ink, NSRect(x: 14, y: two ? 4 : 0, width: r.width - (lit ? 50 : 24), height: two ? 17 : r.height), middle: !two)
+            if two { put(keys, UI.font(UI.small, .medium), lit ? UI.window.withAlphaComponent(0.66) : UI.ink2, NSRect(x: 14, y: 21, width: r.width - 24, height: 15)) }
             // The profile in use can be edited from here.
             if lit { putSymbol("pencil", 16, UI.window.withAlphaComponent(0.8), at: NSPoint(x: r.maxX - 22, y: r.midY), .bold) }
         }

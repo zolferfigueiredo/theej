@@ -224,7 +224,8 @@ let interactive = isatty(1) != 0
         state.liveQueued = true
         engineQueue.asyncAfter(deadline: .now() + wait) {
             state.liveQueued = false
-            let levels = Levels(values: state.live, muted: state.muted, lit: state.lights?.lit ?? [])
+            guard let board = shared.config().setup.board(id) else { return }
+            let levels = Levels(values: shownLevels(board, state), muted: state.muted, lit: state.lights?.lit ?? [])
             DispatchQueue.main.async { menuBar?.desk?.show(levels, of: id) }
         }
     }
@@ -247,13 +248,26 @@ let interactive = isatty(1) != 0
         return board.curve(control).on(job).position(level)
     }
 
-    // Where a knob that hasn't moved yet starts: where its first job is now, else where it last was, on the
-    // raw scale normalize reads. nil starts it in the middle.
+    // Where a knob that hasn't moved yet starts: where its first job is now, else where it last was.
+    func start(_ board: Board, _ state: BoardState, _ control: Int) -> Int? {
+        (position(board, control) ?? state.lastApplied[control]).map { Int(($0 * 1023).rounded()) }
+    }
+
+    // As state.live, but for a MIDI board's knobs not turned yet. They only send steps, so they show where they start.
+    func shownLevels(_ board: Board, _ state: BoardState) -> [Int] {
+        board.controls.enumerated().map { control, pot in
+            let live = control < state.live.count ? state.live[control] : -1
+            guard live < 0, board.type.isMIDI, pot.kind != .button, let input = pot.input, MixerState.knobs.contains(input) else { return live }
+            return start(board, state, control) ?? -1
+        }
+    }
+
+    // On the raw scale normalize reads. nil starts it in the middle.
     func seed(_ board: Board, _ state: BoardState, _ column: Int) -> Int? {
         guard let control = board.controls.firstIndex(where: { $0.input == column && $0.kind != .button }),
-            let position = position(board, control) ?? state.lastApplied[control]
+            let start = start(board, state, control)
         else { return nil }
-        return board.raw(Int((position * 1023).rounded()), of: control)
+        return board.raw(start, of: control)
     }
 
     // The board's MIDI messages, read from its one source.
@@ -265,7 +279,7 @@ let interactive = isatty(1) != 0
         for message in messages {
             if let lights = state.lights, !lights.pass(message) { continue }
             let (moved, pressed) = state.mixer.feed(message) { seed(board, state, $0) }
-            if let column = state.mixer.lastChanged, (30..<38).contains(column) { state.lights?.knobTurned(column - 30) }
+            if let column = state.mixer.lastChanged, MixerState.knobs.contains(column) { state.lights?.knobTurned(column - 30) }
             changed = changed || moved
             if let pressed {
                 state.lights?.hold(pressed, true)

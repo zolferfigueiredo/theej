@@ -153,3 +153,43 @@ func aWindowsProfileLeavesItsAppsAndKeysBehind(platform: String) throws {
     let encoded = try JSONEncoder().encode(boards)
     #expect(try JSONDecoder().decode([Board].self, from: encoded).map(\.layout) == [[[1, 0]], nil, nil])
 }
+
+// The board's settings come along, but not what is only true of the board they were set on.
+@Test func aProfileBringsItsBoardsSettings() throws {
+    func keys(_ code: UInt16) -> Shortcut { Shortcut(keyCode: code, modifiers: 1 << 20, key: "x") }
+    var old = Board.make(id: "d1", name: "Studio", type: .smc, profileName: "Music")
+    (old.speed, old.faderCurve, old.knobCurve, old.lights) = (.fast, .linear, .linear, lightPatterns.last!)
+    (old.next, old.previous, old.port) = (keys(1), keys(2), "Studio port")
+    let data = try #require(profileFile(old.profile, of: old))
+
+    let fresh = Board.make(id: "d2", name: "Desk", type: .smc, profileName: "Default")
+    var new = fresh
+    #expect(importSettings(data, to: &new).isEmpty)
+    #expect(new.speed == .fast && new.faderCurve == .linear && new.knobCurve == .linear && new.lights == old.lights && !new.lights.isEmpty)
+    #expect(new.next == old.next && new.previous == old.previous)
+    #expect(new.name == "Desk" && new.port.isEmpty && new.controls == fresh.controls && new.profiles == fresh.profiles)
+
+    // A shortcut one of its profiles already has leaves the board's own two, and says so.
+    var taken = fresh
+    (taken.profile.shortcut, taken.next) = (keys(2), keys(9))
+    #expect(importSettings(data, to: &taken) == [tr("board.switching")])
+    #expect(taken.next == keys(9) && taken.previous == nil && taken.speed == .fast)
+
+    // Another type of board, a file from before the settings came along, and deej's leave it as it was.
+    let desk = Board.make(id: "d3", name: "DIY", type: .diy, knobs: 2, profileName: "Default")
+    var same = desk
+    #expect(importSettings(data, to: &same).isEmpty && same == desk)
+    var file = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+    let settings = try #require(file.removeValue(forKey: "board") as? [String: Any])
+    #expect(Set(settings.keys) == ["speed", "faderCurve", "knobCurve", "lights", "nextProfile", "previousProfile"])
+    for before in [try JSONSerialization.data(withJSONObject: file), Data("slider_mapping:\n  0: master\n".utf8)] {
+        var same = fresh
+        #expect(importSettings(before, to: &same).isEmpty && same == fresh)
+    }
+
+    // From Windows, all but the shortcuts, and a value this version doesn't know leaves the others.
+    (file["platform"], file["board"]) = ("windows", settings.merging(["speed": "warp"]) { $1 })
+    var windows = fresh
+    #expect(importSettings(try JSONSerialization.data(withJSONObject: file), to: &windows).isEmpty)
+    #expect(windows.next == nil && windows.speed == fresh.speed && windows.faderCurve == .linear && windows.lights == old.lights)
+}

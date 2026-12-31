@@ -9,7 +9,7 @@
             var board: (Int) -> Void = { _ in }, page: (Int) -> Void = { _ in }
         }
 
-        static let height: CGFloat = 70
+        static let height: CGFloat = 8 + BoardCard.tall + 8
         static let mid: CGFloat = 8 + BoardCard.tall / 2
         private let side: Push, more = MenuCard(tr("boards.add")), add: Push
         private var cards: [BoardCard]
@@ -170,7 +170,8 @@
 
     // Opens the list of the boards that did not fit.
     final class MenuCard: Press {
-        var name = "", note = ""
+        var name = "" { didSet { needsDisplay = true } }
+        var note = "" { didSet { needsDisplay = true } }
         var items: [(title: String, run: () -> Void)] = []
         override var ring: CGFloat { UI.r2 }
         override func pressed() { NSMenu(items).popUp(positioning: nil, at: NSPoint(x: 0, y: bounds.maxY + 6), in: self) }
