@@ -260,22 +260,27 @@
         // A WeeJ or TheeJ profile file, or deej's config, in place of a new profile.
         func importProfile(over profile: Int) {
             leave()
-            guard let board else { return }
+            guard board != nil else { return }
             let panel = NSOpenPanel()
             panel.allowedContentTypes = [.json, .yaml]
             panel.beginSheetModal(for: window) { [weak self] response in
                 guard let self, response == .OK, let url = panel.url else { return }
-                take((try? Data(contentsOf: url)).flatMap { importedProfile($0, for: board) }, over: profile)
+                take(try? Data(contentsOf: url), over: profile)
             }
         }
 
-        func take(_ imported: (profile: Profile, skipped: [String])?, over profile: Int) {
-            guard let imported else {
+        func take(_ data: Data?, over profile: Int) {
+            guard let data, let board, let imported = importedProfile(data, for: board) else {
                 news = tr("import_failed")
                 return needsRefresh()
             }
-            edit { if $0.profiles.indices.contains(profile) { $0.profiles[profile] = imported.profile } }
-            news = imported.skipped.isEmpty ? nil : tr("import_skipped", ["items": imported.skipped.joined(separator: ", ")])
+            var skipped = imported.skipped
+            edit { board in
+                guard board.profiles.indices.contains(profile) else { return }
+                board.profiles[profile] = imported.profile
+                skipped += importSettings(data, to: &board)
+            }
+            news = skipped.isEmpty ? nil : tr("import_skipped", ["items": skipped.joined(separator: ", ")])
         }
 
         func exportProfile(_ profile: Int) {

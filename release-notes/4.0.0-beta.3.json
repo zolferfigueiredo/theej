@@ -5,72 +5,84 @@
     "Du kannst die Kalibrierung eines DIY-Boards überspringen. TheeJ übernimmt die Bedienelemente dann in der Reihenfolge, in der das Board sie sendet, und kalibrieren kannst du jederzeit später in den Board-Einstellungen.",
     "Solange das Fenster offen ist, hat TheeJ jetzt eine normale Menüleiste: TheeJ, Ablage, Bearbeiten, Fenster und Hilfe.",
     "Die verkleinerte Seitenleiste ist schmaler und die Profile darin sind weniger hoch, so bleibt mehr Platz für das Board.",
-    "Ein Drehregler am SMC-Mixer, der noch nicht bewegt wurde, zeigt jetzt den aktuellen Pegel statt eines Fragezeichens, oder nichts, wenn TheeJ ihn nicht lesen kann."
+    "Ein Drehregler am SMC-Mixer, der noch nicht bewegt wurde, zeigt jetzt den aktuellen Pegel statt eines Fragezeichens, oder nichts, wenn TheeJ ihn nicht lesen kann.",
+    "Exportieren und Importieren nehmen jetzt auch die Einstellungen des Boards mit: Geschwindigkeit, Lautstärkeverlauf, Tastenbeleuchtung und die Kurzbefehle für das nächste und vorherige Profil."
   ],
   "en": [
     "You can skip calibrating a DIY board. TheeJ then takes its controls in the order the board sends them, and you can still calibrate later in the board’s settings.",
     "While its window is open, TheeJ now has a normal menu bar: TheeJ, File, Edit, Window and Help.",
     "The minimized sidebar is thinner and its profiles are less tall, which leaves more room for the board.",
-    "A knob on the SMC-Mixer that has not been turned yet now shows the current level instead of a question mark, or nothing where TheeJ can’t read it."
+    "A knob on the SMC-Mixer that has not been turned yet now shows the current level instead of a question mark, or nothing where TheeJ can’t read it.",
+    "Export and Import now carry the board’s settings too: speed, volume response, button lights, and the shortcuts for the next and previous profile."
   ],
   "es": [
     "Puedes omitir la calibración de una placa DIY. TheeJ toma entonces los controles en el orden en que la placa los envía, y puedes calibrar más tarde en los ajustes de la placa.",
     "Con su ventana abierta, TheeJ tiene ahora una barra de menús normal: TheeJ, Archivo, Edición, Ventana y Ayuda.",
     "La barra lateral minimizada es más estrecha y sus perfiles son más bajos, así que queda más espacio para la placa.",
-    "Una perilla del SMC-Mixer que aún no se ha girado muestra ahora el nivel actual en vez de un signo de interrogación, o nada si TheeJ no puede leerlo."
+    "Una perilla del SMC-Mixer que aún no se ha girado muestra ahora el nivel actual en vez de un signo de interrogación, o nada si TheeJ no puede leerlo.",
+    "Exportar e Importar ahora incluyen también los ajustes del dispositivo: velocidad, respuesta del volumen, luces de los botones y los atajos para el perfil siguiente y el anterior."
   ],
   "fr": [
     "Vous pouvez ignorer le calibrage d’un boîtier DIY. TheeJ prend alors ses commandes dans l’ordre où il les envoie, et vous pourrez calibrer plus tard dans les réglages du boîtier.",
     "Quand sa fenêtre est ouverte, TheeJ a maintenant une barre des menus normale : TheeJ, Fichier, Édition, Fenêtre et Aide.",
     "La barre latérale réduite est plus étroite et ses profils sont moins hauts, ce qui laisse plus de place au boîtier.",
-    "Un bouton rotatif du SMC-Mixer pas encore tourné affiche maintenant le niveau actuel au lieu d’un point d’interrogation, ou rien si TheeJ ne peut pas le lire."
+    "Un bouton rotatif du SMC-Mixer pas encore tourné affiche maintenant le niveau actuel au lieu d’un point d’interrogation, ou rien si TheeJ ne peut pas le lire.",
+    "Exporter et Importer emportent maintenant aussi les réglages de l’appareil : vitesse, réponse du volume, éclairage des boutons et raccourcis pour le profil suivant et le précédent."
   ],
   "it": [
     "Puoi saltare la calibrazione di una scheda DIY. TheeJ prende allora i comandi nell’ordine in cui la scheda li invia, e puoi calibrare più tardi nelle impostazioni della scheda.",
     "Con la finestra aperta, TheeJ ha ora una normale barra dei menu: TheeJ, File, Modifica, Finestra e Aiuto.",
     "La barra laterale ridotta è più stretta e i suoi profili sono meno alti, così resta più spazio per la scheda.",
-    "Una manopola dell’SMC-Mixer non ancora girata mostra ora il livello attuale invece di un punto interrogativo, o niente se TheeJ non può leggerlo."
+    "Una manopola dell’SMC-Mixer non ancora girata mostra ora il livello attuale invece di un punto interrogativo, o niente se TheeJ non può leggerlo.",
+    "Esporta e Importa ora portano con sé anche le impostazioni del dispositivo: velocità, risposta del volume, luci dei pulsanti e le scorciatoie per il profilo successivo e precedente."
   ],
   "ja": [
     "DIY ボードのキャリブレーションをスキップできるようになりました。TheeJ はボードが送る順番どおりに操作部を割り当てます。キャリブレーションはあとからボードの設定で行えます。",
     "ウインドウを開いている間、TheeJ に通常のメニューバーが表示されるようになりました：TheeJ、ファイル、編集、ウインドウ、ヘルプ。",
     "縮小したサイドバーが細く、プロファイルの高さも低くなり、ボードを広く表示できるようになりました。",
-    "SMC-Mixer のまだ回していないノブに、疑問符ではなく現在のレベルが表示されるようになりました。TheeJ が読み取れない場合は何も表示しません。"
+    "SMC-Mixer のまだ回していないノブに、疑問符ではなく現在のレベルが表示されるようになりました。TheeJ が読み取れない場合は何も表示しません。",
+    "エクスポートとインポートで、ボードの設定も引き継がれるようになりました。速度、音量カーブ、ボタンのライト、次と前のプロファイルのショートカットが対象です。"
   ],
   "ko": [
     "DIY 보드의 보정을 건너뛸 수 있습니다. 그러면 TheeJ가 보드가 보내는 순서대로 조작부를 지정하며, 나중에 보드 설정에서 보정할 수 있습니다.",
     "윈도우가 열려 있는 동안 TheeJ에 일반 메뉴 막대가 표시됩니다: TheeJ, 파일, 편집, 윈도우, 도움말.",
     "최소화한 사이드바가 더 좁아지고 프로필 높이도 낮아져 보드를 위한 공간이 넓어졌습니다.",
-    "아직 돌리지 않은 SMC-Mixer 노브에 물음표 대신 현재 레벨이 표시됩니다. TheeJ가 읽을 수 없으면 아무것도 표시하지 않습니다."
+    "아직 돌리지 않은 SMC-Mixer 노브에 물음표 대신 현재 레벨이 표시됩니다. TheeJ가 읽을 수 없으면 아무것도 표시하지 않습니다.",
+    "이제 내보내기와 가져오기에 보드 설정도 포함됩니다. 속도, 볼륨 곡선, 버튼 조명, 다음 및 이전 프로필 단축키가 함께 옮겨집니다."
   ],
   "pl": [
     "Możesz pominąć kalibrację płytki DIY. TheeJ przyjmuje wtedy elementy w kolejności, w jakiej wysyła je płytka, a skalibrować możesz później w ustawieniach płytki.",
     "Gdy okno jest otwarte, TheeJ ma teraz zwykły pasek menu: TheeJ, Plik, Edycja, Okno i Pomoc.",
     "Zwinięty pasek boczny jest węższy, a profile w nim niższe, więc zostaje więcej miejsca na płytkę.",
-    "Pokrętło SMC-Mixera, którego jeszcze nie obrócono, pokazuje teraz bieżący poziom zamiast znaku zapytania, albo nic, gdy TheeJ nie może go odczytać."
+    "Pokrętło SMC-Mixera, którego jeszcze nie obrócono, pokazuje teraz bieżący poziom zamiast znaku zapytania, albo nic, gdy TheeJ nie może go odczytać.",
+    "Eksport i import obejmują teraz także ustawienia urządzenia: szybkość, krzywą głośności, podświetlenie przycisków oraz skróty do następnego i poprzedniego profilu."
   ],
   "pt": [
     "Você pode pular a calibração de uma placa DIY. O TheeJ usa então os controles na ordem em que a placa os envia, e você pode calibrar depois nas configurações da placa.",
     "Com a janela aberta, o TheeJ agora tem uma barra de menus normal: TheeJ, Arquivo, Editar, Janela e Ajuda.",
     "A barra lateral minimizada está mais estreita e os perfis nela mais baixos, o que deixa mais espaço para a placa.",
-    "Um botão giratório do SMC-Mixer que ainda não foi girado agora mostra o nível atual em vez de um ponto de interrogação, ou nada se o TheeJ não puder lê-lo."
+    "Um botão giratório do SMC-Mixer que ainda não foi girado agora mostra o nível atual em vez de um ponto de interrogação, ou nada se o TheeJ não puder lê-lo.",
+    "Exportar e Importar agora levam também os ajustes do dispositivo: velocidade, resposta do volume, luzes dos botões e os atalhos para o próximo perfil e o anterior."
   ],
   "ru": [
     "Калибровку платы DIY можно пропустить. Тогда TheeJ берёт элементы в том порядке, в каком их отправляет плата, а откалибровать можно позже в настройках платы.",
     "Пока окно открыто, у TheeJ теперь обычная строка меню: TheeJ, Файл, Правка, Окно и Справка.",
     "Свёрнутая боковая панель стала уже, а профили в ней ниже, и плате достаётся больше места.",
-    "Ручка SMC-Mixer, которую ещё не поворачивали, теперь показывает текущий уровень вместо знака вопроса или ничего, если TheeJ не может его прочитать."
+    "Ручка SMC-Mixer, которую ещё не поворачивали, теперь показывает текущий уровень вместо знака вопроса или ничего, если TheeJ не может его прочитать.",
+    "Экспорт и импорт теперь переносят и настройки устройства: скорость, кривую громкости, подсветку кнопок и сочетания клавиш для следующего и предыдущего профиля."
   ],
   "uk": [
     "Калібрування плати DIY можна пропустити. Тоді TheeJ бере елементи в тому порядку, у якому їх надсилає плата, а відкалібрувати можна пізніше в налаштуваннях плати.",
     "Поки вікно відкрите, TheeJ тепер має звичайний рядок меню: TheeJ, Файл, Редагувати, Вікно й Довідка.",
     "Згорнута бічна панель стала вужчою, а профілі в ній нижчими, тож для плати більше місця.",
-    "Ручка SMC-Mixer, яку ще не повертали, тепер показує поточний рівень замість знака питання або нічого, якщо TheeJ не може його прочитати."
+    "Ручка SMC-Mixer, яку ще не повертали, тепер показує поточний рівень замість знака питання або нічого, якщо TheeJ не може його прочитати.",
+    "Експорт та імпорт тепер переносять і налаштування пристрою: швидкість, криву гучності, підсвічування кнопок і сполучення клавіш для наступного та попереднього профілю."
   ],
   "zh": [
     "现在可以跳过 DIY 设备板的校准。TheeJ 会按设备板发送的顺序使用控件，之后仍可在设备板设置中校准。",
     "窗口打开时，TheeJ 现在有了普通的菜单栏：TheeJ、文件、编辑、窗口和帮助。",
     "最小化后的边栏更窄，其中的配置文件也更矮，为设备板留出更多空间。",
-    "SMC-Mixer 上尚未转动的旋钮现在显示当前音量等数值，而不是问号；TheeJ 无法读取时则不显示。"
+    "SMC-Mixer 上尚未转动的旋钮现在显示当前音量等数值，而不是问号；TheeJ 无法读取时则不显示。",
+    "导出和导入现在也包含设备的设置：速度、音量曲线、按钮灯光，以及切换到下一个和上一个配置方案的快捷键。"
   ]
 }

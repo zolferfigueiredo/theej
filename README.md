@@ -310,8 +310,10 @@ knob or fader by the six dots before its name onto another of its kind to move i
 the controls stay where they are. Draw or List sticks per board.
 
 **Export…** saves the profile shown to a file in WeeJ's format, so WeeJ reads it too. **Import…** adds
-a profile from such a file, or from deej's `config.yaml`. Jobs land on the same controls, and buttons
-only come from the same type of board. From Windows, apps and the buttons that open or close an app or
+a profile from such a file, or from deej's `config.yaml`. The board's settings travel along: speed, volume
+response, button lights, and the shortcuts for the next and previous profile. Its name, connection
+and calibration don't, as they belong to the one board. Jobs land on the same controls, and buttons
+and settings only come from the same type of board. From Windows, apps and the buttons that open or close an app or
 press keys stay behind, since they name Windows programs and keys, as does Stop, which a Mac has no key
 for. From deej, master, mic, monitor brightness, `system` as System sounds, `deej.current` as Focused
 app and `deej.unmapped` as Other apps come in, each on the knob or fader that reads its slider, or on a
