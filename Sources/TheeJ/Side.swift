@@ -107,7 +107,8 @@
                 scroll.alphaValue = isEnabled ? 1 : 0.35
             }
         }
-        private var all: CGFloat { CGFloat(rows.count) * 58 - 6 }
+        private static let step = ProfileRow.tall + 6
+        private var all: CGFloat { CGFloat(rows.count) * ProfileList.step - 6 }
 
         init(_ board: Board?, thin: Bool, open: Bool, _ does: Side.Does) {
             let letters = initials((board?.profiles ?? []).map(\.name))
@@ -152,10 +153,11 @@
         override func setFrameSize(_ size: NSSize) {
             super.setFrameSize(size)
             stack.frame = NSRect(x: 0, y: 0, width: size.width, height: all)
-            for (i, row) in rows.enumerated() { row.set(0, 58 * CGFloat(i), size.width, 52) }
+            let step = ProfileList.step
+            for (i, row) in rows.enumerated() { row.set(0, step * CGFloat(i), size.width, ProfileRow.tall) }
             // Where there is more of it, the list ends inside a row.
             let room = size.height - 42
-            scroll.frame = NSRect(x: 0, y: 0, width: size.width, height: all <= room ? all : ((room - 32) / 58).rounded(.down) * 58 + 32)
+            scroll.frame = NSRect(x: 0, y: 0, width: size.width, height: all <= room ? all : ((room - 26) / step).rounded(.down) * step + 26)
             fade.isHidden = all <= room
             fade.set(0, scroll.frame.maxY - 28, size.width, 28)
             if let on = rows.firstIndex(where: \.on), on != followed, size.height > 0 {
@@ -170,6 +172,7 @@
     // A profile: its name and shortcut, or its letter while the sidebar is thin. The one in use is filled, and only outlined
     // while General or About is open instead of its board.
     final class ProfileRow: Press {
+        static let tall: CGFloat = 40  // as wide as it is while the sidebar is thin
         var name = "", keys = "", letters = "", on = false, open = true
         override var ring: CGFloat { UI.r2 }
 
@@ -188,8 +191,8 @@
                 return
             }
             let two = !keys.isEmpty
-            put(name, UI.font(UI.body, .semibold), ink, NSRect(x: 14, y: two ? 9 : 0, width: r.width - (lit ? 50 : 24), height: two ? 17 : r.height), middle: !two)
-            if two { put(keys, UI.font(UI.small, .medium), lit ? UI.window.withAlphaComponent(0.66) : UI.ink2, NSRect(x: 14, y: 27, width: r.width - 24, height: 15)) }
+            put(name, UI.font(UI.body, .semibold), ink, NSRect(x: 14, y: two ? 4 : 0, width: r.width - (lit ? 50 : 24), height: two ? 17 : r.height), middle: !two)
+            if two { put(keys, UI.font(UI.small, .medium), lit ? UI.window.withAlphaComponent(0.66) : UI.ink2, NSRect(x: 14, y: 21, width: r.width - 24, height: 15)) }
             // The profile in use can be edited from here.
             if lit { putSymbol("pencil", 16, UI.window.withAlphaComponent(0.8), at: NSPoint(x: r.maxX - 22, y: r.midY), .bold) }
         }
