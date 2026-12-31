@@ -9,7 +9,8 @@
         var more = 0  // jobs or actions after the first
         var second = ""  // the line under the label: the other job by name, how many more, or the device it reaches
         var icon: ((CGFloat, NSPoint, NSColor) -> Void)?  // size, centre, colour for a symbol
-        var level: CGFloat?  // 0 to 1, nil until the control has been read
+        var level: CGFloat?  // where the control stands, 0 to 1, nil until it has been read
+        var curve = Curve.linear  // what its first job makes of that
         var isButton = false
         var empty = false
         var muted = false
@@ -19,7 +20,7 @@
         var lit = false  // its light is on
         var unread = false  // the board is there, but this control has not said where it stands
 
-        var percent: String { level.map { "\(Int(($0 * 100).rounded()))%" } ?? "" }
+        var percent: String { level.map { "\(TheeJ.percent(curve.level(Float32($0))))%" } ?? "" }
 
         // What changes by itself, many times a second: its level, its mute and its light.
         mutating func read(_ live: Live) {
@@ -98,6 +99,7 @@
         face.more = max(jobs.count - 1, 0)
         face.second = jobs.count == 2 ? jobLabel(jobs[1]) : jobs.count == 1 ? reach(jobs[0], live) : moreWords(face.more)
         face.icon = jobs.first.map { jobFace($0, live) }
+        face.curve = jobs.first.map { board.curve(control).on($0) } ?? .linear
         face.blocked = live.blockedApps && jobs.contains(where: \.capturesSound)
         face.gone = jobs.contains { live.away($0) }
         face.read(live)

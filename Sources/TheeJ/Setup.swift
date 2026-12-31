@@ -20,6 +20,14 @@ enum Target: Hashable, Codable {
     case app(String)  // one app's volume, by bundle identifier
     case focusedApp  // the frontmost app's volume
     case otherApps  // the volume of every app that has none of its own
+
+    // The jobs that follow a Curve. Every other one follows its control's travel as it is.
+    var isVolume: Bool {
+        switch self {
+        case .master, .microphone, .systemSounds, .app, .focusedApp, .otherApps: return true
+        default: return false
+        }
+    }
 }
 
 // Knobs as saved before profiles, each with its own job. Only read, to make the first board.
@@ -158,6 +166,26 @@ enum Speed: String, CaseIterable, Codable {
         case .superFast: return 0.15
         }
     }
+}
+
+// How a volume follows its control's travel, picked for a board's faders and for its knobs. The raw values are saved.
+enum Curve: String, CaseIterable, Codable {
+    // Logarithmic gives the quiet end more of the travel, as an audio fader does: half way is 24%, about 12 dB down.
+    case linear, logarithmic
+
+    var title: String { tr("curve.\(rawValue)") }
+
+    // What a board's faders and knobs start with.
+    static func usual(_ type: BoardType) -> Curve { type == .smc ? .logarithmic : .linear }
+
+    // The curve a job follows: only volumes have one.
+    func on(_ job: Target) -> Curve { job.isVolume ? self : .linear }
+
+    // Where a control at a position, 0 to 1, puts its job.
+    func level(_ position: Float32) -> Float32 { self == .linear ? position : (pow(10, position) - 1) / 9 }
+
+    // level the other way round: where a control stands for its job to be at a level.
+    func position(_ level: Float32) -> Float32 { self == .linear ? level : log10(1 + 9 * level) }
 }
 
 // The domain is the bundle identifier, com.zolfer.theej. A suite with that name is refused, since
