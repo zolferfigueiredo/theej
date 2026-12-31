@@ -33,6 +33,54 @@
         }
     }
 
+    // The menu bar while Settings is open, as Deploydz's.
+    func mainMenu(_ target: MenuBar?) -> NSMenu {
+        let bar = NSMenu()
+        func add(_ title: String, _ items: [NSMenuItem]) -> NSMenu {
+            let menu = NSMenu(title: title)
+            menu.items = items
+            bar.addItem(withTitle: title, action: nil, keyEquivalent: "").submenu = menu
+            return menu
+        }
+        // Goes to whatever has the focus.
+        func item(_ key: String, _ action: Selector, _ shortcut: String = "", _ modifiers: NSEvent.ModifierFlags = .command) -> NSMenuItem {
+            let item = NSMenuItem(title: tr(key), action: action, keyEquivalent: shortcut)
+            item.keyEquivalentModifierMask = modifiers
+            return item
+        }
+        func own(_ key: String, _ action: Selector, _ shortcut: String = "") -> NSMenuItem {
+            let item = item(key, action, shortcut)
+            item.target = target
+            return item
+        }
+        _ = add(
+            appName,
+            [
+                own("about", #selector(MenuBar.about)), own("check", #selector(MenuBar.checkNow)), .separator(),
+                own("settings", #selector(MenuBar.openSettings), ","), .separator(),
+                item("hide_app", #selector(NSApplication.hide), "h"), item("hide_others", #selector(NSApplication.hideOtherApplications), "h", [.command, .option]),
+                item("show_all", #selector(NSApplication.unhideAllApplications)), .separator(),
+                // Cmd-Q only closes the window: quitting would stop every board.
+                item("close_window", #selector(NSWindow.performClose), "q"), own("quit", #selector(MenuBar.quit)),
+            ])
+        _ = add(tr("file"), [item("close_window", #selector(NSWindow.performClose), "w")])
+        _ = add(
+            tr("edit"),
+            [
+                item("undo", Selector(("undo:")), "z"), item("redo", Selector(("redo:")), "z", [.command, .shift]), .separator(),
+                item("cut", #selector(NSText.cut), "x"), item("copy", #selector(NSText.copy(_:)), "c"), item("paste", #selector(NSText.paste), "v"),
+                item("select_all", #selector(NSText.selectAll), "a"),
+            ])
+        NSApplication.shared.windowsMenu = add(
+            tr("window"),
+            [
+                item("minimize", #selector(NSWindow.performMiniaturize), "m"), item("zoom", #selector(NSWindow.performZoom)), .separator(),
+                item("bring_all_to_front", #selector(NSApplication.arrangeInFront)),
+            ])
+        NSApplication.shared.helpMenu = add(tr("help"), [own("app_help", #selector(MenuBar.showHelp))])
+        return bar
+    }
+
     final class MenuBar: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDelegate, NSTextFieldDelegate {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         let menu = NSMenu()  // a right click's, lent to the item only while it opens
@@ -143,24 +191,6 @@
             return tr("not_connected")
         }
 
-        // Beside the Apple menu while Settings is open: the icon's menu, under the app's name. Cmd-W and Cmd-Q close the
-        // window in front, as quitting would stop every board. Their menu is hidden whole, as macOS adds a Close All to it.
-        func mainMenu() -> NSMenu {
-            let main = NSMenu()
-            let app = NSMenu(title: appName)
-            app.delegate = self
-            app.autoenablesItems = false
-            menuNeedsUpdate(app)
-            main.addItem(withTitle: appName, action: nil, keyEquivalent: "").submenu = app
-            let keys = NSMenu()
-            for key in ["w", "q"] { keys.addItem(withTitle: "", action: #selector(NSWindow.performClose(_:)), keyEquivalent: key) }
-            let holder = main.addItem(withTitle: "", action: nil, keyEquivalent: "")
-            holder.submenu = keys
-            holder.isHidden = true
-            holder.allowsKeyEquivalentWhenHidden = true
-            return main
-        }
-
         // Rebuilt as the menu opens, so the status lines are never stale. Settings first, then a block for each
         // board that is on: its status, its jobs' levels, its profiles and its Calibrate.
         func menuNeedsUpdate(_ menu: NSMenu) {
@@ -244,8 +274,7 @@
             auto.image = NSImage(size: NSSize(width: 16, height: 16))  // lines the title up with the icon rows
             menu.addItem(auto)
             menu.addItem(.separator())
-            // No key in the main menu, where Cmd-Q closes the window.
-            menu.addItem(entry(tr("quit"), #selector(quit), menu === self.menu ? "q" : "", symbol: "xmark.square"))
+            menu.addItem(entry(tr("quit"), #selector(quit), "q", symbol: "xmark.square"))
             showImages(menu)
         }
 
@@ -403,6 +432,8 @@
                 text: mixers > 1 && changed.count == 1 ? "\(first.name) · \(style)" : style)
         }
 
+        @objc func showHelp() { NSWorkspace.shared.open(URL(string: "https://theej.zolfer.com/")!) }
+
         @objc func quit() {
             NSApp.terminate(nil)
         }
@@ -443,6 +474,7 @@
         func setLanguage(_ language: Language) {
             prefs.set(language.rawValue, forKey: "language")
             refresh()
+            NSApp.mainMenu = mainMenu(self)
             if wizard != nil { showStep() }
             guard let old = settingsWindow else { return }
             let tab = old.toolbar?.selectedItemIdentifier ?? .general

@@ -94,6 +94,6 @@
     midi = MIDI()
     startBoards()
     if saved.boards.isEmpty { DispatchQueue.main.async { menuBar?.openSettings() } }  // where a first board is added
-    app.mainMenu = menuBar?.mainMenu()
+    app.mainMenu = mainMenu(menuBar)
     app.run()
 #endif
