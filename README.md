@@ -266,7 +266,8 @@ value of every one of its jobs, one job per line in control order, an app's with
 profiles, with a check by the active one and each one's shortcut. Then come Launch at login and Keep
 in Dock, About TheeJ, which opens the About tab of Settings, Check for updates… with Check
 automatically (daily, weekly by default, or never), and Quit TheeJ. Settings can leave the profiles
-out.
+out. While Settings is open, the same menu is under **TheeJ**, beside the Apple menu. ⌘W and ⌘Q close
+the window, and only Quit TheeJ quits.
 
 Settings can show each connected board's profile name beside the icon, or hide the icon altogether.
 **Keep in Dock** pins a shortcut to TheeJ in the Dock, as the Dock's own Keep in Dock does; clicking it

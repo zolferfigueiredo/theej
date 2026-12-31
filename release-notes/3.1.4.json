@@ -2,39 +2,51 @@
   "version": "3.1.4",
   "date": "2026-12-31",
   "de": [
-    "Du kannst die Kalibrierung eines DIY-Boards überspringen. TheeJ übernimmt die Bedienelemente dann in der Reihenfolge, in der das Board sie sendet, und kalibrieren kannst du jederzeit später in den Board-Einstellungen."
+    "Du kannst die Kalibrierung eines DIY-Boards überspringen. TheeJ übernimmt die Bedienelemente dann in der Reihenfolge, in der das Board sie sendet, und kalibrieren kannst du jederzeit später in den Board-Einstellungen.",
+    "Solange die Einstellungen offen sind, zeigt die Menüleiste jetzt ein TheeJ-Menü neben dem Apple-Menü, mit denselben Einträgen wie das Menü des Symbols."
   ],
   "en": [
-    "You can skip calibrating a DIY board. TheeJ then takes its controls in the order the board sends them, and you can still calibrate later in the board’s settings."
+    "You can skip calibrating a DIY board. TheeJ then takes its controls in the order the board sends them, and you can still calibrate later in the board’s settings.",
+    "While Settings is open, the menu bar now shows a TheeJ menu beside the Apple menu, with the same items as the icon’s menu."
   ],
   "es": [
-    "Puedes omitir la calibración de una placa DIY. TheeJ toma entonces los controles en el orden en que la placa los envía, y puedes calibrar más tarde en los ajustes de la placa."
+    "Puedes omitir la calibración de una placa DIY. TheeJ toma entonces los controles en el orden en que la placa los envía, y puedes calibrar más tarde en los ajustes de la placa.",
+    "Con los ajustes abiertos, la barra de menús muestra ahora un menú TheeJ junto al menú Apple, con las mismas opciones que el menú del icono."
   ],
   "fr": [
-    "Vous pouvez ignorer le calibrage d’un boîtier DIY. TheeJ prend alors ses commandes dans l’ordre où il les envoie, et vous pourrez calibrer plus tard dans les réglages du boîtier."
+    "Vous pouvez ignorer le calibrage d’un boîtier DIY. TheeJ prend alors ses commandes dans l’ordre où il les envoie, et vous pourrez calibrer plus tard dans les réglages du boîtier.",
+    "Quand les réglages sont ouverts, la barre des menus affiche maintenant un menu TheeJ à côté du menu Apple, avec les mêmes éléments que le menu de l’icône."
   ],
   "it": [
-    "Puoi saltare la calibrazione di una scheda DIY. TheeJ prende allora i comandi nell’ordine in cui la scheda li invia, e puoi calibrare più tardi nelle impostazioni della scheda."
+    "Puoi saltare la calibrazione di una scheda DIY. TheeJ prende allora i comandi nell’ordine in cui la scheda li invia, e puoi calibrare più tardi nelle impostazioni della scheda.",
+    "Con le impostazioni aperte, la barra dei menu mostra ora un menu TheeJ accanto al menu Apple, con le stesse voci del menu dell’icona."
   ],
   "ja": [
-    "DIY ボードのキャリブレーションをスキップできるようになりました。TheeJ はボードが送る順番どおりに操作部を割り当てます。キャリブレーションはあとからボードの設定で行えます。"
+    "DIY ボードのキャリブレーションをスキップできるようになりました。TheeJ はボードが送る順番どおりに操作部を割り当てます。キャリブレーションはあとからボードの設定で行えます。",
+    "設定を開いている間、メニューバーのアップルメニューの横に TheeJ メニューが表示されるようになりました。内容はアイコンのメニューと同じです。"
   ],
   "ko": [
-    "DIY 보드의 보정을 건너뛸 수 있습니다. 그러면 TheeJ가 보드가 보내는 순서대로 조작부를 지정하며, 나중에 보드 설정에서 보정할 수 있습니다."
+    "DIY 보드의 보정을 건너뛸 수 있습니다. 그러면 TheeJ가 보드가 보내는 순서대로 조작부를 지정하며, 나중에 보드 설정에서 보정할 수 있습니다.",
+    "설정이 열려 있는 동안 메뉴 막대의 Apple 메뉴 옆에 TheeJ 메뉴가 표시됩니다. 항목은 아이콘의 메뉴와 같습니다."
   ],
   "pl": [
-    "Możesz pominąć kalibrację płytki DIY. TheeJ przyjmuje wtedy elementy w kolejności, w jakiej wysyła je płytka, a skalibrować możesz później w ustawieniach płytki."
+    "Możesz pominąć kalibrację płytki DIY. TheeJ przyjmuje wtedy elementy w kolejności, w jakiej wysyła je płytka, a skalibrować możesz później w ustawieniach płytki.",
+    "Gdy ustawienia są otwarte, pasek menu pokazuje teraz menu TheeJ obok menu Apple, z tymi samymi pozycjami co menu ikony."
   ],
   "pt": [
-    "Você pode pular a calibração de uma placa DIY. O TheeJ usa então os controles na ordem em que a placa os envia, e você pode calibrar depois nas configurações da placa."
+    "Você pode pular a calibração de uma placa DIY. O TheeJ usa então os controles na ordem em que a placa os envia, e você pode calibrar depois nas configurações da placa.",
+    "Com as configurações abertas, a barra de menus agora mostra um menu TheeJ ao lado do menu Apple, com os mesmos itens do menu do ícone."
   ],
   "ru": [
-    "Калибровку платы DIY можно пропустить. Тогда TheeJ берёт элементы в том порядке, в каком их отправляет плата, а откалибровать можно позже в настройках платы."
+    "Калибровку платы DIY можно пропустить. Тогда TheeJ берёт элементы в том порядке, в каком их отправляет плата, а откалибровать можно позже в настройках платы.",
+    "Пока открыты настройки, в строке меню рядом с меню Apple теперь есть меню TheeJ с теми же пунктами, что и в меню значка."
   ],
   "uk": [
-    "Калібрування плати DIY можна пропустити. Тоді TheeJ бере елементи в тому порядку, у якому їх надсилає плата, а відкалібрувати можна пізніше в налаштуваннях плати."
+    "Калібрування плати DIY можна пропустити. Тоді TheeJ бере елементи в тому порядку, у якому їх надсилає плата, а відкалібрувати можна пізніше в налаштуваннях плати.",
+    "Поки відкрито налаштування, у рядку меню поруч із меню Apple тепер є меню TheeJ з тими самими пунктами, що й у меню значка."
   ],
   "zh": [
-    "现在可以跳过 DIY 设备板的校准。TheeJ 会按设备板发送的顺序使用控件，之后仍可在设备板设置中校准。"
+    "现在可以跳过 DIY 设备板的校准。TheeJ 会按设备板发送的顺序使用控件，之后仍可在设备板设置中校准。",
+    "打开设置时，菜单栏中的苹果菜单旁现在会显示 TheeJ 菜单，内容与图标的菜单相同。"
   ]
 }

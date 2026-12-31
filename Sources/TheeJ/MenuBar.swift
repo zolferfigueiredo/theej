@@ -143,6 +143,24 @@
             return tr("not_connected")
         }
 
+        // Beside the Apple menu while Settings is open: the icon's menu, under the app's name. Cmd-W and Cmd-Q close the
+        // window in front, as quitting would stop every board. Their menu is hidden whole, as macOS adds a Close All to it.
+        func mainMenu() -> NSMenu {
+            let main = NSMenu()
+            let app = NSMenu(title: appName)
+            app.delegate = self
+            app.autoenablesItems = false
+            menuNeedsUpdate(app)
+            main.addItem(withTitle: appName, action: nil, keyEquivalent: "").submenu = app
+            let keys = NSMenu()
+            for key in ["w", "q"] { keys.addItem(withTitle: "", action: #selector(NSWindow.performClose(_:)), keyEquivalent: key) }
+            let holder = main.addItem(withTitle: "", action: nil, keyEquivalent: "")
+            holder.submenu = keys
+            holder.isHidden = true
+            holder.allowsKeyEquivalentWhenHidden = true
+            return main
+        }
+
         // Rebuilt as the menu opens, so the status lines are never stale. Settings first, then a block for each
         // board that is on: its status, its jobs' levels, its profiles and its Calibrate.
         func menuNeedsUpdate(_ menu: NSMenu) {
@@ -226,7 +244,8 @@
             auto.image = NSImage(size: NSSize(width: 16, height: 16))  // lines the title up with the icon rows
             menu.addItem(auto)
             menu.addItem(.separator())
-            menu.addItem(entry(tr("quit"), #selector(quit), "q", symbol: "xmark.square"))
+            // No key in the main menu, where Cmd-Q closes the window.
+            menu.addItem(entry(tr("quit"), #selector(quit), menu === self.menu ? "q" : "", symbol: "xmark.square"))
             showImages(menu)
         }
 
