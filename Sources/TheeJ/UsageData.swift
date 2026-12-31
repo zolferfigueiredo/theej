@@ -52,11 +52,7 @@ func setUsageData(_ on: Bool, in defaults: UserDefaults = prefs) {
     version: String = appVersion, now: Date = .now, in defaults: UserDefaults = prefs, send: (UsageMessage) async -> Bool = sendUsage
 ) async {
     guard sendsUsageData(defaults) else { return }
-    // Sunday on every Mac, whatever its own week starts with: the server counts all copies by the same week.
-    var calendar = Calendar(identifier: .gregorian)
-    calendar.firstWeekday = 1
-    calendar.timeZone = .gmt
-    let week = calendar.dateInterval(of: .weekOfYear, for: now)?.start
+    let week = Int((now.timeIntervalSince1970 + 4 * 86400) / 604800)  // from Sunday, UTC, as the server counts: 1970 began on a Thursday
     let reported = defaults.string(forKey: "usageVersion")
     let event =
         switch reported {
@@ -64,7 +60,7 @@ func setUsageData(_ on: Bool, in defaults: UserDefaults = prefs) {
         case version: "active"
         default: "updated"
         }
-    guard event != "active" || defaults.object(forKey: "usageWeek") as? Date != week else { return }
+    guard event != "active" || defaults.object(forKey: "usageWeek") as? Int != week else { return }
     let id = defaults.string(forKey: "usageID") ?? UUID().uuidString.lowercased()
     defaults.set(id, forKey: "usageID")
     let sent = await send(UsageMessage(event: event, id: id, version: version, previous: event == "updated" ? reported : nil))
