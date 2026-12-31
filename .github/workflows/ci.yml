@@ -2,6 +2,8 @@ name: Checks
 # Not on main too: the pull request ran them, and a release runs the tests again.
 on:
   pull_request:
+    # Text, docs, git hooks, helper scripts and other workflows start no checks.
+    paths: ['**', '!**/*.md', '!docs/**', '!.githooks/**', '!.github/**', '!run.*', '!scripts/**/*.sh', '!scripts/**/*.bat', '!scripts/**/*.ps1', '.github/workflows/ci.yml']
 concurrency:  # a newer push to the same branch replaces the run
   group: ci-${{ github.ref }}
   cancel-in-progress: true

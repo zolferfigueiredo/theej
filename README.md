@@ -451,7 +451,7 @@ version (betas only in a beta), which the app shows before it updates.
 Each version's notes are `release-notes/<version>.json`: its `version`, its `date` and, for each of
 the 12 languages, the same lines saying what changed. Write it in the pull request that raises the version.
 
-Every push to `main` whose version isn't released yet is released by `.github/workflows/release.yml`. A throwaway virtual Mac on z's Mac runs `./scripts/release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./scripts/release.sh sign`, so the key never leaves its keychain. A pull request that changes the release files runs only the build half. The runner, set up once on that Mac:
+Raising the version is the release: a push to `main` that changes `Info.plist` is released by `.github/workflows/release.yml`, and no other merge starts it. A throwaway virtual Mac on z's Mac runs `./scripts/release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./scripts/release.sh sign`, so the key never leaves its keychain. No pull request starts it. The runner, set up once on that Mac:
 
 1. On GitHub, open Settings > Actions > Runners > New self-hosted runner (macOS, ARM64), and download it into `~/www/actions-runner/theej` as that page shows.
 2. From a terminal where `gh` and Homebrew are on the PATH (the runner keeps that PATH), run `./config.sh --url https://github.com/zolferfigueiredo/theej --token <the token on that page> --labels release --name theej-mac --unattended`, then `./svc.sh install`. Then run `plutil -remove SessionCreate ~/Library/LaunchAgents/actions.runner.zolferfigueiredo-theej.theej-mac.plist` and `./svc.sh stop && ./svc.sh start`: with its own session, the runner can't use the login keychain, and `codesign` fails with errSecInternalComponent. The runner then starts at login, and `~/www/actions-runner/run.sh` starts every runner in that folder.
@@ -460,7 +460,7 @@ Every push to `main` whose version isn't released yet is released by `.github/wo
 
 While that Mac is off or logged out, the sign job waits; Re-run failed jobs retries it with the same build.
 
-**CI** builds and tests every pull request on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, fails a pull request that changes the app without
+**CI** builds and tests every pull request that changes more than texts and helper scripts on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, fails a pull request that changes the app without
 raising its version in `Info.plist`, and fails one whose version has no release notes.
 
 <details>
