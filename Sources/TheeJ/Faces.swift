@@ -18,7 +18,6 @@
         var blocked = false  // macOS has not allowed TheeJ to set this app
         var gone = false  // the app or screen is not there
         var lit = false  // its light is on
-        var unread = false  // the board is there, but this control has not said where it stands
 
         var percent: String { level.map { "\(TheeJ.percent(curve.level(Float32($0))))%" } ?? "" }
 
@@ -27,7 +26,6 @@
             lit = isButton && live.levels.lit.contains(control)
             guard !isButton else { return }
             level = control < live.levels.values.count && live.levels.values[control] >= 0 ? CGFloat(live.levels.values[control]) / 1023 : nil
-            unread = level == nil && live.link == .connected && !lost && !empty
             muted = live.levels.muted.contains(control)
         }
     }
@@ -202,8 +200,6 @@
         let gap = NSRect(x: c.x - r, y: c.y + max(r * 0.66, capR + (small ? 2 : 6)), width: d, height: small ? 16 : 18)
         if f.muted {
             put(tr("muted"), UI.font(small ? UI.small : UI.body, .semibold), UI.muted, gap, .center, middle: true)
-        } else if f.unread {
-            put("?", UI.font(small ? UI.body : UI.title, .semibold), UI.ink2, gap, .center, middle: true)
         } else if f.level != nil, !f.empty {
             put(f.percent, UI.digits(d < 60 ? UI.small : small ? UI.body : UI.title, .semibold), UI.ink, gap, .center, middle: true)
         }

@@ -18,6 +18,7 @@
         var picked: Int? { didSet { if let shown { Desk.picks[shown] = picked } } }
         var arranging = false
         var levels = Levels()  // of the board shown
+        private var asking: Timer?  // for them, every second
         var touched: Int?
         var reach = Reach()
         var news: String?  // what the last import left out, or why it or an export failed
@@ -81,6 +82,7 @@
             Desk.toSetUp = nil
             endRun()
             shared.setWatching(nil)
+            asking?.invalidate()
             NSApp.setActivationPolicy(.accessory)
             if menuBar?.desk === self { menuBar?.desk = nil }
         }
@@ -183,8 +185,12 @@
             let id = window.occlusionState.contains(.visible) && (run != nil || [.controls, .lights].contains(page)) ? shown : nil
             guard id != shared.config().watching else { return }
             shared.setWatching(id)
+            asking?.invalidate()
             guard let id else { return }
-            engineQueue.async { if let state = boardStates[id] { showLive(id, state) } }
+            let ask = { engineQueue.async { if let state = boardStates[id] { showLive(id, state) } } }
+            ask()
+            // A MIDI board's knobs not turned yet show their jobs' levels, which change without them.
+            if board?.type.isMIDI == true { asking = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in ask() } }
         }
 
         // MARK: Drawing it

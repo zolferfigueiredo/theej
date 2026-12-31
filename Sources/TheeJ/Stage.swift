@@ -420,7 +420,7 @@
         }
 
         private func levelWords(_ f: Face) -> (String, NSColor) {
-            f.muted ? (tr("muted"), UI.muted) : f.unread ? ("?", UI.ink2) : (f.percent, UI.ink)
+            f.muted ? (tr("muted"), UI.muted) : (f.percent, UI.ink)
         }
 
         // A fader has no room on its cap, so its icon sits under it beside the level.

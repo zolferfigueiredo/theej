@@ -91,12 +91,13 @@ func smcMode(_ message: UInt32) -> Bool? {
 // MIDI short messages as a frame of 0...1023 values. A control that has not moved yet reads -1, since its
 // position is unknown until the mixer sends it.
 struct MixerState {
+    static let knobs = 30..<38  // their columns
     private(set) var values = Array(repeating: -1, count: mixerColumns)
     private(set) var lastChanged: Int?  // the column the last feed changed
 
     // The knobs go back to unknown, so each starts again from where its job is.
     mutating func forgetKnobs() {
-        for column in 30..<38 { values[column] = -1 }
+        for column in MixerState.knobs { values[column] = -1 }
     }
 
     // Whether a column changed, and the id of a button just pressed, the same id in either mode. seed is

@@ -52,3 +52,22 @@ import Testing
     #expect(boards.map(\.faderCurve) == [.linear, .logarithmic, .logarithmic])
     #expect(boards.map(\.knobCurve) == [.linear, .logarithmic, .linear])
 }
+
+// A knob of a MIDI board only sends steps, so until it is turned it shows where its job is, or nothing where that can't be read.
+// A fader stands somewhere it hasn't said yet, whatever its job does.
+@Test func aKnobNotTurnedYetShowsItsJobsLevel() {
+    var board = Board.make(id: "d1", name: "SMC", type: .smc, profileName: "Default")
+    let knobs = board.controls.indices.filter { board.controls[$0].input.map(MixerState.knobs.contains) == true }
+    let fader = board.controls.firstIndex { $0.kind == .fader }!
+    board.profiles[0].jobs = Array(repeating: [], count: board.controls.count)
+    for control in [knobs[0], fader] { board.profiles[0].jobs[control] = [.app("test.never.set")] }  // so at its own 100%
+    for control in knobs[1...2] { board.profiles[0].jobs[control] = [.contrast(0)] }
+    let state = BoardState()
+    state.lastApplied[knobs[2]] = 0.4
+    var shown = shownLevels(board, state)
+    #expect([knobs[0], knobs[1], knobs[2], fader].map { shown[$0] } == [1023, -1, 409, -1])
+    state.live = Array(repeating: -1, count: board.controls.count)
+    state.live[knobs[0]] = 200
+    shown = shownLevels(board, state)
+    #expect(shown[knobs[0]] == 200 && shown[knobs[2]] == 409)
+}
