@@ -337,6 +337,8 @@ extension Strings {
         "update_now": "Installa ora",
         "update_question": "Hai la {version}. Aggiornare ora?",
         "updating_to": "Aggiornamento di TheeJ alla {version}",
+        "usage_data": "Invia dati di utilizzo",
+        "usage_data_note": "Conta le copie in uso, con un ID casuale, la versione dell’app, la tua versione di macOS e il tipo di chip.",
         "version": "Versione {version}",
         "website": "Sito web",
         "weekly": "Ogni settimana",

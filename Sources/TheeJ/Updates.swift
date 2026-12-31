@@ -352,6 +352,7 @@ func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
 
     extension MenuBar {
         @objc func autoCheck() {
+            Task { await reportUsage() }
             let every = TimeInterval(prefs.integer(forKey: "updateEvery"))
             guard updateCheckIsDue(last: prefs.object(forKey: "lastUpdateCheck") as? Date, every: every, now: .now) else { return }
             checkForUpdates(quiet: true)

@@ -336,6 +336,8 @@ extension Strings {
         "update_now": "立即更新",
         "update_question": "当前版本为 {version}。现在更新吗？",
         "updating_to": "正在将 TheeJ 更新到 {version}",
+        "usage_data": "发送使用数据",
+        "usage_data_note": "通过随机 ID、应用版本、macOS 版本和芯片类型统计正在使用的副本数。",
         "version": "版本 {version}",
         "website": "网站",
         "weekly": "每周",

@@ -338,6 +338,8 @@ extension Strings {
         "update_now": "Встановити зараз",
         "update_question": "У вас {version}. Оновити зараз?",
         "updating_to": "Оновлення TheeJ до {version}",
+        "usage_data": "Надсилати дані про використання",
+        "usage_data_note": "Рахує копії, якими користуються, за випадковим ID, версією програми, версією macOS і типом чипа.",
         "version": "Версія {version}",
         "website": "Сайт",
         "weekly": "Щотижня",

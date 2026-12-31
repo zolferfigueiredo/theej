@@ -308,6 +308,7 @@
                         menuBar?.toggleLogin(); self?.look(); self?.needsRefresh()
                     }),
             ]
+            app.append(Row(title: tr("usage_data"), note: tr("usage_data_note"), control: toggle(sendsUsageData()) { setUsageData($0) }))
             if let state = reach.m1ddc { app.append(Row(title: "m1ddc", note: tr("m1ddc.note"), control: m1ddcState(state))) }
             return Form([
                 [
