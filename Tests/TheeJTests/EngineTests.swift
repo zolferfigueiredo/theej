@@ -5,10 +5,12 @@
 
     // What the engine would have set, in place of this Mac's volume.
     private final class Recorder {
-        var applied: [(jobs: [Target], scalar: Float32, hud: Bool)] = []
+        var applied: [(jobs: [Target], scalar: Float32, curve: Curve, hud: Bool)] = []
 
-        func apply(_ jobs: [Target], _ scalar: Float32, _ settle: Double, _ shown: inout Set<CGDirectDisplayID>, _ hud: Bool) {
-            applied.append((jobs, scalar, hud))
+        func apply(
+            _ jobs: [Target], _ scalar: Float32, _ curve: Curve, _ settle: Double, _ shown: inout Set<CGDirectDisplayID>, _ hud: Bool
+        ) {
+            applied.append((jobs, scalar, curve, hud))
         }
     }
 
@@ -58,6 +60,19 @@
         toggleMute(board, 0, key: 9, state, apply: recorder.apply)
         unmuteAll(board, apply: recorder.apply)
         #expect(recorder.applied.last?.scalar == 1 && recorder.applied.last?.hud == false && state.muted.isEmpty)
+    }
+
+    // Faders and knobs each hand on their own curve, and the state keeps where they stand.
+    @Test func eachKindFollowsItsOwnCurve() {
+        let recorder = Recorder()
+        let state = BoardState()
+        var board = Board.make(id: "e5", name: "Desk", type: .diy, knobs: 1, faders: 1, profileName: "Default")
+        (board.controls[0].input, board.controls[1].input, board.faderCurve) = (0, 1, .logarithmic)
+        board.profiles[0].jobs = [[.master], [.app("a.b"), .zoom]]
+        handle([0, 0], of: board, state, calibrating: false, apply: recorder.apply)
+        handle([512, 512], of: board, state, calibrating: false, apply: recorder.apply)
+        #expect(recorder.applied.map(\.curve) == [.linear, .logarithmic])
+        #expect(abs(state.lastApplied[1]! - 0.5) < 0.001)
     }
 
     @Test func calibratingTracksWithoutApplying() {

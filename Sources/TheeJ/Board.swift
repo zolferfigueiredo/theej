@@ -48,6 +48,8 @@ struct Board: Codable, Equatable {
     var port = ""  // "" finds a DIY board by itself; a MIDI input's name otherwise
     var baud = 9600
     var speed = Speed.slow
+    var faderCurve: Curve  // how the volumes on its faders follow, and on its knobs
+    var knobCurve: Curve
     var controls: [Control] = []
     var list = false  // shows the List view in place of the drawing
     var layout: [[Int]]?  // a DIY or MIDI board's drawing, rows of control indices; nil draws a row per kind
@@ -59,12 +61,13 @@ struct Board: Codable, Equatable {
 
     // The keys and their spelling are WeeJ's, so the two apps' boards read alike.
     enum CodingKeys: String, CodingKey {
-        case id, name, type, enabled, port, baud = "baudRate", speed, controls, view, layout, profiles, active = "profile"
+        case id, name, type, enabled, port, baud = "baudRate", speed, faderCurve, knobCurve, controls, view, layout, profiles, active = "profile"
         case next = "nextProfile", previous = "previousProfile", lights
     }
 
     init(id: String, name: String, type: BoardType) {
         (self.id, self.name, self.type) = (id, name, type)
+        (faderCurve, knobCurve) = (.usual(type), .usual(type))
     }
 
     // Never fails on one bad value: only a board of a type this version doesn't know is dropped.
@@ -77,6 +80,8 @@ struct Board: Codable, Equatable {
         port = (try? values.decode(String.self, forKey: .port)) ?? ""
         baud = (try? values.decode(Int.self, forKey: .baud)).flatMap { $0 > 0 ? $0 : nil } ?? 9600
         speed = (try? values.decode(Speed.self, forKey: .speed)) ?? .slow
+        faderCurve = (try? values.decode(Curve.self, forKey: .faderCurve)) ?? .usual(type)
+        knobCurve = (try? values.decode(Curve.self, forKey: .knobCurve)) ?? .usual(type)
         controls = type == .smc ? Board.smcControls : (try? values.decode([Control].self, forKey: .controls)) ?? []
         list = (try? values.decode(String.self, forKey: .view)) == "list"
         layout = type == .smc ? nil : try? values.decodeIfPresent([[Int]].self, forKey: .layout)
@@ -98,6 +103,8 @@ struct Board: Codable, Equatable {
         try values.encode(port, forKey: .port)
         try values.encode(baud, forKey: .baud)
         try values.encode(speed, forKey: .speed)
+        try values.encode(faderCurve, forKey: .faderCurve)
+        try values.encode(knobCurve, forKey: .knobCurve)
         try values.encode(controls, forKey: .controls)
         try values.encode(list ? "list" : "draw", forKey: .view)
         try values.encodeIfPresent(layout, forKey: .layout)
@@ -287,6 +294,10 @@ struct Board: Codable, Equatable {
         let dead = (high - low) * 20 / 1000
         (low, high) = (low + dead, high - dead)
         return low + (pot.reverse ? 1023 - value : value) * (high - low) / 1023
+    }
+
+    func curve(_ control: Int) -> Curve {
+        controls.indices.contains(control) && controls[control].kind == .fader ? faderCurve : knobCurve
     }
 
     // Each found knob's and fader's jobs in the active profile, by control index.

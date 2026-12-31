@@ -67,6 +67,7 @@ You need:
 - **Finds your controls by itself.** Calibration reads every knob and fader at 0% and at 100%, then has you turn each one back, so it learns which input each is on and which way round it is wired.
 - **Profiles that travel.** Export a profile to a file and import it on another Mac, or in WeeJ, TheeJ for Windows. Or start one from a deej `config.yaml`.
 - **Profiles on a shortcut.** Switch every control's jobs at once, from the menu bar, a button or any app. One shortcut can switch several boards.
+- **A volume response to pick.** Linear or Logarithmic, for a board's faders and for its knobs. Logarithmic gives quiet volumes more of the travel. An SMC-Mixer starts with it, other boards with Linear, and only volumes follow it.
 - **No jumps.** A knob takes up a new job the next time you move it, so switching profiles never jumps the volume or a screen. An SMC-Mixer's endless knobs carry on from where their job is.
 - **Every level at a glance.** The menu lists each board with its jobs and their levels, one per line, each app with its icon.
 - **Follows your audio device.** Switch outputs or inputs, Bluetooth headphones included, and the knobs follow.

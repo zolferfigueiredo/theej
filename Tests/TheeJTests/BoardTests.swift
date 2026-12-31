@@ -104,8 +104,10 @@ func defaults(_ name: String) -> UserDefaults {
     desk.profiles[0].buttons = [2: ["media.playpause", "url:https://theej.zolfer.com"]]
     desk.next = Shortcut(keyCode: 124, modifiers: 1 << 20, key: "\u{F703}")
     (desk.port, desk.baud, desk.speed, desk.list) = ("/dev/cu.usbserial-10", 115200, .fast, true)
+    desk.faderCurve = .logarithmic
     var smc = Board.make(id: "d2", name: "SMC", type: .smc, profileName: "Default")
     smc.enabled = false
+    smc.knobCurve = .linear
     let encoder = JSONEncoder()
     encoder.outputFormatting = .sortedKeys
     let once = try encoder.encode([desk, smc])
@@ -114,7 +116,7 @@ func defaults(_ name: String) -> UserDefaults {
     #expect(try encoder.encode(back) == once)
 }
 
-// As 3.1.3 saved it. Whoever goes back from a later version finds the boards as they are.
+// As 3.1.3 saved it, but for the curves, which 3.1.3 leaves unread. Whoever goes back finds the boards as they are.
 @Test func boardsKeepTheFormOlderVersionsRead() {
     let saved =
         #"[{"baudRate":115200,"controls":[{"input":3,"kind":"knob","max":1000,"min":12,"reverse":true},{"kind":"fader","max":1023,"min":0,"#
@@ -126,7 +128,9 @@ func defaults(_ name: String) -> UserDefaults {
     let mac = defaults("format")
     mac.set(saved, forKey: "boards")
     Setup.load(from: mac).save(to: mac)
-    #expect(mac.string(forKey: "boards") == saved)
+    let curves = saved.replacingOccurrences(of: #""enabled":false,"id""#, with: #""enabled":false,"faderCurve":"linear","id""#)
+        .replacingOccurrences(of: #""id":"d2","layout""#, with: #""id":"d2","knobCurve":"linear","layout""#)
+    #expect(mac.string(forKey: "boards") == curves)
 }
 
 // One bad value is dropped on its own, never the board or the profile it is in. Only a board of a type

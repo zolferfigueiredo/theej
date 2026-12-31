@@ -43,7 +43,7 @@ let interactive = isatty(1) != 0
     // What a connected board's controls last did. Engine queue only.
     final class BoardState {
         // By control, never by job, so a control given a new job keeps its old value and the job only lands
-        // when the control next moves.
+        // when the control next moves. It is where the control stands, never what its curve makes of it.
         var lastApplied: [Int: Float32] = [:]
         // A muted control keeps recording its position, so unmuting puts it back where it now is.
         var muted: Set<Int> = []
@@ -109,7 +109,7 @@ let interactive = isatty(1) != 0
             guard scalar != previous, extreme || abs(scalar - previous) >= deadzone else { continue }
             state.lastApplied[control] = scalar
             guard !state.muted.contains(control) else { continue }
-            apply(jobs, scalar, board.speed.settle, &shown, true)
+            apply(jobs, scalar, board.curve(control), board.speed.settle, &shown, true)
         }
         guard !calibrating else { return }
         publishLines(board, state)
@@ -123,16 +123,21 @@ let interactive = isatty(1) != 0
     }
 
     // What a control's jobs do at a position: applyJobs, or in the tests a record of it.
-    typealias Applier = (_ jobs: [Target], _ scalar: Float32, _ settle: Double, _ shown: inout Set<CGDirectDisplayID>, _ hud: Bool) -> Void
+    typealias Applier = (
+        _ jobs: [Target], _ position: Float32, _ curve: Curve, _ settle: Double, _ shown: inout Set<CGDirectDisplayID>, _ hud: Bool
+    ) -> Void
 
-    // Every job of a control takes its position. A display shows one HUD, the first job's that wants it
+    // Every job of a control takes its position, a volume by the control's curve. A display shows one HUD, the first job's that wants it
     // there: two would sit on top of each other. The volumes follow the control. Everything else waits for
     // Speed.settle, and the HUD tracks the control live, so the HUD is the only feedback during a turn.
-    func applyJobs(_ jobs: [Target], _ scalar: Float32, _ settle: Double, _ shown: inout Set<CGDirectDisplayID>, _ hud: Bool) {
+    func applyJobs(
+        _ jobs: [Target], _ position: Float32, _ curve: Curve, _ settle: Double, _ shown: inout Set<CGDirectDisplayID>, _ hud: Bool
+    ) {
         func once(on display: CGDirectDisplayID, _ show: () -> Void) {
             if hud, shown.insert(display).inserted { show() }
         }
         for target in jobs {
+            let scalar = curve.on(target).level(position)
             switch target {
             case .master:
                 setMuted(false)
@@ -206,8 +211,8 @@ let interactive = isatty(1) != 0
     // Every line, in control order, so a job changed in Settings shows before the control moves.
     func publishLines(_ board: Board, _ state: BoardState) {
         let lines = board.mapping.sorted { $0.key < $1.key }.flatMap { control, jobs in
-            let level = state.muted.contains(control) ? 0 : state.lastApplied[control] ?? 0
-            return jobs.map { (text: "\(title($0)) \(percent(level))%", target: $0) }
+            let position = state.muted.contains(control) ? 0 : state.lastApplied[control] ?? 0
+            return jobs.map { (text: "\(title($0)) \(percent(board.curve(control).on($0).level(position)))%", target: $0) }
         }
         shared.setLines(board.id, lines)
     }
@@ -236,13 +241,19 @@ let interactive = isatty(1) != 0
         }
     }
 
+    // Where a control stands for its first job to be where that is now.
+    func position(_ board: Board, _ control: Int) -> Float32? {
+        guard let job = board.profile.jobs(of: control).first, let level = level(of: job) else { return nil }
+        return board.curve(control).on(job).position(level)
+    }
+
     // Where a knob that hasn't moved yet starts: where its first job is now, else where it last was, on the
     // raw scale normalize reads. nil starts it in the middle.
     func seed(_ board: Board, _ state: BoardState, _ column: Int) -> Int? {
         guard let control = board.controls.firstIndex(where: { $0.input == column && $0.kind != .button }),
-            let level = board.profile.jobs(of: control).first.flatMap(level(of:)) ?? state.lastApplied[control]
+            let position = position(board, control) ?? state.lastApplied[control]
         else { return nil }
-        return board.raw(Int((level * 1023).rounded()), of: control)
+        return board.raw(Int((position * 1023).rounded()), of: control)
     }
 
     // The board's MIDI messages, read from its one source.
@@ -293,12 +304,12 @@ let interactive = isatty(1) != 0
         let jobs = board.mapping[control] ?? []
         var shown: Set<CGDirectDisplayID> = []
         if state.muted.insert(control).inserted {
-            if state.lastApplied[control] == nil { state.lastApplied[control] = jobs.first.flatMap(level(of:)) }
-            apply(jobs, 0, board.speed.settle, &shown, true)
+            if state.lastApplied[control] == nil { state.lastApplied[control] = position(board, control) }
+            apply(jobs, 0, board.curve(control), board.speed.settle, &shown, true)
             state.lights?.mute(key, true)
         } else {
             state.muted.remove(control)
-            if let last = state.lastApplied[control] { apply(jobs, last, board.speed.settle, &shown, true) }
+            if let last = state.lastApplied[control] { apply(jobs, last, board.curve(control), board.speed.settle, &shown, true) }
             state.lights?.mute(key, false)
         }
         publishLines(board, state)
@@ -312,7 +323,7 @@ let interactive = isatty(1) != 0
         var shown: Set<CGDirectDisplayID> = []
         for control in state.muted {
             if let last = state.lastApplied[control] {
-                apply(board.mapping[control] ?? [], last, board.speed.settle, &shown, false)
+                apply(board.mapping[control] ?? [], last, board.curve(control), board.speed.settle, &shown, false)
             }
         }
         state.muted = []
