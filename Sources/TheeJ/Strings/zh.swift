@@ -308,6 +308,8 @@ extension Strings {
         "wizard.nothing": "在 0% 和 100% 之间没有任何东西移动。",
         "wizard.press": "按 {name} 三次。",
         "wizard.redo": "重新开始",
+        "wizard.skip_all": "跳过校准",
+        "wizard.skip_all_tip": "按设备板发送的顺序使用控件。之后可以在设备板设置中校准。",
         "wizard.step": "{i}/{n}",
         "wizard.title": "校准 {name}",
         "wizard.unswept": "它在 0% 和 100% 之间没有移动。请点“重新开始”。",

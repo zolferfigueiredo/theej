@@ -134,3 +134,20 @@ private func diy(_ knobs: Int, _ buttons: Int) -> Board {
     wizard.skip()
     #expect(wizard.done && wizard.result == board.controls)
 }
+
+@Test func wizardSkipAllTakesTheColumnsInOrder() {
+    var board = diy(3, 1)
+    board.controls[1] = Control(kind: .knob, input: 0, reverse: true, min: 9, max: 1003)
+    var run = Run(board, [0, 2, 3], [0, 0, 0, 0])
+    #expect(run.wizard.canSkipAll)
+    run.wizard.next()
+    #expect(!run.wizard.canSkipAll)
+    run.wizard.redo()
+    run.wizard.skipAll()
+    #expect(run.wizard.done && run.wizard.result.map(\.input) == [1, 0, 2, 3])
+    #expect(run.wizard.result[1] == board.controls[1] && run.wizard.result[0] == Control(kind: .knob, input: 1))
+    // Nothing left to skip once every control has an input, nor an order to go by on a MIDI board.
+    board.controls = run.wizard.result
+    #expect(!CalWizard(board, controls: [0, 1, 2, 3]).canSkipAll)
+    #expect(!CalWizard(Board.make(id: "d2", name: "Pads", type: .midi, knobs: 1, profileName: "Default"), controls: [0]).canSkipAll)
+}

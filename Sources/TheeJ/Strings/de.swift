@@ -308,6 +308,8 @@ extension Strings {
         "wizard.nothing": "Zwischen 0 % und 100 % hat sich nichts bewegt.",
         "wizard.press": "Drücke {name} dreimal.",
         "wizard.redo": "Neu beginnen",
+        "wizard.skip_all": "Ohne Kalibrierung",
+        "wizard.skip_all_tip": "Übernimmt die Bedienelemente in der Reihenfolge, in der das Board sie sendet. Kalibrieren kannst du später in den Board-Einstellungen.",
         "wizard.step": "{i} von {n}",
         "wizard.title": "{name} kalibrieren",
         "wizard.unswept": "Dieser hat sich zwischen 0 % und 100 % nicht bewegt. Drücke auf Neu beginnen.",

@@ -308,6 +308,8 @@ extension Strings {
         "wizard.nothing": "Nic się nie poruszyło między 0% a 100%.",
         "wizard.press": "Naciśnij {name} trzy razy.",
         "wizard.redo": "Zacznij od nowa",
+        "wizard.skip_all": "Pomiń kalibrację",
+        "wizard.skip_all_tip": "Przyjmuje elementy w kolejności, w jakiej wysyła je płytka. Możesz skalibrować później w ustawieniach płytki.",
         "wizard.step": "{i} z {n}",
         "wizard.title": "Kalibruj: {name}",
         "wizard.unswept": "To nie poruszyło się między 0% a 100%. Naciśnij Zacznij od nowa.",

@@ -95,6 +95,7 @@
         let stepWarning = NSTextField(wrappingLabelWithString: "")
         let stepNote = NSTextField(wrappingLabelWithString: "")
         let redoButton = NSButton(title: "", target: nil, action: nil)
+        let skipAllButton = NSButton(title: "", target: nil, action: nil)
         let skipButton = NSButton(title: "", target: nil, action: nil)
         let nextButton = NSButton(title: "", target: nil, action: nil)
         let cancelButton = NSButton(title: "", target: nil, action: #selector(NSWindow.performClose(_:)))

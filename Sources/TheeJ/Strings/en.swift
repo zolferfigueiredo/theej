@@ -308,6 +308,8 @@ extension Strings {
         "wizard.nothing": "Nothing moved between 0% and 100%.",
         "wizard.press": "Press {name} three times.",
         "wizard.redo": "Start again",
+        "wizard.skip_all": "Skip calibration",
+        "wizard.skip_all_tip": "Takes the controls in the order the board sends them. You can calibrate later in the board’s settings.",
         "wizard.step": "{i} of {n}",
         "wizard.title": "Calibrate {name}",
         "wizard.unswept": "That one didn’t move between 0% and 100%. Press Start again.",

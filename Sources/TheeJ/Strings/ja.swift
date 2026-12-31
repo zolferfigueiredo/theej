@@ -308,6 +308,8 @@ extension Strings {
         "wizard.nothing": "0% と 100% のあいだで何も動きませんでした。",
         "wizard.press": "{name} を 3 回押してください。",
         "wizard.redo": "やり直す",
+        "wizard.skip_all": "キャリブレーションをスキップ",
+        "wizard.skip_all_tip": "ボードが送る順番どおりに操作部を割り当てます。キャリブレーションはあとからボードの設定で行えます。",
         "wizard.step": "{i} / {n}",
         "wizard.title": "{name} をキャリブレーション",
         "wizard.unswept": "それは 0% と 100% のあいだで動いていません。「やり直す」を押してください。",

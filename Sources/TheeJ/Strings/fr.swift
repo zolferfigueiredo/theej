@@ -308,6 +308,8 @@ extension Strings {
         "wizard.nothing": "Rien n'a bougé entre 0 % et 100 %.",
         "wizard.press": "Appuyez trois fois sur {name}.",
         "wizard.redo": "Recommencer",
+        "wizard.skip_all": "Ignorer le calibrage",
+        "wizard.skip_all_tip": "Prend les commandes dans l’ordre où le boîtier les envoie. Vous pourrez calibrer plus tard dans les réglages du boîtier.",
         "wizard.step": "{i} sur {n}",
         "wizard.title": "Calibrer {name}",
         "wizard.unswept": "Celui-ci n'a pas bougé entre 0 % et 100 %. Appuyez sur Recommencer.",

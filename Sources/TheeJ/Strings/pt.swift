@@ -308,6 +308,8 @@ extension Strings {
         "wizard.nothing": "Nada se moveu entre 0% e 100%.",
         "wizard.press": "Pressione {name} três vezes.",
         "wizard.redo": "Recomeçar",
+        "wizard.skip_all": "Pular calibração",
+        "wizard.skip_all_tip": "Usa os controles na ordem em que a placa os envia. Você pode calibrar depois nas configurações da placa.",
         "wizard.step": "{i} de {n}",
         "wizard.title": "Calibrar {name}",
         "wizard.unswept": "Esse não se moveu entre 0% e 100%. Clique em Recomeçar.",

@@ -1,0 +1,40 @@
+{
+  "version": "3.1.4",
+  "date": "2026-12-31",
+  "de": [
+    "Du kannst die Kalibrierung eines DIY-Boards überspringen. TheeJ übernimmt die Bedienelemente dann in der Reihenfolge, in der das Board sie sendet, und kalibrieren kannst du jederzeit später in den Board-Einstellungen."
+  ],
+  "en": [
+    "You can skip calibrating a DIY board. TheeJ then takes its controls in the order the board sends them, and you can still calibrate later in the board’s settings."
+  ],
+  "es": [
+    "Puedes omitir la calibración de una placa DIY. TheeJ toma entonces los controles en el orden en que la placa los envía, y puedes calibrar más tarde en los ajustes de la placa."
+  ],
+  "fr": [
+    "Vous pouvez ignorer le calibrage d’un boîtier DIY. TheeJ prend alors ses commandes dans l’ordre où il les envoie, et vous pourrez calibrer plus tard dans les réglages du boîtier."
+  ],
+  "it": [
+    "Puoi saltare la calibrazione di una scheda DIY. TheeJ prende allora i comandi nell’ordine in cui la scheda li invia, e puoi calibrare più tardi nelle impostazioni della scheda."
+  ],
+  "ja": [
+    "DIY ボードのキャリブレーションをスキップできるようになりました。TheeJ はボードが送る順番どおりに操作部を割り当てます。キャリブレーションはあとからボードの設定で行えます。"
+  ],
+  "ko": [
+    "DIY 보드의 보정을 건너뛸 수 있습니다. 그러면 TheeJ가 보드가 보내는 순서대로 조작부를 지정하며, 나중에 보드 설정에서 보정할 수 있습니다."
+  ],
+  "pl": [
+    "Możesz pominąć kalibrację płytki DIY. TheeJ przyjmuje wtedy elementy w kolejności, w jakiej wysyła je płytka, a skalibrować możesz później w ustawieniach płytki."
+  ],
+  "pt": [
+    "Você pode pular a calibração de uma placa DIY. O TheeJ usa então os controles na ordem em que a placa os envia, e você pode calibrar depois nas configurações da placa."
+  ],
+  "ru": [
+    "Калибровку платы DIY можно пропустить. Тогда TheeJ берёт элементы в том порядке, в каком их отправляет плата, а откалибровать можно позже в настройках платы."
+  ],
+  "uk": [
+    "Калібрування плати DIY можна пропустити. Тоді TheeJ бере елементи в тому порядку, у якому їх надсилає плата, а відкалібрувати можна пізніше в налаштуваннях плати."
+  ],
+  "zh": [
+    "现在可以跳过 DIY 设备板的校准。TheeJ 会按设备板发送的顺序使用控件，之后仍可在设备板设置中校准。"
+  ]
+}

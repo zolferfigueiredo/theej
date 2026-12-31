@@ -20,13 +20,17 @@
                 stepWarning.textColor = .systemOrange
                 stepNote.textColor = .secondaryLabelColor
                 cancelButton.keyEquivalent = "\u{1b}"
-                for (button, action) in [(redoButton, #selector(wizardRedo)), (skipButton, #selector(wizardSkip)), (nextButton, #selector(wizardNext))] {
+                for (button, action) in [
+                    (redoButton, #selector(wizardRedo)), (skipAllButton, #selector(wizardSkipAll)), (skipButton, #selector(wizardSkip)),
+                    (nextButton, #selector(wizardNext)),
+                ] {
                     button.target = self
                     button.action = action
                 }
                 nextButton.keyEquivalent = "\r"
                 let buttons = NSStackView()
                 buttons.addView(redoButton, in: .leading)
+                buttons.addView(skipAllButton, in: .leading)
                 buttons.addView(skipButton, in: .leading)
                 buttons.addView(cancelButton, in: .trailing)
                 buttons.addView(nextButton, in: .trailing)
@@ -108,7 +112,10 @@
             stepNote.isHidden = shared.status(id).connected
             cancelButton.title = tr("cancel")
             redoButton.title = tr("wizard.redo")
-            redoButton.isHidden = run.stage == .zero || run.stage == .done
+            redoButton.isHidden = run.stage == .zero || run.stage == .done || run.canSkipAll
+            skipAllButton.title = tr("wizard.skip_all")
+            skipAllButton.toolTip = tr("wizard.skip_all_tip")
+            skipAllButton.isHidden = !run.canSkipAll
             skipButton.title = tr("skip")
             skipButton.isHidden = !finding
             nextButton.title = run.stage == .done ? tr("finish") : tr("add.next")
@@ -126,6 +133,11 @@
         @objc func wizardSkip() {
             wizard?.run.skip()
             showStep()
+        }
+
+        @objc func wizardSkipAll() {
+            wizard?.run.skipAll()
+            finishWizard()
         }
 
         @objc func wizardRedo() {

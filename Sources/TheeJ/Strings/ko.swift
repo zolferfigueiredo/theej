@@ -308,6 +308,8 @@ extension Strings {
         "wizard.nothing": "0%와 100% 사이에 움직인 것이 없습니다.",
         "wizard.press": "{name}을(를) 세 번 누르세요.",
         "wizard.redo": "다시 시작",
+        "wizard.skip_all": "보정 건너뛰기",
+        "wizard.skip_all_tip": "보드가 보내는 순서대로 조작부를 지정합니다. 나중에 보드 설정에서 보정할 수 있습니다.",
         "wizard.step": "{i}/{n}",
         "wizard.title": "{name} 보정",
         "wizard.unswept": "그것은 0%와 100% 사이에 움직이지 않았습니다. 다시 시작을 누르세요.",

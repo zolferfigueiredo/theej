@@ -308,6 +308,8 @@ extension Strings {
         "wizard.nothing": "Non si è mosso nulla tra lo 0 % e il 100 %.",
         "wizard.press": "Premi {name} tre volte.",
         "wizard.redo": "Ricomincia",
+        "wizard.skip_all": "Salta calibrazione",
+        "wizard.skip_all_tip": "Prende i comandi nell’ordine in cui la scheda li invia. Puoi calibrare più tardi nelle impostazioni della scheda.",
         "wizard.step": "{i} di {n}",
         "wizard.title": "Calibra {name}",
         "wizard.unswept": "Quello non si è mosso tra lo 0 % e il 100 %. Premi Ricomincia.",
