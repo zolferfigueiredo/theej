@@ -242,9 +242,9 @@ small Swift app that speaks the same serial protocol and drives macOS instead.
 - **Check for updates…** asks GitHub for the newest release and sends nothing about you, and an update downloads from that release.
   An update installs only if it's signed by the same developer, and only into the copy in
   Applications. While it installs, a window shows each step under a loading bar; **Reopen** then
-  starts the new version. When an automatic check finds a new version, a notification says so once;
-  clicking it offers Update Now. Before you choose, the question lists what's new in each version
-  since yours, in the app's language.
+  starts the new version. When an automatic check finds a new version, its question opens by itself,
+  once per version. Before you choose, it lists what's new in each version since yours, in the
+  app's language.
 - Only one copy runs at a time. Opening TheeJ again while it runs, from Finder, Spotlight or `open`,
   brings up Settings, which is the way back with the menu bar icon hidden.
 
@@ -270,8 +270,8 @@ board that is on, headed by its name and whether it is connected. Under the head
 value of every one of its jobs, one job per line in control order, an app's with its icon, then its
 profiles, with a check by the active one and each one's shortcut. Then come Launch at login and Keep
 in Dock, About TheeJ, which opens the About tab of Settings, Check for updates… with Check
-automatically (daily, weekly by default, or never), and Quit TheeJ. Settings can leave the profiles
-out.
+automatically (daily, weekly or never: daily by default in a beta, weekly in a final version; a beta
+also has hourly, which stays once you pick it), and Quit TheeJ. Settings can leave the profiles out.
 
 While its window is open, TheeJ has a menu bar like any app's: TheeJ, File, Edit, Window and Help. ⌘W and
 ⌘Q close the window there, and only Quit TheeJ quits.
@@ -438,7 +438,6 @@ the certificate in `SIGN_ID`, or ad hoc without one. `./scripts/build.sh app` st
 
 ```bash
 ./run.sh /dev/cu.usbserial-1130     # force the first DIY board's port (list them with ls /dev/cu.*)
-./run.sh -testNotifications YES     # show the update notification, offering the next version
 swift run TheeJ --screenshots docs/screenshots   # retake the Settings and calibration screenshots, with a made-up board
 swift test                          # run the tests
 ```

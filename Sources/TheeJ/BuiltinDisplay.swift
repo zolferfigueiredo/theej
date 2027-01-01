@@ -83,6 +83,8 @@
             _ = zoom.set(zoom.connection, &origin, factor, 0, 1, 0)
         }
         follow()
-        zoomTracker = Timer.scheduledTimer(withTimeInterval: 1.0 / 60, repeats: true) { _ in follow() }
+        let tracker = Timer(timeInterval: 1.0 / 60, repeats: true) { _ in follow() }
+        RunLoop.main.add(tracker, forMode: .common)  // while an update question is open too
+        zoomTracker = tracker
     }
 #endif

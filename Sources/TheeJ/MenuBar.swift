@@ -117,7 +117,7 @@
 
         override init() {
             super.init()
-            prefs.register(defaults: ["updateEvery": 604800, "showDataInMenu": true])
+            prefs.register(defaults: ["updateEvery": isBeta(appVersion) ? 86400 : 604800, "showDataInMenu": true])
             menu.delegate = self
             menu.autoenablesItems = false
             menuNeedsUpdate(menu)
@@ -127,8 +127,8 @@
             item.button?.imagePosition = .imageLeading
             refresh()
 
-            let updates = Timer(timeInterval: 3600, target: self, selector: #selector(autoCheck), userInfo: nil, repeats: true)
-            updates.tolerance = 600
+            let updates = Timer(timeInterval: 600, target: self, selector: #selector(autoCheck), userInfo: nil, repeats: true)
+            updates.tolerance = 60
             RunLoop.main.add(updates, forMode: .common)
             autoCheck()
         }
@@ -230,7 +230,8 @@
             }
             menu.addItem(check)
             let every = NSMenu()
-            for (seconds, title) in [(86400, tr("daily")), (604800, tr("weekly")), (0, tr("never"))] {
+            let hourly = offersHourly(appVersion, prefs) ? [(3600, tr("hourly"))] : []
+            for (seconds, title) in hourly + [(86400, tr("daily")), (604800, tr("weekly")), (0, tr("never"))] {
                 let choice = entry(title, #selector(pickUpdateEvery), "")
                 choice.tag = seconds
                 choice.state = prefs.integer(forKey: "updateEvery") == seconds ? .on : .off
@@ -409,7 +410,7 @@
         }
 
         @objc func pickUpdateEvery(_ sender: NSMenuItem) {
-            prefs.set(sender.tag, forKey: "updateEvery")
+            setUpdateEvery(sender.tag, in: prefs)
         }
     }
 #endif
