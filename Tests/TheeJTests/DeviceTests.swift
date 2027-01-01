@@ -39,4 +39,10 @@ import Testing
         #expect(viaReports(1).map { Array($0.prefix(4)) } == [[7, 0x80, 255, 0], [7, 3, 1, 255]])
         #expect(viaReports(0.1).allSatisfy { $0.count == 32 })
     }
+
+    // Any other kind, made while TheeJ's window is open, stays off other apps' full screen, which no test here can show.
+    @MainActor @Test func theWindowsOverEverythingAreNonactivatingPanels() {
+        let window = overlayWindow(.zero)
+        #expect(window is NSPanel && window.styleMask.contains(.nonactivatingPanel) && !window.hidesOnDeactivate)
+    }
 #endif

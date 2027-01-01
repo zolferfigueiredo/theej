@@ -103,9 +103,11 @@
         NSScreen.screens.first { $0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID == id }
     }
 
-    // Shows over everything on every Space and lets clicks through.
+    // Shows over everything on every Space and lets clicks through. A non-activating panel, as macOS keeps any other window made
+    // while TheeJ's own is open, and TheeJ so a regular app, off other apps' full screen, for as long as that window lives.
     func overlayWindow(_ frame: NSRect) -> NSWindow {
-        let window = NSWindow(contentRect: frame, styleMask: .borderless, backing: .buffered, defer: true)
+        let window = NSPanel(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
+        window.hidesOnDeactivate = false
         // Screen zoom leaves the cursor level alone, so the window stays where it is, at its own size, while a
         // knob zooms in. Seen on macOS 26: the screen saver and accessibility overlay levels zoom with the rest.
         window.level = NSWindow.Level(Int(CGWindowLevelForKey(.cursorWindow)))

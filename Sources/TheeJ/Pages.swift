@@ -378,38 +378,49 @@
             needsRefresh()
         }
 
-        // The same lines in the same order as in the owner's other apps, larger.
+        // The same lines, sizes and buttons as in the owner's other apps.
         func aboutPage(version: String = appVersion) -> Box {
-            func link(_ words: String, _ url: String) -> WebLink { WebLink(words, url) }
+            func link(_ words: String, _ url: String, _ size: CGFloat = UI.body) -> WebLink { WebLink(words, url, size) }
+            func line() -> Box {
+                let line = Box(.separatorColor)
+                line.frame.size = NSSize(width: 420, height: 1)
+                return line
+            }
             let icon = Box([]) { _ in }
-            icon.paint = { r in putImage(makeAppIcon(side: 128, scale: 2), 128, at: NSPoint(x: r.midX, y: r.midY)) }
-            icon.frame.size = NSSize(width: 128, height: 128)
+            icon.paint = { r in putImage(makeAppIcon(side: 96, scale: 2), 96, at: NSPoint(x: r.midX, y: r.midY)) }
+            icon.frame.size = NSSize(width: 96, height: 96)
             let new = UpdateProgress.underway == nil ? availableUpdate() : nil
-            let check = push(
-                new.map { tr("install_now", ["version": $0]) } ?? tr("check"), new == nil ? .plain : .lead,
+            let check = systemPush(
+                new.map { tr("install_now", ["version": $0]) } ?? tr("check"), lead: new != nil,
                 enabled: menuBar?.checking != true && UpdateProgress.underway == nil
             ) { menuBar?.checkNow() }
-            var views: [(NSView, CGFloat)] = [
-                (icon, 12), (label(appName, UI.huge, .bold), 6),
-                (Beside([label(tr("made_by"), UI.body, .regular, UI.ink2), link("Zolfer Figueiredo", "https://zolfer.com/")], gap: 0), 16),
-                (label(tr("version", ["version": version]), UI.body, .medium), new == nil ? 12 : 4),
-            ]
-            if new != nil { views.append((label(tr("update_available"), UI.body, .medium, UI.ink2), 12)) }
+            let coffee = systemPush(tr("coffee")) { visit("https://buymeacoffee.com/zolfer") }
+            coffee.toolTip = "https://buymeacoffee.com/zolfer"
             // Once a beta has run here, whatever runs now.
-            if prefs.object(forKey: "checkBetas") != nil {
+            let offersBetas = prefs.object(forKey: "checkBetas") != nil
+            var views: [(NSView, CGFloat)] = [
+                (icon, 12), (label(appName, 16, .bold), 10),
+                (Beside([label(tr("made_by"), UI.small), link("Zolfer Figueiredo", "https://zolfer.com/", UI.small)], gap: 1), 10),
+                (label(tr("version", ["version": version])), new != nil ? 4 : offersBetas ? 10 : 16),
+            ]
+            if new != nil { views.append((label(tr("update_available"), UI.body, .regular, UI.ink2), offersBetas ? 10 : 16)) }
+            if offersBetas {
                 let betas = toggle(checksBetas(prefs)) { [weak self] on in
                     prefs.set(on, forKey: "checkBetas")
                     prefs.removeObject(forKey: "availableVersion")  // a beta found while it was on isn't offered once it is off
                     self?.needsRefresh()
                 }
+                betas.controlSize = .mini
+                betas.layoutSubtreeIfNeeded()  // until then it gives the regular size
+                betas.frame.size = betas.fittingSize
                 betas.setAccessibilityLabel(tr("check_betas"))
-                views.append((Beside([label(tr("check_betas"), UI.body, .regular, UI.ink2), betas], gap: 12), 12))
+                views.append((Beside([label(tr("check_betas")), betas], gap: 6), 16))
             }
             views += [
-                (check, 24), (link(tr("website"), "https://theej.zolfer.com/"), 24),
-                (Beside([label(tr("liked"), UI.body, .regular, UI.ink2), linkPush(tr("coffee"), .plain, "https://buymeacoffee.com/zolfer")], gap: 12), 20),
-                (Beside([label(tr("on_windows"), UI.body, .regular, UI.ink2), link("WeeJ", "https://weej.zolfer.com/")], gap: 0), 8),
-                (Beside([label(tr("inspired_by"), UI.body, .regular, UI.ink2), link("deej", "https://github.com/omriharel/deej")], gap: 0), 0),
+                (check, 16), (line(), 16),
+                (link(tr("website"), "https://theej.zolfer.com/"), 10), (label(tr("liked")), 8), (coffee, 16), (line(), 16),
+                (Beside([label(tr("on_windows")), link("WeeJ", "https://weej.zolfer.com/")], gap: 1), 10),
+                (Beside([label(tr("inspired_by")), link("deej", "https://github.com/omriharel/deej")], gap: 1), 0),
             ]
             let height = views.map { $0.0.frame.height + $0.1 }.reduce(0, +)
             return Box(views.map(\.0)) { [views] size in
@@ -464,11 +475,11 @@
 
     // Words that lead to a page, which their tooltip names.
     final class WebLink: Press {
-        convenience init(_ words: String, _ url: String) {
+        convenience init(_ words: String, _ url: String, _ size: CGFloat) {
             self.init(words) { visit(url) }
             toolTip = url
             setAccessibilityRole(.link)
-            let words = label(words, UI.body, .medium, .linkColor)
+            let words = label(words, size, .regular, .linkColor)
             frame.size = words.frame.size
             addSubview(words)
         }
