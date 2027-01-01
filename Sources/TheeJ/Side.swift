@@ -114,7 +114,7 @@
                 let on = i == board?.active
                 let row = ProfileRow(profile.name) { on && open ? does.edit(i) : does.profile(i) }
                 row.more = { does.edit(i) }
-                (row.name, row.keys, row.letters, row.on, row.open) = (profile.name, profile.shortcut?.label ?? "", thin ? letters[i] : "", on, open)
+                (row.name, row.keys, row.letters, row.on) = (profile.name, profile.shortcut?.label ?? "", thin ? letters[i] : "", on && open)
                 row.toolTip = [row.name, row.keys].filter { !$0.isEmpty }.joined(separator: "\n")
                 row.setAccessibilityRole(.radioButton)
                 row.setAccessibilityValue(row.on)
@@ -186,32 +186,31 @@
         override func draw(_ dirty: NSRect) { NSGradient(starting: UI.side.withAlphaComponent(0), ending: UI.side)!.draw(in: bounds, angle: angle) }
     }
 
-    // A profile: its name and shortcut, or its letter while the sidebar is thin. The one in use is filled, and only outlined
-    // while General or About is open instead of its board.
+    // A profile: its name and shortcut, or its letter while the sidebar is thin. The one in use is filled, unless General or About
+    // is open instead of its board.
     final class ProfileRow: Press {
         static let tall: CGFloat = 40  // as wide as it is while the sidebar is thin
-        var name = "", keys = "", letters = "", on = false, open = true
+        var name = "", keys = "", letters = "", on = false
         override var ring: CGFloat { UI.r2 }
 
         override func take(_ new: Press) {
             super.take(new)
             guard let new = new as? ProfileRow else { return }
-            (name, keys, letters, on, open) = (new.name, new.keys, new.letters, new.on, new.open)
+            (name, keys, letters, on) = (new.name, new.keys, new.letters, new.on)
         }
 
         override func draw(_ dirty: NSRect) {
-            let r = bounds, lit = on && open, ink = lit ? UI.window : UI.ink
-            fill(r, UI.r2, lit ? UI.ink : UI.ink.withAlphaComponent(over ? 0.12 : 0.06))
-            if on, !open { edge(r, UI.r2, UI.ink2, 2) }
+            let r = bounds, ink = on ? UI.window : UI.ink
+            fill(r, UI.r2, on ? UI.ink : UI.ink.withAlphaComponent(over ? 0.12 : 0.06))
             guard letters.isEmpty else {
                 put(letters, UI.font(UI.title, .semibold), ink, r, .center, middle: true)
                 return
             }
             let two = !keys.isEmpty
-            put(name, UI.font(UI.body, .semibold), ink, NSRect(x: 14, y: two ? 4 : 0, width: r.width - (lit ? 50 : 24), height: two ? 17 : r.height), middle: !two)
-            if two { put(keys, UI.font(UI.small, .medium), lit ? UI.window.withAlphaComponent(0.66) : UI.ink2, NSRect(x: 14, y: 21, width: r.width - 24, height: 15)) }
+            put(name, UI.font(UI.body, .semibold), ink, NSRect(x: 14, y: two ? 4 : 0, width: r.width - (on ? 50 : 24), height: two ? 17 : r.height), middle: !two)
+            if two { put(keys, UI.font(UI.small, .medium), on ? UI.window.withAlphaComponent(0.66) : UI.ink2, NSRect(x: 14, y: 21, width: r.width - 24, height: 15)) }
             // The profile in use can be edited from here.
-            if lit { putSymbol("pencil", 16, UI.window.withAlphaComponent(0.8), at: NSPoint(x: r.maxX - 22, y: r.midY), .bold) }
+            if on { putSymbol("pencil", 16, UI.window.withAlphaComponent(0.8), at: NSPoint(x: r.maxX - 22, y: r.midY), .bold) }
         }
     }
 #endif
