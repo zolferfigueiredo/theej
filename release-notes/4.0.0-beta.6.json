@@ -1,62 +1,74 @@
 {
   "version": "4.0.0-beta.6",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "de": [
+    "Ein Bildschirm, den TheeJ selbst abdunkelt, etwa ein virtueller, bleibt jetzt auch bei Apps im Vollbild dunkel und folgt dem Regler, selbst wenn das Fenster von TheeJ offen ist.",
     "Die Info-Seite sieht wieder aus wie in Version 3, und „Spendier mir einen Kaffee“ steht unter seiner Frage.",
     "Die Knöpfe zum Schließen, Minimieren und Zoomen des Fensters springen nicht mehr, wenn du die Seite wechselst.",
     "Unter „Allgemein“ und „Info“ hat das aktive Profil keinen Rahmen mehr, der es halb ausgewählt aussehen ließ."
   ],
   "en": [
+    "A screen that TheeJ dims itself, such as a virtual one, now stays dimmed over full-screen apps and follows the knob there, even while TheeJ’s window is open.",
     "About looks as it did in version 3 again, with “Buy me a coffee” under its question.",
     "The window’s close, minimize and zoom buttons no longer jump when you switch pages.",
     "In General and About, the profile in use no longer has a border that made it look half selected."
   ],
   "es": [
+    "Una pantalla que atenúa el propio TheeJ, como una virtual, ahora sigue atenuada con apps a pantalla completa y responde al control, incluso con la ventana de TheeJ abierta.",
     "«Acerca de» vuelve a verse como en la versión 3, con «Invítame a un café» debajo de su pregunta.",
     "Los botones para cerrar, minimizar y ampliar la ventana ya no saltan al cambiar de página.",
     "En «General» y «Acerca de», el perfil en uso ya no tiene un borde que lo hacía parecer medio seleccionado."
   ],
   "fr": [
+    "Un écran que TheeJ assombrit lui-même, comme un écran virtuel, reste maintenant sombre avec les apps en plein écran et suit le bouton, même quand la fenêtre de TheeJ est ouverte.",
     "« À propos » retrouve l’aspect de la version 3, avec « Offrez-moi un café » sous sa question.",
     "Les boutons de fermeture, de réduction et de zoom de la fenêtre ne sautent plus quand on change de page.",
     "Dans « Général » et « À propos », le profil utilisé n’a plus de bordure qui le faisait paraître à moitié sélectionné."
   ],
   "it": [
+    "Uno schermo che TheeJ oscura da sé, come uno virtuale, ora resta scuro anche con le app a schermo intero e segue la manopola, anche con la finestra di TheeJ aperta.",
     "«Informazioni» ha di nuovo l’aspetto della versione 3, con «Offrimi un caffè» sotto la sua domanda.",
     "I pulsanti per chiudere, ridurre e ingrandire la finestra non saltano più quando si cambia pagina.",
     "In «Generali» e «Informazioni» il profilo in uso non ha più un bordo che lo faceva sembrare mezzo selezionato."
   ],
   "ja": [
+    "仮想ディスプレイなど、TheeJ 自身が暗くする画面が、フルスクリーンのアプリでも暗いままになり、ノブにも追従するようになりました。TheeJ のウインドウを開いているときも同じです。",
     "「このアプリについて」がバージョン 3 と同じ見た目に戻り、「コーヒーをおごる」は質問の下に表示されます。",
     "ページを切り替えても、ウインドウを閉じる、しまう、拡大するボタンの位置がずれなくなりました。",
     "「一般」と「このアプリについて」で、使用中のプロファイルに選択途中のように見える枠が付かなくなりました。"
   ],
   "ko": [
+    "가상 화면처럼 TheeJ가 직접 어둡게 하는 화면이 이제 전체 화면 앱에서도 어두운 상태를 유지하고 노브를 따라갑니다. TheeJ 창이 열려 있을 때도 마찬가지입니다.",
     "‘정보’가 다시 버전 3과 같은 모습이 되었고, ‘커피 한 잔 사 주기’는 질문 아래에 있습니다.",
     "페이지를 바꿔도 창의 닫기, 최소화, 확대/축소 버튼이 더 이상 움직이지 않습니다.",
     "‘일반’과 ‘정보’에서 사용 중인 프로필에 반쯤 선택된 것처럼 보이던 테두리가 사라졌습니다."
   ],
   "pl": [
+    "Ekran, który przyciemnia sam TheeJ, na przykład wirtualny, pozostaje teraz przyciemniony także przy aplikacjach na pełnym ekranie i reaguje na pokrętło, nawet gdy okno TheeJ jest otwarte.",
     "„Informacje” znów wyglądają jak w wersji 3, a „Postaw mi kawę” jest pod swoim pytaniem.",
     "Przyciski zamykania, minimalizowania i powiększania okna nie przeskakują już przy zmianie strony.",
     "W „Ogólne” i „Informacje” używany profil nie ma już ramki, przez którą wyglądał na w połowie wybrany."
   ],
   "pt": [
+    "Uma tela que o próprio TheeJ escurece, como uma virtual, agora continua escura com apps em tela cheia e segue o botão, mesmo com a janela do TheeJ aberta.",
     "“Sobre” voltou a ter a aparência da versão 3, com “Me pague um café” abaixo da pergunta.",
     "Os botões de fechar, minimizar e ampliar da janela não pulam mais quando você troca de página.",
     "Em “Geral” e “Sobre”, o perfil em uso não tem mais uma borda que o fazia parecer meio selecionado."
   ],
   "ru": [
+    "Экран, который TheeJ затемняет сам, например виртуальный, теперь остаётся затемнённым и поверх полноэкранных приложений и следует за ручкой, даже когда окно TheeJ открыто.",
     "Раздел «О программе» снова выглядит как в версии 3, а кнопка «Угостите меня кофе» стоит под своим вопросом.",
     "Кнопки закрытия, сворачивания и увеличения окна больше не прыгают при переходе между страницами.",
     "В разделах «Основные» и «О программе» у используемого профиля больше нет рамки, из-за которой он казался наполовину выбранным."
   ],
   "uk": [
+    "Екран, який TheeJ затемнює сам, наприклад віртуальний, тепер залишається затемненим і поверх повноекранних застосунків та реагує на ручку, навіть коли вікно TheeJ відкрите.",
     "Розділ «Про застосунок» знову виглядає як у версії 3, а кнопка «Пригостіть мене кавою» стоїть під своїм запитанням.",
     "Кнопки закриття, згортання та збільшення вікна більше не стрибають під час переходу між сторінками.",
     "У розділах «Загальні» та «Про застосунок» профіль, що використовується, більше не має рамки, через яку він здавався наполовину вибраним."
   ],
   "zh": [
+    "由 TheeJ 自行调暗的屏幕（例如虚拟屏幕）现在在全屏应用中也会保持调暗，并随旋钮变化，即使 TheeJ 的窗口开着也一样。",
     "“关于”恢复了版本 3 的样子，“请我喝杯咖啡”位于问题下方。",
     "切换页面时，窗口的关闭、最小化和缩放按钮不再跳动。",
     "在“通用”和“关于”中，正在使用的配置方案不再带有让它看起来像半选中的边框。"
