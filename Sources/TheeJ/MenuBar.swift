@@ -34,6 +34,15 @@
             placeButtons()
         }
 
+        // A new title lays the title bar out too, but only later, and the buttons would stay there until the next event.
+        override var title: String {
+            didSet {
+                guard title != oldValue else { return }
+                layoutIfNeeded()
+                placeButtons()
+            }
+        }
+
         // Halfway down the head, and centered over the thin sidebar's profiles, at both of its widths. In full screen they are the
         // system's.
         func placeButtons() {
