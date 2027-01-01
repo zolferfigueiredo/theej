@@ -3,12 +3,6 @@ import Foundation
 import Testing
 @testable import TheeJ
 
-@Test func nextPatchVersion() {
-    #expect(nextPatch("1.7.0") == "1.7.1")
-    #expect(nextPatch("0.9") == "0.10")
-    #expect(nextPatch("?") == "1")
-}
-
 @Test(arguments: [
     ("0.1.3", "0.1.2", true),
     ("0.1.10", "0.1.9", true),  // numeric, not alphabetical
@@ -92,4 +86,14 @@ func newerVersion(remote: String, local: String, expected: Bool) {
     showImages(menu)
     #expect(icon.value(forKey: "preferredImageVisibility") as? Int == 1)
     #expect(parent.value(forKey: "preferredImageVisibility") as? Int == 0)  // no image, left to AppKit
+}
+
+@Test func hourlyIsForBetasUntilItIsPicked() {
+    let defaults = UserDefaults(suiteName: "hourly-test")!
+    defer { defaults.removePersistentDomain(forName: "hourly-test") }
+    #expect(offersHourly("1.0.0-beta.1", defaults) && !offersHourly("1.0.0", defaults))
+    setUpdateEvery(3600, in: defaults)
+    #expect(defaults.integer(forKey: "updateEvery") == 3600 && offersHourly("1.0.0", defaults))
+    setUpdateEvery(86400, in: defaults)
+    #expect(defaults.integer(forKey: "updateEvery") == 86400 && offersHourly("1.0.0", defaults))
 }

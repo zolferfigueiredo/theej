@@ -17,13 +17,6 @@ func isNewer(_ remote: String, than local: String) -> Bool {
 /// A version with a "-" is a beta of the version before it.
 func isBeta(_ version: String) -> Bool { version.contains("-") }
 
-/// "1.7.0" gives "1.7.1": the version the test notification offers, so it reads like a real one.
-func nextPatch(_ version: String) -> String {
-    var parts = version.split(separator: ".", omittingEmptySubsequences: false).map { Int($0) ?? 0 }
-    parts[parts.count - 1] += 1
-    return parts.map(String.init).joined(separator: ".")
-}
-
 /// The newest version in GitHub's list of releases, its betas among them: tag v4.0.0-beta.3 is 4.0.0-beta.3.
 func newestVersion(inReleases data: Data) -> String? {
     guard let list = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return nil }
@@ -39,6 +32,15 @@ func rememberBeta(_ version: String, in defaults: UserDefaults) {
 /// Without the setting, so for who never ran a beta, no.
 func checksBetas(_ defaults: UserDefaults) -> Bool { defaults.bool(forKey: "checkBetas") }
 
+/// Check automatically has Hourly in a beta. Once picked, it stays there for good, in final versions too.
+func offersHourly(_ version: String, _ defaults: UserDefaults) -> Bool { isBeta(version) || defaults.bool(forKey: "pickedHourly") }
+
+/// Every `seconds`, 0 for never.
+func setUpdateEvery(_ seconds: Int, in defaults: UserDefaults) {
+    defaults.set(seconds, forKey: "updateEvery")
+    if seconds == 3600 { defaults.set(true, forKey: "pickedHourly") }
+}
+
 /// `every` 0 means never.
 func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
     every > 0 && now.timeIntervalSince(last ?? .distantPast) >= every
@@ -46,7 +48,6 @@ func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
 
 #if canImport(AppKit)
     import AppKit
-    import UserNotifications
 
     /// Updates come from the GitHub releases that release.sh publishes. Launch argument `-updateSite http://localhost:8022/`
     /// tests against the website's run.sh instead, which serves latest.json and the DMG.
@@ -275,26 +276,6 @@ func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
         }
     }
 
-    /// An automatic check tells about a new version once, as a notification, instead of interrupting with
-    /// an alert. False when notifications aren't allowed, so the caller falls back to the alert.
-    func notifyUpdate(_ version: String) async -> Bool {
-        if prefs.string(forKey: "notifiedVersion") == version { return true }
-        guard await showUpdateNotification(version) else { return false }
-        prefs.set(version, forKey: "notifiedVersion")
-        return true
-    }
-
-    /// "… is available", every time. Launch argument `-testNotifications YES` shows it without an update.
-    func showUpdateNotification(_ version: String) async -> Bool {
-        let center = UNUserNotificationCenter.current()
-        guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return false }
-        let content = UNMutableNotificationContent()
-        content.title = tr("available", ["version": version])
-        content.body = tr("click_to_update", ["version": appVersion])
-        content.sound = .default
-        return (try? await center.add(UNNotificationRequest(identifier: "update", content: content, trigger: nil))) != nil
-    }
-
     /// Replaces the running bundle with the one in the DMG for `version`. The caller relaunches.
     /// URLSession downloads carry no quarantine flag, so the new copy opens without the Gatekeeper prompt.
     func install(_ version: String, step: @MainActor (String) -> Void) async throws {
@@ -370,6 +351,11 @@ func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
 
         /// Quiet checks only speak up when there is a new version.
         func checkForUpdates(quiet: Bool) {
+            // The question of an automatic check may be on another Space. Asking again brings it here.
+            if !quiet, let open = NSApp.modalWindow {
+                NSApp.activate()
+                return open.makeKeyAndOrderFront(nil)
+            }
             guard !checking, UpdateProgress.underway == nil else { return }
             checking = true
             Task { @MainActor in
@@ -385,13 +371,24 @@ func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
                     if !quiet { alert(tr("up_to_date"), tr("newest", ["version": appVersion]), tr("ok")) }
                     return
                 }
-                if quiet, await notifyUpdate(latest) { return }
+                // An automatic check asks about a version once. The menu goes on offering it.
+                if quiet, prefs.string(forKey: "notifiedVersion") == latest { return }
                 let notes = releaseNotes(in: json, after: appVersion, upTo: latest, language: Language.current.rawValue)
-                guard
-                    alert(
-                        tr("available", ["version": latest]), tr("update_question", ["version": appVersion]), tr("update_now"), tr("later"),
-                        accessory: releaseNotesView(notes))
-                else { return }
+                // From the run loop: opened in the task, the question would hold up every other task until someone answers, and after
+                // an automatic check nobody may be there. That one leaves the keyboard alone too: a Return being typed would install.
+                nonisolated(unsafe) let menu = self  // the main run loop is the main thread, which the compiler can't tell
+                let update = await withCheckedContinuation { answer in
+                    RunLoop.main.perform {
+                        MainActor.assumeIsolated {
+                            answer.resume(
+                                returning: menu.alert(
+                                    tr("available", ["version": latest]), tr("update_question", ["version": appVersion]), tr("update_now"),
+                                    tr("later"), accessory: releaseNotesView(notes), takesFocus: !quiet))
+                        }
+                    }
+                }
+                prefs.set(latest, forKey: "notifiedVersion")  // not before: a question nobody answered is asked again
+                guard update else { return }
                 let progress = UpdateProgress(tr("updating_to", ["version": latest]))
                 do {
                     guard Bundle.main.bundlePath.hasPrefix("/Applications/") else {
@@ -413,33 +410,14 @@ func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
 
         /// True when the first button was clicked.
         @discardableResult
-        func alert(_ title: String, _ text: String, _ buttons: String..., accessory: NSView? = nil) -> Bool {
+        func alert(_ title: String, _ text: String, _ buttons: String..., accessory: NSView? = nil, takesFocus: Bool = true) -> Bool {
             let alert = NSAlert()
             alert.messageText = title
             alert.informativeText = text
             alert.accessoryView = accessory
             buttons.forEach { alert.addButton(withTitle: $0) }
-            NSApp.activate()
+            if takesFocus { NSApp.activate() }
             return alert.runModal() == .alertFirstButtonReturn
-        }
-    }
-
-    extension MenuBar: UNUserNotificationCenterDelegate {
-        /// Clicking "… is available" checks again, which offers Update Now.
-        func userNotificationCenter(
-            _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
-            withCompletionHandler done: @escaping () -> Void
-        ) {
-            if response.notification.request.identifier == "update" { DispatchQueue.main.async { self.checkNow() } }
-            done()
-        }
-
-        /// Shown even while the app is in front.
-        func userNotificationCenter(
-            _ center: UNUserNotificationCenter, willPresent notification: UNNotification,
-            withCompletionHandler done: @escaping (UNNotificationPresentationOptions) -> Void
-        ) {
-            done([.banner, .sound])
         }
     }
 #endif
