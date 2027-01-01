@@ -45,6 +45,11 @@
             }
             old.selectItem(at: index)
             return true
+        // After Press and NSPopUpButton, which are NSButtons too.
+        case (let old as NSButton, let new as NSButton):
+            (old.title, old.bezelColor, old.toolTip) = (new.title, new.bezelColor, new.toolTip)
+            old.setFrameSize(size)
+            return true
         case (let old as NSScrollView, let new as NSScrollView):
             guard let from = old.documentView, let to = new.documentView, patch(from, with: to) else { return false }
             old.setFrameSize(size)

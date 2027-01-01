@@ -166,6 +166,15 @@
         return toggle
     }
 
+    func systemPush(_ label: String, lead: Bool = false, enabled: Bool = true, _ run: @escaping () -> Void) -> NSButton {
+        let push = NSButton(title: label, target: nil, action: nil)
+        push.act = Act { _ in run() }
+        push.isEnabled = enabled
+        if lead { push.bezelColor = .controlAccentColor }
+        push.frame.size = push.fittingSize
+        return push
+    }
+
     func push(_ label: String, _ kind: Push.Kind = .plain, symbol: String? = nil, enabled: Bool = true, _ run: @escaping () -> Void = {}) -> Push {
         let push = Push(label, kind, symbol: symbol, run)
         push.isEnabled = enabled
