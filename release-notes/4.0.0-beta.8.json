@@ -1,0 +1,52 @@
+{
+  "version": "4.0.0-beta.8",
+  "date": "2027-01-02",
+  "de": [
+    "Das Update-Fenster bleibt jetzt immer vor allen anderen Fenstern, auch vor Apps im Vollbild und auf jedem Space.",
+    "Während ein Update installiert wird, sieht das Fenster genauso aus wie die Frage davor und bleibt vorne, bis du auf „Neu öffnen“ klickst."
+  ],
+  "en": [
+    "The Update window now always stays in front of all other windows, full-screen apps included, and on every Space.",
+    "While an update installs, the window looks just like the question before it, and it stays in front until you click “Reopen”."
+  ],
+  "es": [
+    "La ventana de actualización ahora se queda siempre delante de las demás ventanas, también de las apps a pantalla completa y en todos los espacios.",
+    "Mientras se instala una actualización, la ventana tiene el mismo aspecto que la pregunta anterior y se queda delante hasta hacer clic en «Volver a abrir»."
+  ],
+  "fr": [
+    "La fenêtre de mise à jour reste maintenant toujours devant toutes les autres, même devant les apps en plein écran, et sur chaque Space.",
+    "Pendant l’installation d’une mise à jour, la fenêtre a le même aspect que la question qui la précède et reste devant jusqu’au clic sur « Rouvrir »."
+  ],
+  "it": [
+    "La finestra dell’aggiornamento ora resta sempre davanti a tutte le altre, anche alle app a tutto schermo, e in ogni Spazio.",
+    "Durante l’installazione di un aggiornamento la finestra ha lo stesso aspetto della domanda precedente e resta davanti finché non fai clic su «Riapri»."
+  ],
+  "ja": [
+    "アップデート画面が、フルスクリーンのアプリも含め、どの操作スペースでも常にほかのウインドウの手前に表示されるようになりました。",
+    "アップデートのインストール中の画面が、その前の確認画面と同じ見た目になり、「開き直す」をクリックするまで手前に表示されます。"
+  ],
+  "ko": [
+    "업데이트 창이 이제 전체 화면 앱을 포함한 다른 모든 창보다 항상 앞에 있으며, 모든 Space에서 보입니다.",
+    "업데이트를 설치하는 동안의 창이 앞선 질문 창과 같은 모습이 되었고, ‘다시 열기’를 클릭할 때까지 앞에 있습니다."
+  ],
+  "pl": [
+    "Okno aktualizacji jest teraz zawsze przed wszystkimi innymi oknami, także przed aplikacjami na pełnym ekranie i w każdej przestrzeni Spaces.",
+    "Podczas instalowania aktualizacji okno wygląda tak samo jak wcześniejsze pytanie i pozostaje z przodu, dopóki nie klikniesz „Otwórz ponownie”."
+  ],
+  "pt": [
+    "A janela de atualização agora fica sempre na frente de todas as outras, inclusive de apps em tela cheia, e em todos os Spaces.",
+    "Enquanto uma atualização é instalada, a janela tem a mesma aparência da pergunta anterior e fica na frente até você clicar em “Reabrir”."
+  ],
+  "ru": [
+    "Окно обновления теперь всегда остаётся поверх всех остальных окон, в том числе полноэкранных приложений, и на каждом рабочем столе Spaces.",
+    "Во время установки обновления окно выглядит так же, как вопрос перед ней, и остаётся впереди, пока вы не нажмёте «Открыть снова»."
+  ],
+  "uk": [
+    "Вікно оновлення тепер завжди залишається поверх усіх інших вікон, зокрема повноекранних програм, і на кожному робочому столі Spaces.",
+    "Під час встановлення оновлення вікно має такий самий вигляд, як і запитання перед ним, і залишається попереду, доки ви не натиснете «Відкрити знову»."
+  ],
+  "zh": [
+    "更新窗口现在始终显示在所有其他窗口前面，包括全屏 App，并且在每个空间中都可见。",
+    "安装更新时，窗口的外观与之前的询问窗口相同，并会一直显示在前面，直到你点按“重新打开”。"
+  ]
+}

@@ -192,69 +192,58 @@ func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
         prefs.string(forKey: "availableVersion").flatMap { isNewer($0, than: appVersion) ? $0 : nil }
     }
 
+    extension NSWindow {
+        /// Above every other app's windows, full-screen ones included, on whichever Space the user is.
+        func stayInFront() {
+            level = .modalPanel
+            collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+        }
+    }
+
     /// While an update installs: what it's doing, a loading bar, and Reopen once the new version is in place.
+    /// An alert that isn't modal, so it looks like the question before it.
     final class UpdateProgress: NSObject {
-        private let window = NSWindow(contentRect: .zero, styleMask: [.titled], backing: .buffered, defer: false)
-        private let status = NSTextField(labelWithString: "")
-        private let bar = NSProgressIndicator()
-        private let reopen = NSButton(title: tr("reopen"), target: nil, action: nil)
+        private let alert = NSAlert()
+        private let bar = NSProgressIndicator(frame: NSRect(x: 0, y: 0, width: 380, height: 20))  // as wide as the release notes
+        private let reopen: NSButton
         /// The window outlives the code that started the update, and its Reopen button needs this object
         /// alive: held only by a local variable, it was gone by the time Reopen was clicked.
         private static var open: UpdateProgress?
 
         /// What the update underway says it is doing, nil when there is none. The window stays up until
         /// Reopen, so an installed update counts too: nothing may start a second install meanwhile.
-        static var underway: String? { open?.status.stringValue }
+        static var underway: String? { open?.alert.informativeText }
 
         init(_ title: String) {
+            reopen = alert.addButton(withTitle: tr("reopen"))
             super.init()
-            let heading = NSTextField(labelWithString: title)
-            heading.font = .boldSystemFont(ofSize: NSFont.systemFontSize)
-            status.textColor = .secondaryLabelColor
-            status.lineBreakMode = .byTruncatingTail  // one line, never wider than the bar
+            alert.messageText = title
+            alert.accessoryView = bar
             bar.style = .bar
             bar.isIndeterminate = true
-            bar.widthAnchor.constraint(equalToConstant: 300).isActive = true
             reopen.target = self
             reopen.action = #selector(relaunch)
-            reopen.keyEquivalent = "\r"
             reopen.isEnabled = false  // until the new version is in place
-            let buttons = NSStackView()
-            buttons.setViews([reopen], in: .trailing)
-            let text = NSStackView(views: [heading, status, bar, buttons])
-            text.orientation = .vertical
-            text.alignment = .leading
-            text.setCustomSpacing(16, after: bar)
-            buttons.widthAnchor.constraint(equalTo: bar.widthAnchor).isActive = true
-            status.widthAnchor.constraint(equalTo: bar.widthAnchor).isActive = true
-            let icon = NSImageView(image: NSApp.applicationIconImage)
-            icon.imageScaling = .scaleProportionallyUpOrDown  // fill the 64 pt box whatever size the image says it is
-            icon.widthAnchor.constraint(equalToConstant: 64).isActive = true
-            icon.heightAnchor.constraint(equalToConstant: 64).isActive = true
-            let row = NSStackView(views: [icon, text])
-            row.alignment = .top
-            row.spacing = 16
-            row.edgeInsets = NSEdgeInsets(top: 20, left: 20, bottom: 20, right: 20)
-            /// The stack only applies its inset on the edge it aligns (the top), so the bottom margin is pinned here.
-            row.bottomAnchor.constraint(greaterThanOrEqualTo: text.bottomAnchor, constant: 20).isActive = true
-            window.contentView = row
-            window.setContentSize(row.fittingSize)
-            window.isReleasedWhenClosed = false
-            window.center()
+            alert.layout()
+            alert.window.stayInFront()
+            alert.window.center()
             bar.startAnimation(nil)
         }
 
         func show() {
             Self.open = self
             NSApp.activate()
-            window.makeKeyAndOrderFront(nil)
+            alert.window.makeKeyAndOrderFront(nil)
         }
 
-        func step(_ text: String) { status.stringValue = text }
+        func step(_ text: String) {
+            alert.informativeText = text
+            alert.layout()
+        }
 
         /// The new version is in place: the bar fills and Reopen starts it.
         func done(_ text: String) {
-            status.stringValue = text
+            step(text)
             bar.stopAnimation(nil)
             bar.isIndeterminate = false
             bar.doubleValue = bar.maxValue
@@ -262,7 +251,7 @@ func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
         }
 
         func close() {
-            window.close()
+            alert.window.orderOut(nil)
             Self.open = nil
         }
 
@@ -271,7 +260,7 @@ func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
                 try relaunchWhenQuit()
                 NSApp.terminate(nil)
             } catch {
-                status.stringValue = tr("reopen_failed", ["error": error.localizedDescription])
+                step(tr("reopen_failed", ["error": error.localizedDescription]))
             }
         }
     }
@@ -351,7 +340,7 @@ func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
 
         /// Quiet checks only speak up when there is a new version.
         func checkForUpdates(quiet: Bool) {
-            // The question of an automatic check may be on another Space. Asking again brings it here.
+            // The question of an automatic check doesn't have the keyboard. Asking again gives it that.
             if !quiet, let open = NSApp.modalWindow {
                 NSApp.activate()
                 return open.makeKeyAndOrderFront(nil)
@@ -416,6 +405,7 @@ func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
             alert.informativeText = text
             alert.accessoryView = accessory
             buttons.forEach { alert.addButton(withTitle: $0) }
+            alert.window.stayInFront()
             if takesFocus { NSApp.activate() }
             return alert.runModal() == .alertFirstButtonReturn
         }
