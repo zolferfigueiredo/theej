@@ -33,7 +33,20 @@ SWIFT_OPTS=(--scratch-path "$WORK/build" --cache-path "$WORK/cache" --config-pat
 if [ "$MODE" = --fast ]; then
     FLAGS=()
 else
-    swift test "${SWIFT_OPTS[@]}"
+    # In a release, only when the pull request's checks didn't pass on these very files: ci.yml leaves a mark named after the
+    # files it tested. By hand, always.
+    tested() {
+        [ "${GITHUB_ACTIONS:-}" = true ] || return 1
+        local marks
+        marks=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=tested-$(git rev-parse 'HEAD^{tree}')" \
+            --jq '[.artifacts[] | select((.expired | not) and .workflow_run.head_repository_id == .workflow_run.repository_id)] | length') || return 1
+        [ "$marks" -gt 0 ]
+    }
+    if tested; then
+        echo "The pull request's checks passed on these very files, so the tests don't run again."
+    else
+        swift test "${SWIFT_OPTS[@]}"
+    fi
     FLAGS=(-c release --arch arm64 --arch x86_64)
     rm -rf dist/dmg
 fi
