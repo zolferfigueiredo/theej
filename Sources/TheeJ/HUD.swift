@@ -218,6 +218,7 @@
             window.setFrameOrigin(NSPoint(x: screen.frame.midX - 100, y: screen.frame.minY + 140))
             window.alphaValue = 1
             window.orderFrontRegardless()
+            keepOverSpaces?(window)  // where a screen's shade is, which would else darken it
             // Faded by hand: an animator() fade keeps running over a newer show.
             let fadeStart = Double(osdFadeMsec) / 1000
             for i in 1...10 {

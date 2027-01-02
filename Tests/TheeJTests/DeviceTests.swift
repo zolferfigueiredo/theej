@@ -45,4 +45,7 @@ import Testing
         let window = overlayWindow(.zero)
         #expect(window is NSPanel && window.styleMask.contains(.nonactivatingPanel) && !window.hidesOnDeactivate)
     }
+
+    // Without these calls of macOS's own, a dimmed screen flashes as an app goes in or out of full screen.
+    @MainActor @Test func aWindowCanBeKeptOverTheSpaces() { #expect(keepOverSpaces != nil) }
 #endif
