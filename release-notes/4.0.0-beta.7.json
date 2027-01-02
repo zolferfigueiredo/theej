@@ -1,0 +1,40 @@
+{
+  "version": "4.0.0-beta.7",
+  "date": "2027-01-02",
+  "de": [
+    "Ein Bildschirm, den TheeJ selbst abdunkelt, etwa ein virtueller, wird nicht mehr kurz ganz hell, wenn eine App in den Vollbildmodus wechselt oder ihn verlässt."
+  ],
+  "en": [
+    "A screen that TheeJ dims itself, such as a virtual one, no longer flashes to full brightness when an app enters or leaves full screen."
+  ],
+  "es": [
+    "Una pantalla que atenúa el propio TheeJ, como una virtual, ya no se ilumina del todo por un instante cuando una app entra en pantalla completa o sale de ella."
+  ],
+  "fr": [
+    "Un écran que TheeJ assombrit lui-même, comme un écran virtuel, ne passe plus brièvement à pleine luminosité quand une app entre en plein écran ou en sort."
+  ],
+  "it": [
+    "Uno schermo che TheeJ oscura da sé, come uno virtuale, non torna più per un attimo alla piena luminosità quando un’app entra o esce dallo schermo intero."
+  ],
+  "ja": [
+    "仮想ディスプレイなど、TheeJ 自身が暗くする画面が、アプリのフルスクリーンへの切り替え時や終了時に一瞬明るくならなくなりました。"
+  ],
+  "ko": [
+    "가상 화면처럼 TheeJ가 직접 어둡게 하는 화면이 앱이 전체 화면으로 전환되거나 전체 화면에서 나올 때 더 이상 순간적으로 밝아지지 않습니다."
+  ],
+  "pl": [
+    "Ekran, który przyciemnia sam TheeJ, na przykład wirtualny, nie rozjaśnia się już na chwilę, gdy aplikacja przechodzi na pełny ekran lub z niego wychodzi."
+  ],
+  "pt": [
+    "Uma tela que o próprio TheeJ escurece, como uma virtual, não volta mais por um instante ao brilho total quando um app entra em tela cheia ou sai dela."
+  ],
+  "ru": [
+    "Экран, который TheeJ затемняет сам, например виртуальный, больше не вспыхивает на полную яркость, когда приложение переходит в полноэкранный режим или выходит из него."
+  ],
+  "uk": [
+    "Екран, який TheeJ затемнює сам, наприклад віртуальний, більше не спалахує на повну яскравість, коли застосунок переходить у повноекранний режим або виходить із нього."
+  ],
+  "zh": [
+    "由 TheeJ 自行调暗的屏幕（例如虚拟屏幕）在应用进入或退出全屏时，不再短暂恢复到最高亮度。"
+  ]
+}

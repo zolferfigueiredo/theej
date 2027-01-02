@@ -123,6 +123,23 @@
 
     func shadeAlpha(_ scalar: Float32) -> CGFloat { (1 - CGFloat(min(1, max(0, scalar)))) * maxShade }
 
+    // Moves a window to a space of TheeJ's own, over those macOS slides as an app goes in or out of full screen: a window on
+    // those is gone for half a second each way. Level 10 is under the lock screen, at 300. nil on a macOS without these calls,
+    // and the window then stays where it was.
+    let keepOverSpaces: ((NSWindow) -> Void)? = {
+        guard let sky = dlopen("/System/Library/PrivateFrameworks/SkyLight.framework/SkyLight", RTLD_LAZY),
+            let connection = dlsym(sky, "SLSMainConnectionID"), let create = dlsym(sky, "SLSSpaceCreate"),
+            let setLevel = dlsym(sky, "SLSSpaceSetAbsoluteLevel"), let show = dlsym(sky, "SLSShowSpaces"),
+            let add = dlsym(sky, "SLSSpaceAddWindowsAndRemoveFromSpaces")
+        else { return nil }
+        let id = unsafeBitCast(connection, to: (@convention(c) () -> Int32).self)()
+        let space = unsafeBitCast(create, to: (@convention(c) (Int32, Int, CFDictionary?) -> UInt64).self)(id, 1, nil)
+        _ = unsafeBitCast(setLevel, to: (@convention(c) (Int32, UInt64, Int32) -> Int32).self)(id, space, 10)
+        _ = unsafeBitCast(show, to: (@convention(c) (Int32, CFArray) -> Int32).self)(id, [space] as CFArray)
+        let move = unsafeBitCast(add, to: (@convention(c) (Int32, UInt64, CFArray, Int32) -> Int32).self)
+        return { _ = move(id, space, [$0.windowNumber] as CFArray, 7) }
+    }()
+
     var shades: [String: NSWindow] = [:]  // main thread only, by display UUID, so a screen plugged back in gets its own
 
     // Brightness for a screen DDC can't reach, such as a virtual one: a black window over it. Not the gamma
@@ -151,7 +168,10 @@
                 continue
             }
             window.setFrame(screen.frame, display: true)
-            if !window.isVisible { window.orderFrontRegardless() }
+            if !window.isVisible {
+                window.orderFrontRegardless()
+                keepOverSpaces?(window)
+            }
         }
     }
 #endif
