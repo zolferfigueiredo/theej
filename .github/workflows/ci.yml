@@ -1,5 +1,5 @@
 name: Checks
-# Not on main too: the pull request ran them, and a release runs the tests again.
+# Not on main too: the pull request ran them, and a release runs the tests only when they did not pass on its very files.
 on:
   pull_request:
     # Text, docs, git hooks, helper scripts and other workflows start no checks.
@@ -86,3 +86,13 @@ jobs:
                 and all(.[]; type == "string" and (explode | any(. == 8211 or . == 8212) | not)))' "$f" >/dev/null ||
               { echo "::error file=$f::needs \"version\" $(basename "$f" .json), a \"date\" like 2026-12-21, and as many lines in each of the 12 languages as in English, with no dashes."; exit 1; }
           done
+      # Last, so only what passed gets it: a release of these very files then doesn't run the tests again (build.sh).
+      - id: files
+        run: echo "tree=$(git rev-parse 'HEAD^{tree}')" | tee tested.txt >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        continue-on-error: true # without the mark, the release runs the tests
+        with:
+          name: tested-${{ steps.files.outputs.tree }}
+          path: tested.txt
+          retention-days: 3
+          overwrite: true # a run started again
